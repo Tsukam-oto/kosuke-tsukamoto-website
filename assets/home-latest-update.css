@@ -1,0 +1,74 @@
+/* Homepage LATEST UPDATE strip — readable before the hero; follows current TOPICS. */
+.home-latest-update{
+  background:#f6f6f4;
+  color:#171715;
+  border-bottom:1px solid rgba(0,0,0,.14);
+  padding:86px 5vw 13px;
+  font-family:Inter,"Helvetica Neue",Arial,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+}
+.home-latest-inner{
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;
+  gap:13px clamp(14px,2.7vw,34px);
+  max-width:1220px;
+  margin:0 auto;
+}
+.home-latest-meta{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:7px 12px;
+  white-space:nowrap;
+  font:700 11px/1.5 Inter,"Helvetica Neue",Arial,sans-serif;
+  letter-spacing:.06em;
+}
+.home-latest-meta::before{
+  content:"";
+  display:block;
+  width:3px;
+  height:18px;
+  background:#e56439;
+}
+.home-latest-name{color:#a64224}
+.home-latest-date{color:#565651;font-variant-numeric:tabular-nums}
+.home-latest-links{min-width:0;display:flex;flex-wrap:wrap;gap:6px clamp(11px,2.1vw,24px);align-items:center}
+.home-latest-links a{
+  display:inline-block;
+  min-width:0;
+  font:600 12px/1.6 Inter,"Helvetica Neue",Arial,"Yu Gothic",sans-serif;
+  text-decoration:underline;
+  text-underline-offset:4px;
+  text-decoration-color:#c9c6c2;
+  overflow-wrap:anywhere;
+}
+.home-latest-links a:hover{color:#9a3e23;text-decoration-color:#e56439}
+.home-latest-links a[data-secondary]{color:#55554f;font-weight:500}
+.home-latest-all{
+  white-space:nowrap;
+  color:#51514c;
+  font:600 11px/1.5 Inter,"Helvetica Neue",Arial,"Yu Gothic",sans-serif;
+  text-decoration:underline;
+  text-underline-offset:4px;
+  text-decoration-color:#c9c6c2;
+}
+.home-latest-all:hover{color:#9a3e23}
+main#top>.home-ep-launch{padding-top:25px}
+@media(max-width:760px){
+  .home-latest-update{padding:78px 19px 13px}
+  .home-latest-inner{
+    grid-template-columns:minmax(0,1fr) auto;
+    align-items:start;
+    column-gap:12px;
+    row-gap:8px;
+  }
+  .home-latest-meta{grid-column:1;grid-row:1;font-size:11px}
+  .home-latest-all{grid-column:2;grid-row:1;margin-top:1px}
+  .home-latest-links{grid-column:1/-1;grid-row:2;gap:4px 18px}
+  .home-latest-links a{font-size:12px;line-height:1.6}
+  main#top>.home-ep-launch{padding-top:19px}
+}
+@media(max-width:360px){
+  .home-latest-update{padding-left:15px;padding-right:15px}
+  .home-latest-links{gap:2px 13px}
+}
