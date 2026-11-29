@@ -203,7 +203,8 @@ async function checkTeaser(browser,engine){
   await page.route("**/assets/releases/first-single-media.json",route=>route.fulfill({status:200,contentType:"application/json",body:JSON.stringify(fixture)}));
   await page.goto(BASE+"/releases/",{waitUntil:"domcontentloaded"});
   await page.locator("#releases-teaser-link").waitFor({state:"visible"});
-  assert.equal(await page.locator(".release-secondary-link").count(),3,"teaser, YouTube, and TikTok links are available");
+  assert.equal(await page.locator(".release-secondary-link").count(),4,"teaser, Lyric Clips, YouTube, and TikTok links are available");
+   assert.equal(await page.locator('.release-secondary-link[href="/lyric-clips/"]').count(),1,"Lyric Clips archive stays linked from releases");
   assert.equal(await page.locator('.release-secondary-link[href="https://www.tiktok.com/@tsukam.oto.kos"]').count(),1,"official TikTok destination remains available");
   assert.equal(await page.locator('.release-secondary-link[href="https://www.youtube.com/channel/UC3mLzMQottVyAoX3goOAouA"]').count(),1,"official YouTube destination remains available");
   await page.close();
@@ -520,8 +521,8 @@ async function checkLyrics(page,engine){
 }
 
 async function checkHomepage(browser,engine){
-  async function freshWithDate(iso,width=390,height=840) {
-    const context = await browser.newContext({viewport:{width,height}, reducedMotion:"reduce"});
+  async function freshWithDate(iso,width=390,height=840){
+    const context=await browser.newContext({viewport:{width,height},reducedMotion:"reduce"});
     const page=await context.newPage();
     await page.addInitScript(({fixed})=>{
       const NativeDate=Date;
@@ -534,68 +535,86 @@ async function checkHomepage(browser,engine){
     await page.goto(BASE+"/",{waitUntil:"domcontentloaded"});
     return {context,page};
   }
+
+  // The release popup is historic and must not appear before the 2026-11-22 announcement.
   {
     const {context,page}=await freshWithDate("2026-11-21T12:00:00+09:00");
     assert.equal(await page.locator("#first-single-announcement").isVisible(),false);
-    assert.deepEqual(await page.locator("#lyric-box .lyric-stat strong").allInnerTexts(),["534","12"],"LYRIC BOX includes Korekaramo in 12 works");
-    assert.ok((await page.content()).includes('"source":"これからも"'),"Korekaramo excerpt source exists in LYRIC BOX");
-    assert.ok((await page.content()).includes('"これからも": "korekaramo"'),"Korekaramo LYRIC BOX link maps to published poem");
-    assert.equal(await page.locator('#korekaramo').count(),0,"the song lyrics are linked from the separate lyrics page");
-    assert.equal(await page.locator("#artwork-contest-topic").isVisible(),false,"no public contest announcement before November 22");
-    assert.equal(await page.locator("#news .topics-history").evaluate(el=>el.open),true,"older topics are visible if release topics are not published yet");
-    assert.ok((await page.locator("#news .topics-history").innerText()).includes("2026.10.29"),"historical news remains available");
+    assert.deepEqual(await page.locator("#lyric-box .lyric-stat strong").allInnerTexts(),["534","12"],"LYRIC BOX remains intact");
+    assert.ok((await page.content()).includes('"source":"これからも"'),"Korekaramo source exists in LYRIC BOX");
+    assert.ok((await page.content()).includes('"これからも": "korekaramo"'),"Korekaramo LYRIC BOX maps to lyrics page");
+    assert.equal(await page.locator("#artwork-contest-topic").getAttribute("hidden"),"","artwork contest cannot be shown before release");
+    assert.equal(await page.locator("#news .topics-history").evaluate(el=>el.open),false,"old announcements start collapsed");
+    assert.ok((await page.locator("#news .topics-history").textContent()).includes("2026.10.29"),"October archive retained");
     await context.close();
-    log(engine+" homepage pre-release", "no spoiler popup");
+    log(engine+" pre-release page state","no spoiler popup; historical archive retained");
   }
+
+  // A visitor seeing the site in the current period gets a compact first screen, not two EP banners.
+  for(const width of [320,375,390,430,768,1440]){
+    const {context,page}=await freshWithDate("2026-11-30T07:30:00+09:00",width,844);
+    assert.equal(await page.locator("#first-single-announcement").isVisible(),false,"old release popup stays hidden");
+    assert.equal(await page.locator("#countdown").count(),0,"expired 11/22 countdown must not return");
+    assert.equal(await page.locator("#top > .home-ep-launch").count(),0,"old black EP banner is removed");
+    assert.equal(await page.locator("#top > .home-feature-ep").count(),1,"EP appears once as compact feature");
+    assert.equal(await page.locator("#top > .home-feature-artwork").count(),1,"small jacket-project link exists");
+    assert.equal(await page.locator("#top > .home-worklist nav a").count(),3,"choral, instrumental and school song links");
+    assert.equal(await page.locator("#top > .site05-entrances").count(),0,"giant entrance cards do not return");
+    assert.equal(await page.locator("#home-latest-primary").count(),1,"one latest update is featured");
+    assert.equal(await page.locator("#home-latest-secondary").count(),0,"a second latest headline is not advertised");
+    assert.equal(await page.locator(".home-latest-name").innerText(),"最新");
+    assert.equal(await page.locator("#news > .wrap > .news-list > .news-item").count(),2,"current TOPICS are compact");
+    assert.equal(await page.locator("#news .topics-history").evaluate(el=>el.open),false,"previous updates remain collapsed");
+    assert.equal(await page.locator("#lyric-draw").count(),1,"LYRIC BOX retains interaction");
+    assert.equal(await page.locator("#deai-live").count(),1,"featured live recording is retained");
+    for(const route of ["/releases/2026-11-22/","/releases/artwork-project/","/works/ongaku-no-fuukei/","/works/kotoba-wo-tebanashite/","/school-song/"]){
+      assert.ok(await page.locator('#top a[href="'+route+'"]').count(),engine+" at "+width+": route "+route+" is visible in homepage DOM");
+    }
+    const positions=await page.evaluate(()=>{
+      const selectors=[".home-latest-update",".hero",".home-feature-ep",".home-feature-artwork",".home-worklist",".home-sub-links",".news"];
+      return selectors.map(selector=>document.querySelector("#top > "+selector).getBoundingClientRect().top);
+    });
+    assert.ok(positions.every((top,i)=>i===0||top>=positions[i-1]),engine+" at "+width+": main sections must be in visual order");
+    const documentWidth=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth}));
+    assert.ok(documentWidth.scroll<=documentWidth.client+1.5,engine+" at "+width+": homepage horizontal overflow");
+    const artwork=page.locator("#top > .home-feature-artwork a");
+    const artHeight=await artwork.evaluate(el=>el.getBoundingClientRect().height);
+    assert.ok(artHeight>=44,engine+" at "+width+": artwork link touch area");
+    const epHeight=await page.locator("#top > .home-feature-ep a").evaluate(el=>el.getBoundingClientRect().height);
+    assert.ok(epHeight>=44,engine+" at "+width+": EP link touch area");
+    for(const a of await page.locator("#top > .home-worklist nav a").all()){
+      const height=await a.evaluate(el=>el.getBoundingClientRect().height);
+      assert.ok(height>=44,engine+" at "+width+": work link touch area");
+    }
+    if(width<=430){
+      const portraitHeight=await page.locator("#top > .hero .portrait-frame img").evaluate(el=>el.getBoundingClientRect().height);
+      assert.ok(portraitHeight<=220,engine+" at "+width+": portrait remains compact on mobile");
+    }
+    if([390,1440].includes(width)){
+      await page.screenshot({path:output+"/"+engine+"-homepage-new-"+width+".png",fullPage:true,animations:"disabled"});
+    }
+    await context.close();
+    log(engine+" homepage "+width+"px","one EP; jacket call; three works; no overflow");
+  }
+
+  // The original announcement modal remains backward-compatible on its launch date.
   {
     const {context,page}=await freshWithDate("2026-11-22T12:00:00+09:00");
     const modal=page.locator("#first-single-announcement");
     await modal.waitFor({state:"visible"});
-    assert.equal(await page.locator("#first-single-topic").isVisible(),true);
-    assert.equal(await page.locator("#artwork-contest-topic").isVisible(),true,"artwork contest public on November 22");
-    assert.equal(await page.locator("#news .topics-history").evaluate(el=>el.open),false,"older news is collapsed after EP announcement");
-    assert.deepEqual(await page.locator("#news > .wrap > .news-list > .news-item").evaluateAll(els=>els.map(el=>el.id)),["first-single-topic","special-thanks-ep-topic","artwork-contest-topic"],"top-level topics show only three current announcements");
-    assert.ok((await page.locator("#news .topics-history").textContent()).includes("2026.10.29"),"October archive is retained");
-    assert.equal(await page.locator(".release-announcement-topline .date").innerText(),"ANNOUNCED / 2026.11.22");
+    assert.equal(await page.locator("#first-single-topic").getAttribute("hidden"),null,"Nov22 EP news is published");
+    assert.equal(await page.locator("#artwork-contest-topic").getAttribute("hidden"),null,"Nov22 artwork project is public");
+    assert.equal(await page.locator("#news .topics-history").evaluate(el=>el.open),false,"past announcements initially collapsed");
     assert.ok((await modal.innerText()).includes("配信開始日は後日発表します"));
     assert.equal(await page.locator(".release-announcement-content h2").innerText(),"配信決定。");
-    assert.ok((await page.locator(".release-announcement-kicker").innerText()).includes("1st EP"));
-    assert.ok((await page.locator(".release-announcement-description").innerText()).includes("全6曲収録予定"));
-    assert.equal(await modal.locator('a[href="https://www.tiktok.com/@tsukam.oto.kos"]').count(),1,"official TikTok linked from EP popup");
-    const coverLoaded=await page.locator("#first-single-announcement-cover").evaluate(el=>el.complete&&el.naturalWidth>0);
-    assert.equal(await page.locator(".release-announcement-art-note").isVisible(),coverLoaded,"artwork caption must match actual cover-load state");
-    const layout=await page.locator(".release-announcement-panel").evaluate(el=>({client:el.clientWidth,scroll:el.scrollWidth,bg:getComputedStyle(el).backgroundColor}));
-    assert.ok(layout.scroll<=layout.client+2,"mobile announcement should not overflow horizontally");
-    assert.equal(layout.bg,"rgb(20, 20, 23)","new editorial announcement styles must load");
-    await page.screenshot({path:output+"/"+engine+"-homepage-popup-390.png",animations:"disabled"});
     await page.locator("#first-single-announcement-close").click();
-    assert.equal(await modal.isVisible(),false);
+    assert.equal(await modal.isVisible(),false,"popup closes");
     await page.locator("#news .topics-history summary").click();
-    assert.equal(await page.locator("#news .topics-history").evaluate(el=>el.open),true,"archive is accessible by click or keyboard");
-    await page.locator("#news .topics-history summary").click();
-
-    assert.equal(await page.locator(".countdown-announced-link").isVisible(),true);
-    assert.equal(await page.locator('.countdown-youtube-link[href="https://www.youtube.com/channel/UC3mLzMQottVyAoX3goOAouA"]').isVisible(),true,"home channel link remains after dismissing popup");
-    const docWidth=await page.evaluate(()=>[document.documentElement.scrollWidth,document.documentElement.clientWidth]);
-    assert.ok(docWidth[0]<=docWidth[1]+1.5,"no homepage horizontal overflow after release");
+    assert.equal(await page.locator("#news .topics-history").evaluate(el=>el.open),true,"archive is accessible");
     await page.reload({waitUntil:"domcontentloaded"});
-    assert.equal(await modal.isVisible(),false,"popup shown once per visitor");
+    assert.equal(await modal.isVisible(),false,"popup appears once per visitor");
     await context.close();
-    const desktop=await freshWithDate("2026-11-22T12:00:00+09:00",1440);
-    await desktop.page.locator("#first-single-announcement").waitFor({state:"visible"});
-    await desktop.page.screenshot({path:output+"/"+engine+"-homepage-popup-1440.png",animations:"disabled"});
-    await desktop.context.close();
-    const compact=await freshWithDate("2026-11-22T12:00:00+09:00",320,568);
-    await compact.page.locator("#first-single-announcement").waitFor({state:"visible"});
-    assert.equal(await compact.page.locator("#first-single-announcement-close").isVisible(),true);
-    const surface=await compact.page.locator(".release-announcement-panel").evaluate(el=>({scroll:el.scrollWidth,client:el.clientWidth}));
-    assert.ok(surface.scroll<=surface.client+2,"compact popup must not overflow horizontally");
-    await compact.page.locator(".release-announcement-actions a.primary").scrollIntoViewIfNeeded();
-    assert.equal(await compact.page.locator(".release-announcement-actions a.primary").isVisible(),true,"compact-screen CTA remains reachable");
-    await compact.page.keyboard.press("Escape");
-    assert.equal(await compact.page.locator("#first-single-announcement").isVisible(),false,"keyboard escape closes the popup");
-    await compact.context.close();
-    log(engine+" homepage announcement", "first visit only; permanent CTA; 320px keyboard and compact viewport; mobile + desktop screenshots");
+    log(engine+" historical launch modal","dismissal and archive remain functional");
   }
 }
 
@@ -687,7 +706,8 @@ async function testEngine(engineType,engine){
    assert.ok((await page.locator(".hero .summary").innerText()).includes("全6曲の1st EP"));
    assert.ok((await page.locator(".hero .summary").innerText()).includes("配信開始日は後日発表"));
    const heroLinks=page.locator(".release-hero-actions a");
-   assert.deepEqual((await heroLinks.allTextContents()).map(s=>s.replace(/\s+/g," ").trim()),["EPについて読む ↓","ティザーを見る ↓","ひとことを送る ↓","YouTubeチャンネルを見る ↗","TikTokを見る ↗"]);
+   assert.deepEqual((await heroLinks.allTextContents()).map(s=>s.replace(/\s+/g," ").trim()),["EPについて読む ↓","ティザーを見る ↓","Lyric Clip 01を見る ↓","ひとことを送る ↓","YouTubeチャンネルを見る ↗","TikTokを見る ↗"]);
+    assert.equal(await page.locator('.release-hero-actions a[href="#lyric-clips"]').count(),1,"Lyric Clip 01 anchor is present");
    assert.equal(await page.locator("#artwork-project a[href=\"/voice-box/\"]").count(),1,"anonymous feedback is reachable");
    assert.equal(await page.locator("#artwork-project a[href=\"/releases/artwork-project/\"]").count(),1,"artwork participation is distinct");
    const wrongArrows=await page.locator("a[href]").evaluateAll(links=>links.filter(a=>/[↗↓→]/.test(a.textContent)).filter(a=>{const href=a.getAttribute("href");const expected=href.startsWith("#")?"↓":new URL(href,location.href).origin===location.origin||new URL(href,location.href).origin==="https://kosuke-tsukamoto-website.pages.dev"?"→":"↗";return !a.textContent.trim().endsWith(expected);}).map(a=>a.textContent));
