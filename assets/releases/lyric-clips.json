@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "series": "Lyric Clip",
+  "numbering": "global",
+  "description": "Numbers run sequentially across all songs. Existing videos keep their numbers.",
+  "clips": [
+    {
+      "id": "lyric-clip-01",
+      "number": 1,
+      "song": "あなたと",
+      "part": "サビ",
+      "publishedAt": "2026-11-29",
+      "durationSeconds": 50,
+      "youtubeUrl": "https://youtube.com/shorts/IGanC1qqLKc",
+      "tiktokPublished": true,
+      "tiktokVideoUrl": null,
+      "tiktokProfileUrl": "https://www.tiktok.com/@tsukam.oto.kos",
+      "releaseUrl": "/releases/2026-11-22/"
+    }
+  ]
+}
