@@ -3,7 +3,7 @@
   background:#f6f6f4;
   color:#171715;
   border-bottom:1px solid rgba(0,0,0,.14);
-  padding:86px 5vw 13px;
+  padding:15px 5vw 14px;
   font-family:Inter,"Helvetica Neue",Arial,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
 }
 .home-latest-inner{
@@ -55,7 +55,7 @@
 .home-latest-all:hover{color:#9a3e23}
 main#top>.home-ep-launch{padding-top:25px}
 @media(max-width:760px){
-  .home-latest-update{padding:78px 19px 13px}
+  .home-latest-update{padding:14px 19px 14px}
   .home-latest-inner{
     grid-template-columns:minmax(0,1fr) auto;
     align-items:start;
