@@ -491,14 +491,16 @@ async function checkUcnucThanks(browser,engine){
  const home=await browser.newPage({viewport:{width:375,height:840}});
  await home.goto(BASE+"/",{waitUntil:"domcontentloaded"});
  const orderedTopics=await home.locator("#news > .wrap > .news-list > .news-item").evaluateAll(els=>els.slice(0,3).map(el=>el.id));
- assert.deepEqual(orderedTopics,["first-single-topic","special-thanks-ep-topic","artwork-contest-topic"],"TOPICS prioritizes EP release, thanks, then artwork recruitment");
+ assert.deepEqual(orderedTopics,["lyric-clip-01-topic","voices-new-topic"],"current TOPICS lists only the latest video and VOICES");
+ assert.equal(await home.locator("#news .topics-history #first-single-topic").count(),1,"old EP notice remains in history");
+ assert.equal(await home.locator("#news .topics-history #artwork-contest-topic").count(),1,"artwork announcement remains in history");
  assert.equal(await home.locator('#special-thanks-ep-topic a[href="/special-thanks/#jacket-artwork-thanks"]').count(),1,"updated TOPICS links directly to anonymous artwork credit");
  await home.close();
  const release=await browser.newPage();
  await release.goto(BASE+"/releases/2026-11-22/",{waitUntil:"domcontentloaded"});
  assert.equal(await release.locator('.ucnuc-credit a[href="/special-thanks/ucnuc/"]').count(),1,"release links to recording acknowledgement");
  await release.close();
- log(engine+" credits and TOPICS","4 widths; UCNUC, unnamed artwork, choir preserved; 11/22 TOPICS ordering");
+ log(engine+" credits and TOPICS","4 widths; UCNUC, unnamed artwork, choir and topic archive preserved");
 }
 
 async function checkLyrics(page,engine){
