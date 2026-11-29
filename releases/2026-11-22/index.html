@@ -408,6 +408,22 @@ h2{font-size:clamp(28px,3vw,42px);font-weight:700;line-height:1.4;letter-spacing
   display:block;white-space:nowrap;min-width:0;
 }
 .release-words:not(.secret-active) .tail-hole{display:block;width:1em;min-width:1em;height:1em;pointer-events:none}
+
+/* LYRIC CLIPS: numbered short-video series, connected to the release. */
+.lyric-clip-section{padding-top:clamp(52px,6vw,82px);padding-bottom:clamp(60px,7vw,94px);border-top:1px solid var(--line)}
+.lyric-clip-header{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px}
+.lyric-clip-header h2{font-size:clamp(24px,2.7vw,34px);line-height:1.5;margin:0}
+.lyric-clip-archive-link{font-size:13px;font-weight:600;white-space:nowrap;text-decoration:underline;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
+.lyric-clip-card{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:23px 0}
+.lyric-clip-card-meta{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;font-size:11px;color:#666;letter-spacing:.04em}
+.lyric-clip-index{color:#a04427;font-weight:700}
+.lyric-clip-card-main{display:flex;justify-content:space-between;align-items:center;gap:32px}
+.lyric-clip-card h3{font-size:clamp(21px,2.1vw,26px);font-weight:600;line-height:1.45;margin:11px 0 7px}
+.lyric-clip-card p{font-size:14px;line-height:1.9;margin:0;color:#555}
+.lyric-clip-card-links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 21px;min-width:265px}
+.lyric-clip-card-links a{font-size:12px;font-weight:650;text-decoration:underline;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
+.lyric-clip-card-links .lyric-clip-primary{text-decoration-color:#e56439}
+@media(max-width:720px){.lyric-clip-header,.lyric-clip-card-main{flex-direction:column;align-items:stretch}.lyric-clip-card-main{gap:15px}.lyric-clip-header{gap:10px}.lyric-clip-card-links{min-width:0}.lyric-clip-card p{font-size:14px}}
 </style><link rel="stylesheet" href="/assets/form-submit-feedback.css"><script src="/assets/form-submit-feedback.js" defer></script>
 </head>
 <body>
@@ -428,6 +444,7 @@ h2{font-size:clamp(28px,3vw,42px);font-weight:700;line-height:1.4;letter-spacing
 <div class="release-hero-actions">
 <a href="#for-this-release" class="main-action">EPについて読む <span aria-hidden="true">↓</span></a>
 <a id="hero-teaser-link" class="release-hero-teaser-link" href="#teaser" hidden>ティザーを見る ↓</a>
+<a class="release-feedback-link" href="#lyric-clips">Lyric Clip 01を見る ↓</a>
 <a class="release-feedback-link" href="#ep-message">ひとことを送る ↓</a>
 <a class="release-youtube-channel" href="https://www.youtube.com/channel/UC3mLzMQottVyAoX3goOAouA" target="_blank" rel="noopener noreferrer">YouTubeチャンネルを見る ↗</a><a class="release-tiktok-channel" href="https://www.tiktok.com/@tsukam.oto.kos" target="_blank" rel="noopener noreferrer">TikTokを見る ↗</a>
 </div>
@@ -453,6 +470,14 @@ h2{font-size:clamp(28px,3vw,42px);font-weight:700;line-height:1.4;letter-spacing
 <section id="teaser" class="container release-teaser-section" aria-labelledby="teaser-title" hidden>
 <div class="release-teaser-heading"><div><p class="kicker">TEASER / 先行公開</p><h2 id="teaser-title">1st EP TEASER</h2></div><a class="release-teaser-channel" href="https://www.youtube.com/channel/UC3mLzMQottVyAoX3goOAouA" target="_blank" rel="noopener noreferrer">YouTubeチャンネルを見る ↗</a></div>
 <div id="release-teaser-items" class="release-teaser-items"></div>
+</section>
+<section id="lyric-clips" class="container lyric-clip-section" aria-labelledby="lyric-clip-title">
+<div class="lyric-clip-header"><div><p class="kicker">LYRIC CLIPS / SHORT VIDEO</p><h2 id="lyric-clip-title">歌詞と音楽を、短い映像で。</h2></div><a href="/lyric-clips/" class="lyric-clip-archive-link">クリップ一覧を見る →</a></div>
+<article class="lyric-clip-card" aria-labelledby="lyric-clip-01-title">
+<div class="lyric-clip-card-meta"><span class="lyric-clip-index">Lyric Clip 01</span><time datetime="2026-11-29">2026.11.29</time><span>0:50</span></div>
+<div class="lyric-clip-card-main"><div><h3 id="lyric-clip-01-title">《あなたと》</h3><p>サビを切り出した、最初のリリッククリップ。YouTube ShortsとTikTokで公開しています。</p></div>
+<div class="lyric-clip-card-links"><a class="lyric-clip-primary" href="https://youtube.com/shorts/IGanC1qqLKc" target="_blank" rel="noopener noreferrer">YouTube Shortsで見る ↗</a><a href="https://www.tiktok.com/@tsukam.oto.kos" target="_blank" rel="noopener noreferrer">TikTokプロフィール ↗</a></div></div>
+</article>
 </section>
 <section id="tracks" class="container section" aria-labelledby="tracks-title">
 <div class="section-head"><div><p class="kicker">01 — 06 / TRACKS</p><h2 id="tracks-title">収録曲</h2></div></div>
