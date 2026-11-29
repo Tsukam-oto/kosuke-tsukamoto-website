@@ -1515,51 +1515,7 @@
 </figure>
 </div>
 <div class="scroll-mark">SCROLL</div>
-</section><section class="countdown-strip" id="countdown" aria-label="11月22日までのカウントダウン">
-<div class="wrap countdown-inner">
-<span class="countdown-kicker">COMING / 2026</span>
-<time class="countdown-date" datetime="2026-11-22">11.22</time>
-<span class="countdown-label">発表まで</span>
-<span class="countdown-days" id="countdown-days"><small>あと</small><span id="countdown-number">—</span><span class="countdown-unit">日</span></span>
-</div>
-</section><script>
-  (() => {
-    const section = document.getElementById("countdown");
-    const label = section.querySelector(".countdown-label");
-    const number = document.getElementById("countdown-number");
-    const formatter = new Intl.DateTimeFormat("en-US", {
-      timeZone: "Asia/Tokyo", year: "numeric", month: "numeric", day: "numeric"
-    });
-    const targetDay = Date.UTC(2026, 10, 22);
-
-    function updateCountdown() {
-      const parts = Object.fromEntries(formatter.formatToParts(new Date())
-        .filter(part => part.type !== "literal")
-        .map(part => [part.type, Number(part.value)]));
-      const today = Date.UTC(parts.year, parts.month - 1, parts.day);
-      const days = Math.round((targetDay - today) / 86400000);
-      section.hidden = false;
-      if (days <= 0) {
-        if (section.dataset.state !== "announced") {
-          section.dataset.state = "announced";
-          section.setAttribute("aria-label", "1st EP 配信決定のお知らせ");
-          section.querySelector(".countdown-inner").innerHTML =
-            '<span class="countdown-announced">1st EP　配信決定。</span><div class="countdown-released-links"><a class="countdown-announced-link" href="/releases/2026-11-22/">特設ページを見る →</a><a class="countdown-youtube-link" href="https://www.youtube.com/channel/UC3mLzMQottVyAoX3goOAouA" target="_blank" rel="noopener noreferrer">YouTubeチャンネル ↗</a><a class="countdown-youtube-link" href="https://www.tiktok.com/@tsukam.oto.kos" target="_blank" rel="noopener noreferrer">TikTok ↗</a></div>';
-        }
-        return;
-      }
-      section.dataset.state = "before";
-      label.textContent = "発表まで";
-      number.textContent = String(days);
-    }
-
-    updateCountdown();
-    window.setInterval(updateCountdown, 60000);
-    document.addEventListener("visibilitychange", () => {
-      if (!document.hidden) updateCountdown();
-    });
-  })();
-</script><section class="news" id="news" aria-labelledby="topics-title"><div class="wrap">
+</section><section class="news" id="news" aria-labelledby="topics-title"><div class="wrap">
 <p class="section-kicker">TOPICS</p><h2 class="section-title" id="topics-title">公開・更新情報</h2>
 <div class="news-list"><div class="news-item" id="lyric-clip-01-topic" data-latest-label="《あなたと》Lyric Clip 01 公開"><div class="topic-meta"><span class="topic-badge">新着・公開</span><time datetime="2026-11-29">2026.11.29</time></div><span class="smallcaps">LYRIC CLIP</span><p><a href="/lyric-clips/#lyric-clip-01">《あなたと》サビの「Lyric Clip 01」を公開しました。YouTube Shorts・TikTokで公開中 →</a></p></div><div class="news-item" id="voices-new-topic" data-latest-label="VOICES《これから》への感想"><div class="topic-meta"><span class="topic-badge">新着・公開</span><time datetime="2026-11-29">2026.11.29</time></div><span class="smallcaps">VOICES</span><p><a href="/voices/">VOICES「届いた言葉」を公開しました。《これから》への感想と、寄せられた声を読む →</a></p></div><div class="news-item" id="first-single-topic" hidden><div class="topic-meta"><span class="topic-badge">新着・公開</span><time datetime="2026-11-22">2026.11.22</time></div><span class="smallcaps">RELEASE</span><p><a href="/releases/2026-11-22/">1st EP『あなたと、これから、これからも』配信決定。特設ページを見る →</a></p></div><div class="news-item" id="special-thanks-ep-topic" hidden><div class="topic-meta"><span class="topic-badge">新着・更新</span><time datetime="2026-11-22">2026.11.22</time></div><span class="smallcaps">SPECIAL THANKS</span><p><a href="/special-thanks/#jacket-artwork-thanks">1st EPの録音・ミックスとジャケット制作への感謝を掲載しました。SPECIAL THANKSを見る →</a></p></div><div class="news-item" id="artwork-contest-topic" hidden><div class="topic-meta"><span class="topic-badge">新着・公開</span><time datetime="2026-11-22">2026.11.22</time></div><span class="smallcaps">ARTWORK PROJECT</span><p><a href="/releases/artwork-project/">《あなたと》《これから》のジャケット制作希望を募集します。まずはメッセージから →</a></p></div></div>
 <p class="topics-demo"><a href="/works/ongaku-no-fuukei/">合唱作品集《音楽の風景》：10作品の制作デモを聴く →</a></p>
