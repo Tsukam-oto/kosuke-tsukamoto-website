@@ -579,7 +579,11 @@ async function checkHomepage(browser,engine){
     assert.deepEqual(await page.locator("#top .home-thanks-card").evaluateAll(nodes=>nodes.map(n=>n.getAttribute("href"))),["/special-thanks/ucnuc/","/special-thanks/#jacket-artwork-thanks","/special-thanks/eastgate/"],"UCNUC first and equal credit hierarchy");
     assert.equal(await page.locator("#top .home-thanks-grid audio").count(),0,"recording remains on its dedicated page");
     assert.ok((await page.locator("#top .home-feature-ep-title").evaluate(el=>getComputedStyle(el).fontFamily)).includes("Hiragino Mincho ProN"),"EP title uses serif role");
-    assert.ok((await page.locator("#top .home-worklist nav a").first().evaluate(el=>getComputedStyle(el).fontFamily)).includes("Hiragino Kaku Gothic ProN"),"category uses sans role");
+    for(const selector of ["#top .home-worklist h2","#top .home-worklist nav a","#top .home-artwork-title"]){
+      const families=await page.locator(selector).evaluateAll(nodes=>nodes.map(el=>getComputedStyle(el).fontFamily));
+      assert.ok(families.length>0&&families.every(f=>f.includes("Hiragino Mincho ProN")),"editorial entrance uses serif role: "+selector);
+    }
+    assert.ok((await page.locator("#top .home-artwork-desc").evaluate(el=>getComputedStyle(el).fontFamily)).includes("Hiragino Kaku Gothic ProN"),"metadata remains sans");
     assert.equal(await page.locator("#home-latest-primary").count(),1,"one latest update is featured");
     assert.equal(await page.locator("#home-latest-secondary").count(),0,"a second latest headline is not advertised");
     assert.equal(await page.locator(".home-latest-name").innerText(),"最新");
@@ -602,6 +606,9 @@ async function checkHomepage(browser,engine){
       ["#top>.hero h1",small?28:36,small?34:48],
       ["#top>.hero .hero-sub",small?15:16,small?15:16],
       ["#top>.news .section-title",small?20:24,small?24:28],
+      ["#top>.home-worklist h2",small?20:24,small?24:28],
+      ["#top>.home-worklist nav a",small?15:16,small?15:16],
+      ["#top .home-artwork-title",small?15:16,small?15:16],
       ["#top .lyric-box-section .lyric-box-intro .section-title",small?20:24,small?24:28],
       ["#top .home-feature-ep-title",small?18:20,small?20:24],
       ["#top .site05-entrances a:not(.entrance-thanks) strong",16,small?18:20],

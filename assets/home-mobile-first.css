@@ -196,7 +196,8 @@
 #top>.hero .hero-sub,#top>.short-about p{font-family:var(--site-type-serif);font-size:var(--site-type-body);line-height:1.9}
 #top .home-feature-ep-title{display:block;font-family:var(--site-type-serif);font-weight:500;letter-spacing:0;line-height:1.5}
 #top .home-feature-ep-kicker,#top .site05-entrances a>span:first-child,#top .site05-entrances .entrance-thanks strong,#top .home-thanks-card>span:first-child,#top .home-thanks-card[href="/special-thanks/ucnuc/"] strong{font-family:var(--site-type-latin)}
-#top .home-thanks-card>span:not(:first-child),#top .home-feature-ep-note,#top .home-artwork-desc,#top .home-artwork-title,#top .home-worklist h2,#top .home-worklist nav a,#top .home-thanks-all,#top .home-latest-update a{font-family:var(--site-type-sans);letter-spacing:0}
+#top .home-thanks-card>span:not(:first-child),#top .home-feature-ep-note,#top .home-artwork-desc,#top .home-thanks-all,#top .home-latest-update a{font-family:var(--site-type-sans);letter-spacing:0}
+#top .home-artwork-title,#top .home-worklist h2,#top .home-worklist nav a{font-family:var(--site-type-serif);letter-spacing:.02em}
 #top .home-artwork-title,#top .home-worklist h2,#top .home-worklist nav a{font-weight:500}
 #top .home-thanks-all{font-size:var(--site-type-link)}
 
@@ -208,7 +209,7 @@
 #top .home-feature-ep-title,#top .home-thanks-card strong{font-size:var(--site-type-subtitle);line-height:1.5}
 #top .site05-entrances a:not(.entrance-thanks) strong{font-size:var(--site-type-card);line-height:1.5}
 #top .site05-entrances .entrance-thanks strong{font-size:var(--site-type-label)}
-#top>.home-worklist nav a,#top .home-artwork-title{font-size:var(--site-type-card)}
+#top>.home-worklist nav a,#top .home-artwork-title{font-size:var(--site-type-body);line-height:1.75}
 #top .home-thanks-card>span:not(:first-child),#top .home-feature-ep-note,#top .home-feature-ep-kicker,#top .home-artwork-desc,#top>.home-latest-update .home-latest-name,#top>.home-latest-update .home-latest-all{font-size:var(--site-type-label)}
 #top>.home-latest-update .home-latest-links a,#top>.short-about a,#top .home-thanks-all{font-size:var(--site-type-link)}
 #top .lyric-box-section #lyric-stage .fragment-text{font-size:var(--site-type-lyric);line-height:1.6}
