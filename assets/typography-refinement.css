@@ -75,3 +75,56 @@ main :is(input,textarea,select){max-width:100%;min-width:0}
 
 .site05-entrances strong{text-wrap:balance;overflow-wrap:break-word;word-break:normal}
 @media(max-width:360px){.site05-entrances a:not(.entrance-thanks){padding-inline:10px;column-gap:3px}}
+
+/* Shared type roles v1.1 — deliberate Japanese fallbacks; no remote font dependency.
+   Apply to migrated surfaces, not all historic pages or authored poem line breaks. */
+:root{
+ --site-type-serif:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Serif CJK JP",serif;
+ --site-type-sans:"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP","Noto Sans CJK JP",Meiryo,sans-serif;
+ --site-type-latin:"Helvetica Neue",Arial,var(--site-type-sans);
+ --site-type-display:clamp(2.25rem,calc(1.55rem + 1.6vw),3rem);
+ --site-type-page:clamp(2rem,calc(1.55rem + 1vw),2.5rem);
+ --site-type-section:clamp(1.5rem,calc(1.2rem + .55vw),1.75rem);
+ --site-type-subtitle:clamp(1.25rem,calc(1.05rem + .45vw),1.5rem);
+ --site-type-card:clamp(1rem,calc(.88rem + .25vw),1.25rem);
+ --site-type-body:1rem;
+ --site-type-label:.75rem;
+ --site-type-link:.875rem;
+ --site-type-kicker:.6875rem;
+ --site-type-lyric:clamp(1.25rem,calc(1rem + .45vw),1.5rem);
+}
+.site-header,.site-header .site-brand,.site-header .site-menu summary,.site-header .site-menu nav a,.site-header .site-voice-quicklink{font-family:var(--site-type-sans)}
+.site-header .site-brand span{font-family:var(--site-type-latin)}
+/* SPECIAL THANKS: names and editorial titles are Mincho; Latin titles use the same Latin face. */
+.thanks-index{--serif:var(--site-type-serif);--sans:var(--site-type-latin)}
+.thanks-index .hero h1{font-family:var(--site-type-latin);font-weight:500;letter-spacing:.015em}
+.thanks-index .person h3{font-family:var(--site-type-serif);font-weight:500;line-height:1.5;letter-spacing:.01em}
+.thanks-index #ep-recording-thanks h3{font-family:var(--site-type-latin);font-weight:500;letter-spacing:.02em}
+.thanks-index .person p:not(.alias){font-family:var(--site-type-serif);font-size:var(--site-type-body);line-height:1.95}
+.thanks-index .person-number,.thanks-index .person .event,.thanks-index .person .alias,.thanks-index .thanks-ep-intro,.thanks-index .site05-recording p{font-family:var(--site-type-sans);font-size:var(--site-type-label);line-height:1.75}
+.thanks-index .arrowlink,.thanks-index .site05-audio-link,.thanks-index .thanks-ep-intro a{font-family:var(--site-type-sans);font-size:var(--site-type-link);font-weight:500;letter-spacing:0;min-height:44px;align-items:center}
+.thanks-index .thanks-ep-intro a{display:inline-flex}
+.thanks-index .site05-recording{max-width:100%;margin-top:20px}
+
+/* Type scale v1.2: bounded, rem-based role sizes, not unbounded viewport type.
+   1rem = 16px at standard browser settings; user enlargement remains available. */
+@media(max-width:760px){
+ :root{
+  --site-type-display:clamp(1.75rem,calc(1.35rem + 1.8vw),2.125rem);
+  --site-type-page:clamp(1.625rem,calc(1.35rem + 1.3vw),1.875rem);
+  --site-type-section:clamp(1.25rem,calc(1.1rem + .7vw),1.5rem);
+  --site-type-subtitle:clamp(1.125rem,calc(1rem + .5vw),1.25rem);
+  --site-type-card:clamp(1rem,calc(.9rem + .45vw),1.125rem);
+  --site-type-body:.9375rem;
+  --site-type-lyric:clamp(1.125rem,calc(1rem + .45vw),1.25rem);
+  --site-type-kicker:.625rem;
+ }
+}
+.thanks-index .hero h1{font-size:var(--site-type-page);line-height:1.25;margin:18px 0 24px}
+.thanks-index .hero .hero-copy{font-size:var(--site-type-subtitle);line-height:1.8}
+.thanks-index .hero .eyebrow,.thanks-index .list-number{font-size:var(--site-type-kicker)}
+.thanks-index .person h3,.thanks-index .site05-recording h3{font-size:var(--site-type-subtitle);line-height:1.5}
+.thanks-index .person .alias,.thanks-index .person .event,.thanks-index .person-number,.thanks-index .source a{font-size:var(--site-type-label)}
+.thanks-index .hero{padding-top:48px;padding-bottom:36px}
+.thanks-index .section{padding-top:36px}
+@media(max-width:760px){.thanks-index .hero{padding-top:28px;padding-bottom:26px}.thanks-index .section{padding-top:24px}}

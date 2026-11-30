@@ -161,3 +161,56 @@
   #top .home-feature-ep-title{font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){#top a{scroll-behavior:auto}}
+
+/* Design contract v1: recover the original four entrances (pre-#106) without decorative arrows. */
+#top .site05-entrances a{grid-template-columns:minmax(0,1fr);min-width:0;min-height:84px}
+#top .site05-entrances a:hover,#top .site05-entrances a:focus-visible{border-color:var(--ink)}
+#top .site05-entrances a.entrance-thanks{min-height:52px}
+#top .site05-entrances .type-unit{display:inline-block;white-space:nowrap}
+#top>.home-feature-artwork a{grid-template-columns:minmax(0,1fr)}
+#top>.home-worklist nav a span:last-child{font:inherit}
+#top>.home-worklist nav a:hover{text-decoration:underline;text-underline-offset:4px}
+#top>.home-thanks{padding:48px max(5vw,20px);border-top:1px solid var(--line)}
+#top>.home-thanks h2{font-size:clamp(24px,3vw,36px);line-height:1.5;margin:0 0 22px}
+#top>.home-thanks .section-kicker{margin-bottom:10px}
+#top .home-thanks-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#top .home-thanks-card{display:grid;align-content:start;gap:8px;min-width:0;padding:20px;background:var(--white);border:1px solid var(--line)}
+#top .home-thanks-card>span{font:400 13px/1.7 var(--sans);color:var(--muted);overflow-wrap:anywhere}
+#top .home-thanks-card>span:first-child{font-size:10px;font-weight:700;letter-spacing:.06em}
+#top .home-thanks-card strong{font-size:clamp(18px,2vw,24px);line-height:1.5;overflow-wrap:anywhere}
+#top .home-thanks-card:hover{border-color:var(--ink)}
+#top .home-thanks-all{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;text-decoration:underline;text-underline-offset:4px}
+#top .home-thanks-card:focus-visible,#top .home-thanks-all:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media(max-width:760px){
+ #top .site05-entrances{margin:18px 0 8px;gap:8px}
+ #top .site05-entrances a{min-height:74px;padding:12px}
+ #top .site05-entrances a.entrance-thanks{min-height:48px}
+ #top .site05-entrances strong{font-size:clamp(15px,4.5vw,19px)}
+ #top>.home-thanks{padding:32px 20px}
+ #top .home-thanks-grid{grid-template-columns:minmax(0,1fr)}
+ #top .home-thanks-card{padding:15px}
+}
+
+/* Typography v1.1: common role tokens; no heavy browser-synthesized Japanese bold. */
+#top>.hero h1,#top .site05-entrances strong,#top>.news .section-title,#top>.home-thanks h2,#top .home-thanks-card strong,#top>.short-about h2{font-family:var(--site-type-serif);font-weight:500;letter-spacing:.01em}
+#top>.hero .hero-sub,#top>.short-about p{font-family:var(--site-type-serif);font-size:var(--site-type-body);line-height:1.9}
+#top .home-feature-ep-title{display:block;font-family:var(--site-type-serif);font-weight:500;letter-spacing:0;line-height:1.5}
+#top .home-feature-ep-kicker,#top .site05-entrances a>span:first-child,#top .site05-entrances .entrance-thanks strong,#top .home-thanks-card>span:first-child,#top .home-thanks-card[href="/special-thanks/ucnuc/"] strong{font-family:var(--site-type-latin)}
+#top .home-thanks-card>span:not(:first-child),#top .home-feature-ep-note,#top .home-artwork-desc,#top .home-artwork-title,#top .home-worklist h2,#top .home-worklist nav a,#top .home-thanks-all,#top .home-latest-update a{font-family:var(--site-type-sans);letter-spacing:0}
+#top .home-artwork-title,#top .home-worklist h2,#top .home-worklist nav a{font-weight:500}
+#top .home-thanks-all{font-size:var(--site-type-link)}
+
+/* v1.2 homepage role sizing. Keep the four entrances and lyric data intact. */
+#top>.hero h1{font-size:var(--site-type-display);line-height:1.3}
+#top>.hero .eyebrow,#top .site05-entrances a>span:first-child,#top .home-thanks-card>span:first-child{font-size:var(--site-type-kicker)}
+#top>.hero .hero-sub,#top>.short-about p,#top>.news .news-item p{font-size:var(--site-type-body)}
+#top>.news .section-title,#top>.home-worklist h2,#top>.home-thanks h2,#top>.short-about h2,#top .lyric-box-section .lyric-box-intro .section-title{font-size:var(--site-type-section);line-height:1.5}
+#top .home-feature-ep-title,#top .home-thanks-card strong{font-size:var(--site-type-subtitle);line-height:1.5}
+#top .site05-entrances a:not(.entrance-thanks) strong{font-size:var(--site-type-card);line-height:1.5}
+#top .site05-entrances .entrance-thanks strong{font-size:var(--site-type-label)}
+#top>.home-worklist nav a,#top .home-artwork-title{font-size:var(--site-type-card)}
+#top .home-thanks-card>span:not(:first-child),#top .home-feature-ep-note,#top .home-feature-ep-kicker,#top .home-artwork-desc,#top>.home-latest-update .home-latest-name,#top>.home-latest-update .home-latest-all{font-size:var(--site-type-label)}
+#top>.home-latest-update .home-latest-links a,#top>.short-about a,#top .home-thanks-all{font-size:var(--site-type-link)}
+#top .lyric-box-section #lyric-stage .fragment-text{font-size:var(--site-type-lyric);line-height:1.6}
+#top .lyric-box-section #lyric-stage .fragment-source{font-size:var(--site-type-label)}
+#top .lyric-box-section .lyric-stat strong{font-size:var(--site-type-subtitle)}
