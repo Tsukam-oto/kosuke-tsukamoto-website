@@ -215,3 +215,20 @@
 #top .lyric-box-section #lyric-stage .fragment-text{font-size:var(--site-type-lyric);line-height:1.6}
 #top .lyric-box-section #lyric-stage .fragment-source{font-size:var(--site-type-label)}
 #top .lyric-box-section .lyric-stat strong{font-size:var(--site-type-subtitle)}
+
+/* Central creative project: permanent editorial feature, separate from temporary promotions. */
+#top>.home-creative-project{max-width:1240px;margin:0 auto;padding:0 5vw 24px}
+#top .home-creative-inner{background:#111;color:#f6f6f4;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:28px;padding:28px 32px;align-items:center}
+#top .home-creative-copy{min-width:0}
+#top .home-creative-copy .section-kicker{font-family:var(--site-type-latin);font-size:var(--site-type-kicker);color:#bbb;margin:0 0 8px;letter-spacing:.06em}
+#top .home-creative-copy h2{font-family:var(--site-type-serif);font-size:var(--site-type-section);line-height:1.5;font-weight:500;margin:0 0 10px}
+#top .home-creative-description{font-family:var(--site-type-serif);font-size:var(--site-type-body);line-height:1.9;color:#ddd;margin:0 0 8px;max-width:42rem}
+#top .home-creative-link{display:inline-flex;align-items:center;min-height:44px;font-family:var(--site-type-serif);font-size:var(--site-type-link);text-decoration:underline;text-underline-offset:5px}
+#top .home-creative-works{display:grid;min-width:0;border-top:1px solid #555}
+#top .home-creative-works a{display:grid;gap:4px;padding:13px 0;min-height:64px;border-bottom:1px solid #555}
+#top .home-creative-works a span{font-family:var(--site-type-sans);font-size:var(--site-type-label);color:#bbb}
+#top .home-creative-works a strong{font-family:var(--site-type-serif);font-size:var(--site-type-subtitle);font-weight:500;line-height:1.5}
+#top .home-creative-inner a:hover{color:#fff;text-decoration:underline;text-underline-offset:5px}
+#top .home-creative-inner a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(max-width:760px){#top>.home-creative-project{padding:0 20px 18px}#top .home-creative-inner{grid-template-columns:minmax(0,1fr);gap:12px;padding:20px}#top .home-creative-works a{padding:10px 0}}
+@media(max-width:350px){#top>.home-creative-project{padding-inline:15px}#top .home-creative-inner{padding:16px}}
