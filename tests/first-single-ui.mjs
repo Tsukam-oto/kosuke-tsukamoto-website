@@ -477,7 +477,7 @@ async function checkUcnucThanks(browser,engine){
   await index.goto(BASE+"/special-thanks/#jacket-artwork-thanks",{waitUntil:"domcontentloaded"});
   assert.equal(await index.locator('a[href="/special-thanks/ucnuc/"]').count(),1,"SPECIAL THANKS retains UCNUC");
   assert.equal(await index.locator('a[href="/special-thanks/eastgate/"]').count(),1,"SPECIAL THANKS retains the choir");
-  assert.deepEqual(await index.locator("article.person h3").evaluateAll(nodes=>nodes.map(n=>n.textContent.replace(/\s/g,""))),["UCNUC","ジャケットイラスト","北千住イーストゲート合唱団"],"credit order is consistent with home");
+  assert.deepEqual(await index.locator("article.person > div:first-child > h3").evaluateAll(nodes=>nodes.map(n=>n.textContent.replace(/\s/g,""))),["UCNUC","ジャケットイラスト","北千住イーストゲート合唱団"],"credit order is consistent with home");
   assert.equal(await index.locator("#choir-thanks audio").count(),1,"live audio belongs to choir credit");
   assert.equal(await index.locator(".hero audio").count(),0,"hero does not privilege a single credit");
   assert.ok((await index.locator("#ep-recording-thanks h3").evaluate(el=>getComputedStyle(el).fontFamily)).includes("Helvetica Neue"),"Latin title font role");
