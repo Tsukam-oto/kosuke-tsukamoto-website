@@ -142,3 +142,14 @@ main :is(input,textarea,select){max-width:100%;min-width:0}
 @media(max-width:760px){.creative-project-page .page{padding-top:22px;padding-bottom:48px}}
 /* Contextual project link in the existing works and profile editorial pages. */
 .project-context-link{display:inline-flex;align-items:center;min-height:44px;font-family:var(--site-type-serif);font-size:var(--site-type-link);text-decoration:underline;text-underline-offset:5px}
+
+/* Project editorial archive: bounded headings, quiet anchor navigation, responsive principles. */
+.creative-project-page .project-breadcrumb,.creative-project-page .project-index{display:flex;align-items:center;flex-wrap:wrap;gap:4px 18px;font-family:var(--site-type-sans);font-size:var(--site-type-label);color:var(--muted)}
+.creative-project-page .project-breadcrumb a,.creative-project-page .project-index a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.creative-project-page .project-index{border-bottom:1px solid var(--line);padding:8px 0;column-gap:20px;font-size:var(--site-type-link);color:var(--ink)}
+.creative-project-page .project-hero-intro{font-size:var(--site-type-body);line-height:1.85;color:#ddd;max-width:42rem;margin:14px 0 0}
+.creative-project-page .project-principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px;margin-top:18px}
+.creative-project-page .project-principles article{border-top:1px solid var(--line);padding:16px 0;min-width:0}
+.creative-project-page .project-principles h3{margin:0 0 8px}
+.creative-project-page .project-subheading{margin:24px 0 8px}
+@media(max-width:760px){.creative-project-page .project-principles{grid-template-columns:1fr}.creative-project-page .project-principles article{padding:12px 0}.creative-project-page .project-index{gap:0 16px}}

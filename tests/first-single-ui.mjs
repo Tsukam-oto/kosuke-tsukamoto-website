@@ -803,6 +803,18 @@ async function testEngine(engineType,engine){
   await checkHomepage(browser,engine);
   await checkLocalPreview(browser,engine);
   await checkReleaseMetadata(browser,engine);
+  for(const width of [320,390,1440]){
+    const project=await browser.newPage({viewport:{width,height:900}});
+    await project.goto(BASE+"/music-education/",{waitUntil:"domcontentloaded"});
+    assert.equal(await project.locator("h1").innerText(),"卒業記念創作合唱プロジェクト");
+    for(const id of ["concept","works","process","questions","reflections","records"])assert.equal(await project.locator("#"+id).count(),1);
+    assert.equal(await project.locator(".practice-process li").count(),5);
+    assert.equal(await project.locator("#questions ul li").count(),3);
+    assert.equal(await project.locator('main a[href="/works/ongaku-no-fuukei/anata-to/"]').count(),1);
+    assert.equal(await project.locator('main a[href="/works/ongaku-no-fuukei/korekara/"]').count(),1);
+    assert.ok(await project.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1.5),"project page no overflow");
+    await project.close();
+  }
   await checkTeaser(browser,engine);
   await checkCoverWhenAvailable(browser,engine);
   await checkEPFeedback(browser,engine);
