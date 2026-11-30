@@ -478,6 +478,7 @@ async function checkUcnucThanks(browser,engine){
   const index=await browser.newPage({viewport:{width,height:900},reducedMotion:"reduce"});
   await index.goto(BASE+"/special-thanks/#jacket-artwork-thanks",{waitUntil:"domcontentloaded"});
   assert.equal(await index.locator('a[href="/special-thanks/ucnuc/"]').count(),1,"SPECIAL THANKS retains UCNUC");
+  assert.equal(await index.locator('#ep-recording-thanks a[href="https://ucnuc.jp/"]').count(),1,"studio homepage accessible directly from thanks");
   assert.equal(await index.locator('a[href="/special-thanks/eastgate/"]').count(),1,"SPECIAL THANKS retains the choir");
   assert.deepEqual(await index.locator("article.person > div:first-child > h3").evaluateAll(nodes=>nodes.map(n=>n.textContent.replace(/\s/g,""))),["UCNUC","ジャケットイラスト","北千住イーストゲート合唱団"],"credit order is consistent with home");
   assert.equal(await index.locator("#choir-thanks audio").count(),1,"live audio belongs to choir credit");
@@ -510,6 +511,7 @@ async function checkUcnucThanks(browser,engine){
  const release=await browser.newPage();
  await release.goto(BASE+"/releases/2026-11-22/",{waitUntil:"domcontentloaded"});
  assert.equal(await release.locator('.ucnuc-credit a[href="/special-thanks/ucnuc/"]').count(),1,"release links to recording acknowledgement");
+ assert.equal(await release.locator('.ucnuc-credit a[href="https://ucnuc.jp/"]').count(),1,"studio homepage accessible directly from release");
  await release.close();
  log(engine+" credits and TOPICS","4 widths; UCNUC, unnamed artwork, choir and topic archive preserved");
 }

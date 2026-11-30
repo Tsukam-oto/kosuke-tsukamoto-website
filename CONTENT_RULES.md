@@ -10,3 +10,4 @@
 
 ## Studio UCNUC クレジット正本（2026-11-30）
 制作記録は「Studio UCNUC」「Recording / Mixing marty / ヤスタケ」。担当内訳は Recording: marty、Mixing & Mastering: ヤスタケ。11月26日・30日のスタジオからの確認に基づく。3曲共通。スタジオ名のみの表記は UCNUC。紹介記事：https://www.ucnuc.jp/blog/post079 。本人確認なしにクレジットを省略・改変しない。
+UCNUC公式サイトへの直接導線（https://ucnuc.jp/）をSPECIAL THANKS一覧・UCNUC専用ページ冒頭・EP特設の配信情報に設ける。紹介記事と録音案内は専用ページに保持。トップの3カードは既存の内部導線を維持し、外部リンクを入れ子にしない。
