@@ -481,6 +481,11 @@ async function checkUcnucThanks(browser,engine){
   assert.equal(await index.locator("#choir-thanks audio").count(),1,"live audio belongs to choir credit");
   assert.equal(await index.locator(".hero audio").count(),0,"hero does not privilege a single credit");
   assert.ok((await index.locator("#ep-recording-thanks h3").evaluate(el=>getComputedStyle(el).fontFamily)).includes("Helvetica Neue"),"Latin title font role");
+  const thanksSizes=await index.evaluate(()=>Object.fromEntries([".hero h1",".hero .hero-copy","#ep-recording-thanks h3","#ep-recording-thanks .alias"].map(s=>[s,parseFloat(getComputedStyle(document.querySelector(s)).fontSize)])));
+  const smallThanks=width<=760;
+  assert.ok(thanksSizes[".hero h1"]>=(smallThanks?26:32)-.1 && thanksSizes[".hero h1"]<=(smallThanks?30:40)+.1,"bounded page title");
+  assert.ok(thanksSizes["#ep-recording-thanks h3"]>=(smallThanks?18:20)-.1 && thanksSizes["#ep-recording-thanks h3"]<=(smallThanks?20:24)+.1,"bounded person heading");
+  assert.equal(thanksSizes["#ep-recording-thanks .alias"],12,"consistent credit metadata");
   const jacket=index.locator("#jacket-artwork-thanks");
   assert.equal(await jacket.count(),1,"2026 EP artwork credit must be available");
   assert.ok((await jacket.innerText()).includes("ジャケットイラスト"),"anonymous artwork credit is visible");
@@ -592,6 +597,22 @@ async function checkHomepage(browser,engine){
     assert.ok(positions.every((top,i)=>i===0||top>=positions[i-1]),engine+" at "+width+": main sections must be in visual order");
     const documentWidth=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth}));
     assert.ok(documentWidth.scroll<=documentWidth.client+1.5,engine+" at "+width+": homepage horizontal overflow");
+    const small=width<=760;
+    const sizeContract=[
+      ["#top>.hero h1",small?28:36,small?34:48],
+      ["#top>.hero .hero-sub",small?15:16,small?15:16],
+      ["#top>.news .section-title",small?20:24,small?24:28],
+      ["#top .lyric-box-section .lyric-box-intro .section-title",small?20:24,small?24:28],
+      ["#top .home-feature-ep-title",small?18:20,small?20:24],
+      ["#top .site05-entrances a:not(.entrance-thanks) strong",16,small?18:20],
+      ["#top .home-thanks-card strong",small?18:20,small?20:24],
+      ["#top .home-thanks-card>span:not(:first-child)",12,12],
+      ["#top .lyric-box-section #lyric-stage .fragment-text",small?18:20,small?20:24]
+    ];
+    for(const [selector,min,max] of sizeContract){
+      const sizes=await page.locator(selector).evaluateAll(nodes=>nodes.map(el=>parseFloat(getComputedStyle(el).fontSize)));
+      assert.ok(sizes.length>0 && sizes.every(n=>n>=min-.1&&n<=max+.1),engine+" "+width+"px: "+selector+" font sizes "+sizes.join(",")+" outside "+min+"–"+max);
+    }
     const artwork=page.locator("#top > .home-feature-artwork a");
     const artHeight=await artwork.evaluate(el=>el.getBoundingClientRect().height);
     assert.ok(artHeight>=44,engine+" at "+width+": artwork link touch area");
