@@ -75,3 +75,26 @@ main :is(input,textarea,select){max-width:100%;min-width:0}
 
 .site05-entrances strong{text-wrap:balance;overflow-wrap:break-word;word-break:normal}
 @media(max-width:360px){.site05-entrances a:not(.entrance-thanks){padding-inline:10px;column-gap:3px}}
+
+/* Shared type roles v1.1 — deliberate Japanese fallbacks; no remote font dependency.
+   Apply to migrated surfaces, not all historic pages or authored poem line breaks. */
+:root{
+ --site-type-serif:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Serif CJK JP",serif;
+ --site-type-sans:"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP","Noto Sans CJK JP",Meiryo,sans-serif;
+ --site-type-latin:"Helvetica Neue",Arial,var(--site-type-sans);
+ --site-type-body:clamp(15px,1.1vw,17px);
+ --site-type-label:12px;
+ --site-type-link:14px;
+}
+.site-header,.site-header .site-brand,.site-header .site-menu summary,.site-header .site-menu nav a,.site-header .site-voice-quicklink{font-family:var(--site-type-sans)}
+.site-header .site-brand span{font-family:var(--site-type-latin)}
+/* SPECIAL THANKS: names and editorial titles are Mincho; Latin titles use the same Latin face. */
+.thanks-index{--serif:var(--site-type-serif);--sans:var(--site-type-latin)}
+.thanks-index .hero h1{font-family:var(--site-type-latin);font-weight:500;letter-spacing:.015em}
+.thanks-index .person h3{font-family:var(--site-type-serif);font-weight:500;line-height:1.5;letter-spacing:.01em}
+.thanks-index #ep-recording-thanks h3{font-family:var(--site-type-latin);font-weight:500;letter-spacing:.02em}
+.thanks-index .person p:not(.alias){font-family:var(--site-type-serif);font-size:var(--site-type-body);line-height:1.95}
+.thanks-index .person-number,.thanks-index .person .event,.thanks-index .person .alias,.thanks-index .thanks-ep-intro,.thanks-index .site05-recording p{font-family:var(--site-type-sans);font-size:var(--site-type-label);line-height:1.75}
+.thanks-index .arrowlink,.thanks-index .site05-audio-link,.thanks-index .thanks-ep-intro a{font-family:var(--site-type-sans);font-size:var(--site-type-link);font-weight:500;letter-spacing:0;min-height:44px;align-items:center}
+.thanks-index .thanks-ep-intro a{display:inline-flex}
+.thanks-index .site05-recording{max-width:100%;margin-top:20px}

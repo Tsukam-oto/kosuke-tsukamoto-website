@@ -477,6 +477,10 @@ async function checkUcnucThanks(browser,engine){
   await index.goto(BASE+"/special-thanks/#jacket-artwork-thanks",{waitUntil:"domcontentloaded"});
   assert.equal(await index.locator('a[href="/special-thanks/ucnuc/"]').count(),1,"SPECIAL THANKS retains UCNUC");
   assert.equal(await index.locator('a[href="/special-thanks/eastgate/"]').count(),1,"SPECIAL THANKS retains the choir");
+  assert.deepEqual(await index.locator("article.person h3").evaluateAll(nodes=>nodes.map(n=>n.textContent.replace(/\s/g,""))),["UCNUC","ジャケットイラスト","北千住イーストゲート合唱団"],"credit order is consistent with home");
+  assert.equal(await index.locator("#choir-thanks audio").count(),1,"live audio belongs to choir credit");
+  assert.equal(await index.locator(".hero audio").count(),0,"hero does not privilege a single credit");
+  assert.ok((await index.locator("#ep-recording-thanks h3").evaluate(el=>getComputedStyle(el).fontFamily)).includes("Helvetica Neue"),"Latin title font role");
   const jacket=index.locator("#jacket-artwork-thanks");
   assert.equal(await jacket.count(),1,"2026 EP artwork credit must be available");
   assert.ok((await jacket.innerText()).includes("ジャケットイラスト"),"anonymous artwork credit is visible");
@@ -567,8 +571,10 @@ async function checkHomepage(browser,engine){
     assert.equal(await page.locator("#top .site05-entrances a [aria-hidden=true]").count(),0,"no decorative arrows in entrance cards");
     assert.equal(await page.locator("#top .home-sub-links").count(),0,"no duplicate text navigation");
     assert.equal(await page.locator("#top .home-artwork-arrow, #top .home-worklist [aria-hidden=true]").count(),0,"no redundant arrows");
-    assert.deepEqual(await page.locator("#top .home-thanks-card").evaluateAll(nodes=>nodes.map(n=>n.getAttribute("href"))),["/special-thanks/eastgate/","/special-thanks/ucnuc/","/special-thanks/#jacket-artwork-thanks"],"equal credit hierarchy");
+    assert.deepEqual(await page.locator("#top .home-thanks-card").evaluateAll(nodes=>nodes.map(n=>n.getAttribute("href"))),["/special-thanks/ucnuc/","/special-thanks/#jacket-artwork-thanks","/special-thanks/eastgate/"],"UCNUC first and equal credit hierarchy");
     assert.equal(await page.locator("#top .home-thanks-grid audio").count(),0,"recording remains on its dedicated page");
+    assert.ok((await page.locator("#top .home-feature-ep-title").evaluate(el=>getComputedStyle(el).fontFamily)).includes("Hiragino Mincho ProN"),"EP title uses serif role");
+    assert.ok((await page.locator("#top .home-worklist nav a").first().evaluate(el=>getComputedStyle(el).fontFamily)).includes("Hiragino Kaku Gothic ProN"),"category uses sans role");
     assert.equal(await page.locator("#home-latest-primary").count(),1,"one latest update is featured");
     assert.equal(await page.locator("#home-latest-secondary").count(),0,"a second latest headline is not advertised");
     assert.equal(await page.locator(".home-latest-name").innerText(),"最新");
