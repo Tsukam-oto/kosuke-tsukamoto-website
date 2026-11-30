@@ -568,6 +568,8 @@ async function checkHomepage(browser,engine){
     assert.equal(await page.locator("#countdown").count(),0,"expired 11/22 countdown must not return");
     assert.equal(await page.locator("#top > .home-ep-launch").count(),0,"old black EP banner is removed");
     assert.equal(await page.locator("#top > .home-feature-ep").count(),1,"EP appears once as compact feature");
+    assert.equal(await page.locator("#top > .home-creative-project").count(),1,"permanent central project feature");
+    assert.deepEqual(await page.locator("#top .home-creative-project a").evaluateAll(nodes=>nodes.map(n=>n.getAttribute("href"))),["/music-education/","/works/ongaku-no-fuukei/anata-to/","/works/ongaku-no-fuukei/korekara/"],"central project and work routes");
     assert.equal(await page.locator("#top > .home-feature-artwork").count(),1,"small jacket-project link exists");
     assert.equal(await page.locator("#top > .home-worklist nav a").count(),3,"choral, instrumental and school song links");
     assert.equal(await page.locator("#top .hero .site05-entrances").count(),1,"protected four-entrance navigation is restored");
@@ -595,7 +597,7 @@ async function checkHomepage(browser,engine){
       assert.ok(await page.locator('#top a[href="'+route+'"]').count(),engine+" at "+width+": route "+route+" is visible in homepage DOM");
     }
     const positions=await page.evaluate(()=>{
-      const selectors=[".home-latest-update",".hero",".home-feature-ep",".home-feature-artwork",".home-worklist",".news",".lyric-box-section",".home-thanks",".short-about"];
+      const selectors=[".home-latest-update",".hero",".home-creative-project",".home-feature-ep",".home-feature-artwork",".home-worklist",".news",".lyric-box-section",".home-thanks",".short-about"];
       return selectors.map(selector=>document.querySelector("#top > "+selector).getBoundingClientRect().top);
     });
     assert.ok(positions.every((top,i)=>i===0||top>=positions[i-1]),engine+" at "+width+": main sections must be in visual order");
@@ -606,6 +608,8 @@ async function checkHomepage(browser,engine){
       ["#top>.hero h1",small?28:36,small?34:48],
       ["#top>.hero .hero-sub",small?15:16,small?15:16],
       ["#top>.news .section-title",small?20:24,small?24:28],
+      ["#top .home-creative-copy h2",small?20:24,small?24:28],
+      ["#top .home-creative-description",small?15:16,small?15:16],
       ["#top>.home-worklist h2",small?20:24,small?24:28],
       ["#top>.home-worklist nav a",small?15:16,small?15:16],
       ["#top .home-artwork-title",small?15:16,small?15:16],
