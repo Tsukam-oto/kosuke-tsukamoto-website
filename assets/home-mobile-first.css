@@ -232,3 +232,9 @@
 #top .home-creative-inner a:focus-visible{outline:2px solid #fff;outline-offset:3px}
 @media(max-width:760px){#top>.home-creative-project{padding:0 20px 18px}#top .home-creative-inner{grid-template-columns:minmax(0,1fr);gap:12px;padding:20px}#top .home-creative-works a{padding:10px 0}}
 @media(max-width:350px){#top>.home-creative-project{padding-inline:15px}#top .home-creative-inner{padding:16px}}
+
+/* Release date and the single official external listening link, within the existing EP feature. */
+#top .home-feature-ep-date{display:block;font-family:var(--site-type-latin);font-size:var(--site-type-subtitle);font-weight:500;line-height:1.5;letter-spacing:.025em;color:var(--ink)}
+#top .home-feature-ep-listen{display:flex;align-items:center;gap:4px 18px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:4px 0}
+#top .home-feature-ep-listen a{display:inline-flex;align-items:center;min-height:44px;font-family:var(--site-type-serif);font-size:var(--site-type-link);text-decoration:underline;text-underline-offset:4px}
+#top .home-feature-ep-listen span{font-family:var(--site-type-sans);font-size:var(--site-type-label);color:var(--muted)}
