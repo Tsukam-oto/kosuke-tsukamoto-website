@@ -462,7 +462,9 @@ async function checkUcnucThanks(browser,engine){
   const page=await browser.newPage({viewport:{width,height:900},reducedMotion:"reduce"});
   await page.goto(BASE+"/special-thanks/ucnuc/",{waitUntil:"domcontentloaded"});
   assert.equal(await page.locator("h1").innerText(),"UCNUC");
-  assert.ok((await page.locator("main").innerText()).includes("marty"));
+  assert.ok((await page.locator("main").innerText()).includes("marty / ヤスタケ"));
+  assert.equal(await page.locator('a[href="https://www.ucnuc.jp/blog/post079"]').count(),1);
+  assert.ok((await page.locator("main").innerText()).includes("ヤスタケさんに担当"));
   assert.ok((await page.locator("main").innerText()).includes("録音からミックス"));
   assert.equal(await page.locator('a[href="https://ucnuc.jp/"]').count(),1);
   assert.equal(await page.locator('a[href="/releases/2026-11-22/"]').count()>=1,true);
