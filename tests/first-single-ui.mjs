@@ -762,12 +762,12 @@ async function testEngine(engineType,engine){
    assert.ok((await page.locator(".hero .summary").innerText()).includes("全6曲の1st EP"));
    assert.ok((await page.locator(".hero .summary").innerText()).includes("2026年12月18日（金）配信予定"));
    const heroLinks=page.locator(".release-hero-actions a");
-   assert.deepEqual((await heroLinks.allTextContents()).map(s=>s.replace(/\s+/g," ").trim()),["EPについて読む ↓","ティザーを見る ↓","Lyric Clip 01を見る ↓","ひとことを送る ↓","YouTubeチャンネルを見る ↗","TikTokを見る ↗"]);
+   assert.deepEqual((await heroLinks.allTextContents()).map(s=>s.replace(/\s+/g," ").trim()),["EPについて読む","ティザーを見る","Lyric Clip 01を見る","ひとことを送る","YouTubeチャンネルを見る","TikTokを見る"]);
     assert.equal(await page.locator('.release-hero-actions a[href="#lyric-clips"]').count(),1,"Lyric Clip 01 anchor is present");
    assert.equal(await page.locator("#artwork-project a[href=\"/voice-box/\"]").count(),1,"anonymous feedback is reachable");
    assert.equal(await page.locator("#artwork-project a[href=\"/releases/artwork-project/\"]").count(),1,"artwork participation is distinct");
-   const wrongArrows=await page.locator("a[href]").evaluateAll(links=>links.filter(a=>/[↗↓→]/.test(a.textContent)).filter(a=>{const href=a.getAttribute("href");const expected=href.startsWith("#")?"↓":new URL(href,location.href).origin===location.origin||new URL(href,location.href).origin==="https://kosuke-tsukamoto-website.pages.dev"?"→":"↗";return !a.textContent.trim().endsWith(expected);}).map(a=>a.textContent));
-   assert.deepEqual(wrongArrows,[],"arrows describe actual navigation");
+   const decorativeArrows=await page.locator("a[href], button").evaluateAll(nodes=>nodes.filter(el=>/[↗↓→]/.test(el.textContent)).map(el=>el.textContent.trim()));
+   assert.deepEqual(decorativeArrows,[],"EP contains no decorative link or button arrows");
    assert.equal(await page.locator('.release-hero-actions a[href="https://www.tiktok.com/@tsukam.oto.kos"]').count(),1,"TikTok is accessible from first ep hero");
    assert.ok((await page.locator(".eyebrow").innerText()).includes("1st EP"),"release is identified as first EP");
    assert.equal(await page.locator(".track-title").count(),6);

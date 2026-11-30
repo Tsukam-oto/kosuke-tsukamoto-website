@@ -12,10 +12,10 @@ document.addEventListener('DOMContentLoaded', () => {
     link.setAttribute('aria-label', '言葉を届ける（VOICE BOX）');
     const full = document.createElement('span');
     full.className = 'site-voice-full';
-    full.textContent = '言葉を届ける ↗';
+    full.textContent = '言葉を届ける';
     const small = document.createElement('span');
     small.className = 'site-voice-compact';
-    small.textContent = '届ける ↗';
+    small.textContent = '届ける';
     link.append(full, small);
     menu.before(link);
   }
@@ -43,7 +43,7 @@ document.addEventListener('DOMContentLoaded', () => {
     wrap.className = 'voice-poem-feedback';
     const link = document.createElement('a');
     link.href = '/voice-box/?poem=' + encodeURIComponent(id) + '#voice-form';
-    link.textContent = 'この言葉の感想を届ける →';
+    link.textContent = 'この言葉の感想を届ける';
     link.setAttribute('aria-label', '《' + poems[id] + '》の感想をVOICE BOXへ届ける');
     wrap.append(link);
     item.append(wrap);
