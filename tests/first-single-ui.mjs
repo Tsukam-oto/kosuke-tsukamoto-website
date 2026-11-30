@@ -561,19 +561,26 @@ async function checkHomepage(browser,engine){
     assert.equal(await page.locator("#top > .home-feature-ep").count(),1,"EP appears once as compact feature");
     assert.equal(await page.locator("#top > .home-feature-artwork").count(),1,"small jacket-project link exists");
     assert.equal(await page.locator("#top > .home-worklist nav a").count(),3,"choral, instrumental and school song links");
-    assert.equal(await page.locator("#top > .site05-entrances").count(),0,"giant entrance cards do not return");
+    assert.equal(await page.locator("#top .hero .site05-entrances").count(),1,"protected four-entrance navigation is restored");
+    assert.deepEqual(await page.locator("#top .site05-entrances a:not(.entrance-thanks)").evaluateAll(nodes=>nodes.map(n=>n.getAttribute("href"))),["/works/","/lyrics/","/music-education/","/voice-box/"],"four protected destinations");
+    assert.equal(await page.locator("#top .site05-entrances a").count(),5,"four entries and one SPECIAL THANKS");
+    assert.equal(await page.locator("#top .site05-entrances a [aria-hidden=true]").count(),0,"no decorative arrows in entrance cards");
+    assert.equal(await page.locator("#top .home-sub-links").count(),0,"no duplicate text navigation");
+    assert.equal(await page.locator("#top .home-artwork-arrow, #top .home-worklist [aria-hidden=true]").count(),0,"no redundant arrows");
+    assert.deepEqual(await page.locator("#top .home-thanks-card").evaluateAll(nodes=>nodes.map(n=>n.getAttribute("href"))),["/special-thanks/eastgate/","/special-thanks/ucnuc/","/special-thanks/#jacket-artwork-thanks"],"equal credit hierarchy");
+    assert.equal(await page.locator("#top .home-thanks-grid audio").count(),0,"recording remains on its dedicated page");
     assert.equal(await page.locator("#home-latest-primary").count(),1,"one latest update is featured");
     assert.equal(await page.locator("#home-latest-secondary").count(),0,"a second latest headline is not advertised");
     assert.equal(await page.locator(".home-latest-name").innerText(),"最新");
     assert.equal(await page.locator("#news > .wrap > .news-list > .news-item").count(),2,"current TOPICS are compact");
     assert.equal(await page.locator("#news .topics-history").evaluate(el=>el.open),false,"previous updates remain collapsed");
     assert.equal(await page.locator("#lyric-draw").count(),1,"LYRIC BOX retains interaction");
-    assert.equal(await page.locator("#deai-live").count(),1,"featured live recording is retained");
+    assert.equal(await page.locator("#deai-live").getAttribute("href"),"/special-thanks/eastgate/","legacy recording anchor leads to dedicated recording");
     for(const route of ["/releases/2026-11-22/","/releases/artwork-project/","/works/ongaku-no-fuukei/","/works/kotoba-wo-tebanashite/","/school-song/"]){
       assert.ok(await page.locator('#top a[href="'+route+'"]').count(),engine+" at "+width+": route "+route+" is visible in homepage DOM");
     }
     const positions=await page.evaluate(()=>{
-      const selectors=[".home-latest-update",".hero",".home-feature-ep",".home-feature-artwork",".home-worklist",".home-sub-links",".news"];
+      const selectors=[".home-latest-update",".hero",".home-feature-ep",".home-feature-artwork",".home-worklist",".news",".lyric-box-section",".home-thanks",".short-about"];
       return selectors.map(selector=>document.querySelector("#top > "+selector).getBoundingClientRect().top);
     });
     assert.ok(positions.every((top,i)=>i===0||top>=positions[i-1]),engine+" at "+width+": main sections must be in visual order");

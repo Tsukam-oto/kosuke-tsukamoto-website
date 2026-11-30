@@ -161,3 +161,32 @@
   #top .home-feature-ep-title{font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){#top a{scroll-behavior:auto}}
+
+/* Design contract v1: recover the original four entrances (pre-#106) without decorative arrows. */
+#top .site05-entrances a{grid-template-columns:minmax(0,1fr);min-width:0;min-height:84px}
+#top .site05-entrances a:hover,#top .site05-entrances a:focus-visible{border-color:var(--ink)}
+#top .site05-entrances a.entrance-thanks{min-height:52px}
+#top .site05-entrances .type-unit{display:inline-block;white-space:nowrap}
+#top>.home-feature-artwork a{grid-template-columns:minmax(0,1fr)}
+#top>.home-worklist nav a span:last-child{font:inherit}
+#top>.home-worklist nav a:hover{text-decoration:underline;text-underline-offset:4px}
+#top>.home-thanks{padding:48px max(5vw,20px);border-top:1px solid var(--line)}
+#top>.home-thanks h2{font-size:clamp(24px,3vw,36px);line-height:1.5;margin:0 0 22px}
+#top>.home-thanks .section-kicker{margin-bottom:10px}
+#top .home-thanks-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#top .home-thanks-card{display:grid;align-content:start;gap:8px;min-width:0;padding:20px;background:var(--white);border:1px solid var(--line)}
+#top .home-thanks-card>span{font:400 13px/1.7 var(--sans);color:var(--muted);overflow-wrap:anywhere}
+#top .home-thanks-card>span:first-child{font-size:10px;font-weight:700;letter-spacing:.06em}
+#top .home-thanks-card strong{font-size:clamp(18px,2vw,24px);line-height:1.5;overflow-wrap:anywhere}
+#top .home-thanks-card:hover{border-color:var(--ink)}
+#top .home-thanks-all{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;text-decoration:underline;text-underline-offset:4px}
+#top .home-thanks-card:focus-visible,#top .home-thanks-all:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media(max-width:760px){
+ #top .site05-entrances{margin:18px 0 8px;gap:8px}
+ #top .site05-entrances a{min-height:74px;padding:12px}
+ #top .site05-entrances a.entrance-thanks{min-height:48px}
+ #top .site05-entrances strong{font-size:clamp(15px,4.5vw,19px)}
+ #top>.home-thanks{padding:32px 20px}
+ #top .home-thanks-grid{grid-template-columns:minmax(0,1fr)}
+ #top .home-thanks-card{padding:15px}
+}
