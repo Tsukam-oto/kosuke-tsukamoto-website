@@ -153,3 +153,13 @@ main :is(input,textarea,select){max-width:100%;min-width:0}
 .creative-project-page .project-principles h3{margin:0 0 8px}
 .creative-project-page .project-subheading{margin:24px 0 8px}
 @media(max-width:760px){.creative-project-page .project-principles{grid-template-columns:1fr}.creative-project-page .project-principles article{padding:12px 0}.creative-project-page .project-index{gap:0 16px}}
+
+/* v1.4: opt-in editorial typography. Preserve all authored poem lines and media. */
+body.editorial-v14 main h1{font-family:var(--site-type-serif);font-size:var(--site-type-page);font-weight:500;line-height:1.4;letter-spacing:.02em}
+body.editorial-v14 main h2{font-family:var(--site-type-serif);font-size:var(--site-type-section);font-weight:500;line-height:1.5;letter-spacing:.02em}
+body.editorial-v14 main h3{font-family:var(--site-type-serif);font-size:var(--site-type-subtitle);font-weight:500;line-height:1.5;letter-spacing:.02em}
+body.editorial-v14 main :is(.discover-name,.work .name,.work-title,.work-name-phrase){font-family:var(--site-type-serif);font-size:var(--site-type-card);font-weight:500;line-height:1.65}
+body.editorial-v14 main :is(.discover-note,.work-note,.work-year,.work-link-caption){font-family:var(--site-type-sans);font-size:var(--site-type-label);line-height:1.7}
+body.editorial-v14 main :is(.discover-action,.more-link,.text-link,.release-secondary-link){font-size:var(--site-type-link);line-height:1.7;text-decoration:underline;text-underline-offset:4px}
+body.editorial-v14 main .work .name{text-decoration:underline;text-underline-offset:4px}
+body.editorial-v14 main a:focus-visible{outline:2px solid currentColor;outline-offset:4px}

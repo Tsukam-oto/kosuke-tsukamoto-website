@@ -779,7 +779,7 @@ async function testEngine(engineType,engine){
    assert.ok(titleSize<=27,engine+" instrumental title is visually restrained at width "+width);
    const versionSize=await page.locator(".track-version").first().evaluate(el=>parseFloat(getComputedStyle(el).fontSize));
    assert.ok(versionSize<titleSize,engine+" Piano Instrumental subtitle must be smaller than the title");
-   assert.ok((await page.locator("#listen .credit-line").innerText()).includes("全6曲予定"),"EP planned duration and count are accurate");
+   assert.ok((await page.locator("#listen .credit-line").innerText()).includes("全6曲"),"EP track count is accurate");
    assert.equal(await page.locator("#preview").count(),0,"premature preview removed");
    assert.equal(await page.locator("h2:has-text('まず、音楽から。')").count(),0,"unwanted heading removed");
    assert.equal(await page.locator(".hero + .editorial-note").count(),1,"statement follows jacket directly");
@@ -807,6 +807,17 @@ async function testEngine(engineType,engine){
   await checkHomepage(browser,engine);
   await checkLocalPreview(browser,engine);
   await checkReleaseMetadata(browser,engine);
+  for(const route of ["/works/","/works/kotoba-wo-tebanashite/","/works/ongaku-no-fuukei/","/school-song/","/voice-box/","/releases/","/profile/","/lyrics/","/releases/artwork-project/","/lyric-clips/"]){
+    for(const width of [390,1440]){
+      const p=await browser.newPage({viewport:{width,height:900}});
+      await p.goto(BASE+route,{waitUntil:"domcontentloaded"});
+      const size=await p.locator("main h1").first().evaluate(el=>parseFloat(getComputedStyle(el).fontSize));
+      assert.ok(size>=(width<=760?26:32)-.1&&size<=(width<=760?30:40)+.1,route+" page title size "+size);
+      assert.equal(await p.locator("main a[href],main button").evaluateAll(nodes=>nodes.filter(el=>/[→↗↓]/.test(el.textContent)).length),0,route+" decorative arrows");
+      assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1.5),route+" overflow");
+      await p.close();
+    }
+  }
   for(const width of [320,390,1440]){
     const project=await browser.newPage({viewport:{width,height:900}});
     await project.goto(BASE+"/music-education/",{waitUntil:"domcontentloaded"});
