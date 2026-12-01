@@ -17,3 +17,20 @@
 - 検索順位、表示回数、クリック率、インデックスの実態はSearch Consoleで別途確認。検索エンジンによるサイトリンク選択は指定できない。
 
 - 2026-11-30追記：narasu審査完了通知と本人提供LinkMAPに基づき、配信予定日12/18と共通リンクを反映。実際のストア公開確認は別途必要。
+
+## 2026-12-01 表示統一 v1.4
+主要10ページ・個別作品13ページ・追加12ページの明朝見出し、文字サイズ、装飾矢印を統一。静的HTMLの矢印付きリンク/ボタンは 169 → 0。href・音源・画像・iframeタグを変更前後で比較し保持を確認。トップ、EP特設、創作プロジェクトの固有設計は維持。前回のテスト失敗原因である旧表記「全6曲予定」の期待値を現行「全6曲」へ修正。代表ページのブラウザ検査を追加。実ブラウザ検査の完了・公開反映・フォームや音源の動作は未確認。
+追加分:
+- works/ongaku-no-fuukei/natsu-wo-suikonde/index.html: 4 → 0
+- works/ongaku-no-fuukei/haru-ni-afurete/index.html: 4 → 0
+- works/ongaku-no-fuukei/korekara/index.html: 2 → 0
+- works/ongaku-no-fuukei/tadanaka/index.html: 4 → 0
+- works/ongaku-no-fuukei/harewataru-sora/index.html: 4 → 0
+- works/ongaku-no-fuukei/anata-to/index.html: 2 → 0
+- works/ongaku-no-fuukei/asa-ni-nattara/index.html: 4 → 0
+- works/ongaku-no-fuukei/deai/index.html: 5 → 0
+- works/ongaku-no-fuukei/negai/index.html: 4 → 0
+- contact/index.html: 1 → 0
+- special-thanks/ucnuc/index.html: 0 → 0
+- special-thanks/eastgate/index.html: 2 → 0
+未取得・要確認：voices/index.html changed link/media
