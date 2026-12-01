@@ -807,7 +807,7 @@ async function testEngine(engineType,engine){
   await checkHomepage(browser,engine);
   await checkLocalPreview(browser,engine);
   await checkReleaseMetadata(browser,engine);
-  for(const route of ["/works/","/works/kotoba-wo-tebanashite/","/works/ongaku-no-fuukei/","/school-song/","/voice-box/","/releases/","/profile/","/lyrics/","/releases/artwork-project/","/lyric-clips/"]){
+  for(const route of ["/works/","/works/kotoba-wo-tebanashite/","/works/ongaku-no-fuukei/","/school-song/","/voice-box/","/releases/","/profile/","/lyrics/","/releases/artwork-project/","/lyric-clips/","/voices/","/works/aoiro-no-shi/","/works/ongaku-no-fuukei/anata-to/"]){
     for(const width of [390,1440]){
       const p=await browser.newPage({viewport:{width,height:900}});
       await p.goto(BASE+route,{waitUntil:"domcontentloaded"});
