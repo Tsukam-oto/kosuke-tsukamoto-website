@@ -291,3 +291,20 @@
 #top>.home-latest-update{max-width:1240px;margin:0 auto}
 #top>.home-feature-ep{padding-top:20px}
 @media(max-width:760px){#top .home-creative-inner{padding:18px 20px}#top>.home-feature-ep{padding-top:12px}}
+
+/* v1.9: approved portrait review. Keep the existing illustration with the four entrances. */
+#top>.hero{max-width:1240px;margin-inline:auto;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(16px,3vw,32px);align-items:center;padding-top:28px;padding-bottom:24px}
+#top>.hero .hero-copy{display:block;min-width:0;max-width:none;grid-row:auto}
+#top>.hero .hero-visual{grid-row:auto;min-width:0;width:100%;margin:0;align-self:center;justify-content:center}
+#top>.hero .portrait-frame{width:min(100%,390px);max-width:390px;min-width:0;margin:0;box-shadow:none}
+#top>.hero .portrait-frame img{display:block;width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;filter:grayscale(1) contrast(1.08) brightness(1.02)}
+#top>.hero .portrait-caption{position:static;left:auto;bottom:auto;width:100%;max-width:100%;min-width:0;margin:0;padding:10px 12px;background:transparent;color:var(--ink);border-top:1px solid var(--line)}
+#top>.hero .portrait-caption span{font-size:10px;opacity:1;letter-spacing:.08em;margin-bottom:4px}
+#top>.hero .portrait-caption strong{font-family:var(--site-type-sans);font-size:var(--site-type-label);font-weight:500;line-height:1.6}
+#top>.hero .site05-entrances{margin-bottom:0}
+@media(max-width:760px){
+ #top>.hero{display:flex;flex-direction:column;align-items:stretch;gap:18px;padding-top:22px;padding-bottom:20px}
+ #top>.hero .portrait-frame{width:min(100%,290px);max-width:290px;margin:auto}
+ #top>.hero .portrait-frame img{height:210px;max-height:210px;object-fit:contain;object-position:center}
+ #top>.hero .portrait-caption{text-align:center;padding:8px 10px}
+}

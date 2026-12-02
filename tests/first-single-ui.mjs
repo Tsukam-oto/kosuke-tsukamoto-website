@@ -640,6 +640,10 @@ async function checkHomepage(browser,engine){
       const height=await a.evaluate(el=>el.getBoundingClientRect().height);
       assert.ok(height>=44,engine+" at "+width+": work link touch area");
     }
+    const introLayout=await page.evaluate(()=>{const copy=document.querySelector("#top>.hero .hero-copy").getBoundingClientRect(), image=document.querySelector("#top>.hero .hero-visual").getBoundingClientRect(), entries=document.querySelector("#top .site05-entrances").getBoundingClientRect();return {copyRight:copy.right,imageLeft:image.left,imageTop:image.top,entryBottom:entries.bottom};});
+    if(width>760)assert.ok(introLayout.imageLeft>=introLayout.copyRight-1,"portrait is to the right of the introduction");
+    else assert.ok(introLayout.imageTop>=introLayout.entryBottom-1,"portrait is below the entrances on mobile");
+    assert.equal(await page.locator("#top .portrait-frame img").getAttribute("src"),"assets/conducting-scene.webp","original illustration preserved");
     if(width<=430){
       const portraitHeight=await page.locator("#top > .hero .portrait-frame img").evaluate(el=>el.getBoundingClientRect().height);
       assert.ok(portraitHeight<=220,engine+" at "+width+": portrait remains compact on mobile");
