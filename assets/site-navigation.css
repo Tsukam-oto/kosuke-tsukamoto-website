@@ -28,3 +28,9 @@
   .voice-poem-feedback{margin-left:16px;margin-right:16px}
 }
 @media(prefers-reduced-motion:reduce){.site-header .site-voice-quicklink{transition:none}}
+
+/* v1.6: bilingual, legible menu; priority destinations first. */
+.site-menu nav a:has(.site-nav-jp){display:grid;grid-template-columns:minmax(0,1fr);align-content:center;gap:2px;padding:8px 12px;min-height:48px;letter-spacing:0}
+.site-menu nav .site-nav-jp{font-family:var(--site-type-sans,Arial,sans-serif);font-size:14px;font-weight:500;line-height:1.45}
+.site-menu nav .site-nav-en{font:500 10px/1.4 Arial,sans-serif;color:#666;letter-spacing:.05em}
+.site-menu nav a[aria-current=page]{background:#e4e4e1}

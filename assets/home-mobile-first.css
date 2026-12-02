@@ -269,3 +269,42 @@
  #top>.home-feature-ep .home-feature-ep-link{grid-template-columns:72px minmax(0,1fr) 10px;gap:8px;padding:10px}
  #top .home-feature-ep-art{width:72px;height:72px}
 }
+
+/* v1.6: separate EP information from the independent listening action. */
+#top .home-ep-detail-caption{font-family:var(--site-type-sans);font-size:var(--site-type-label);color:var(--muted);margin-right:auto}
+#top .home-feature-ep-listen{display:flex;gap:0 16px;align-items:center;flex-wrap:wrap}
+#top .home-feature-ep-listen .home-music-link{font-weight:500;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:760px){#top .home-ep-detail-caption{display:none}#top .home-feature-ep-listen{justify-content:flex-end}}
+
+/* v1.7: album title, date, and the two explicit destinations; no arrow glyph. */
+#top>.home-feature-ep .home-feature-ep-link{grid-template-columns:144px minmax(0,1fr)}
+#top .home-ep-detail-label{display:block;margin-top:8px;font-family:var(--site-type-sans);font-size:var(--site-type-link);font-weight:500;text-decoration:underline;text-underline-offset:4px}
+#top .home-feature-ep-listen{justify-content:flex-start;border:1px solid var(--line);border-top:0;background:var(--white);padding:0 20px}
+#top .home-feature-ep-listen .home-music-link{font-family:var(--site-type-sans)}
+@media(max-width:760px){#top>.home-feature-ep .home-feature-ep-link{grid-template-columns:100px minmax(0,1fr);gap:12px}#top .home-feature-ep-art{width:100px;height:100px}#top .home-feature-ep-listen{padding:0 12px}}
+@media(max-width:350px){#top>.home-feature-ep .home-feature-ep-link{grid-template-columns:76px minmax(0,1fr);gap:8px}#top .home-feature-ep-art{width:76px;height:76px}}
+
+/* v1.8: homepage is an introduction and navigation, not a duplicate of detail pages. */
+#top .home-creative-inner{grid-template-columns:minmax(0,1fr);gap:0;padding:24px 32px}
+#top .home-creative-description{margin-bottom:0}
+#top .home-creative-copy h2{margin-bottom:6px}
+#top>.home-latest-update{max-width:1240px;margin:0 auto}
+#top>.home-feature-ep{padding-top:20px}
+@media(max-width:760px){#top .home-creative-inner{padding:18px 20px}#top>.home-feature-ep{padding-top:12px}}
+
+/* v1.9: approved portrait review. Keep the existing illustration with the four entrances. */
+#top>.hero{max-width:1240px;margin-inline:auto;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(16px,3vw,32px);align-items:center;padding-top:28px;padding-bottom:24px}
+#top>.hero .hero-copy{display:block;min-width:0;max-width:none;grid-row:auto}
+#top>.hero .hero-visual{grid-row:auto;min-width:0;width:100%;margin:0;align-self:center;justify-content:center}
+#top>.hero .portrait-frame{width:min(100%,390px);max-width:390px;min-width:0;margin:0;box-shadow:none}
+#top>.hero .portrait-frame img{display:block;width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;filter:grayscale(1) contrast(1.08) brightness(1.02)}
+#top>.hero .portrait-caption{position:static;left:auto;bottom:auto;width:100%;max-width:100%;min-width:0;margin:0;padding:10px 12px;background:transparent;color:var(--ink);border-top:1px solid var(--line)}
+#top>.hero .portrait-caption span{font-size:10px;opacity:1;letter-spacing:.08em;margin-bottom:4px}
+#top>.hero .portrait-caption strong{font-family:var(--site-type-sans);font-size:var(--site-type-label);font-weight:500;line-height:1.6}
+#top>.hero .site05-entrances{margin-bottom:0}
+@media(max-width:760px){
+ #top>.hero{display:flex;flex-direction:column;align-items:stretch;gap:18px;padding-top:22px;padding-bottom:20px}
+ #top>.hero .portrait-frame{width:min(100%,290px);max-width:290px;margin:auto}
+ #top>.hero .portrait-frame img{height:210px;max-height:210px;object-fit:contain;object-position:center}
+ #top>.hero .portrait-caption{text-align:center;padding:8px 10px}
+}

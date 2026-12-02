@@ -34,3 +34,4 @@
 - special-thanks/ucnuc/index.html: 0 → 0
 - special-thanks/eastgate/index.html: 2 → 0
 未取得・要確認：voices/index.html changed link/media
+2026-12-02：VOICESの4装飾矢印を除去し、共通書体を適用。既存リンク・メディアの一致を確認。旧PR #114はmainの変更と競合し未マージだったため、最新mainへ再適用。

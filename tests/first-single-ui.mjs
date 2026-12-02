@@ -203,7 +203,7 @@ async function checkTeaser(browser,engine){
   await page.route("**/assets/releases/first-single-media.json",route=>route.fulfill({status:200,contentType:"application/json",body:JSON.stringify(fixture)}));
   await page.goto(BASE+"/releases/",{waitUntil:"domcontentloaded"});
   await page.locator("#releases-teaser-link").waitFor({state:"visible"});
-  assert.equal(await page.locator(".release-secondary-link").count(),4,"teaser, Lyric Clips, YouTube, and TikTok links are available");
+  assert.equal(await page.locator(".release-secondary-link").count(),5,"teaser, Lyric Clips, YouTube, TikTok and LinkMAP links are available");
    assert.equal(await page.locator('.release-secondary-link[href="/lyric-clips/"]').count(),1,"Lyric Clips archive stays linked from releases");
   assert.equal(await page.locator('.release-secondary-link[href="https://www.tiktok.com/@tsukam.oto.kos"]').count(),1,"official TikTok destination remains available");
   assert.equal(await page.locator('.release-secondary-link[href="https://www.youtube.com/channel/UC3mLzMQottVyAoX3goOAouA"]').count(),1,"official YouTube destination remains available");
@@ -465,10 +465,10 @@ async function checkUcnucThanks(browser,engine){
   assert.ok((await page.locator("main").innerText()).includes("marty / ヤスタケ"));
   assert.equal(await page.locator('a[href="https://www.ucnuc.jp/blog/post079"]').count(),1);
   assert.ok((await page.locator("main").innerText()).includes("ヤスタケさんに担当"));
-  assert.ok((await page.locator("main").innerText()).includes("録音からミックス"));
+  assert.ok((await page.locator("main").innerText()).includes("レコーディングはmartyさん"));
   assert.equal(await page.locator('a[href="https://ucnuc.jp/"]').count(),1);
   assert.equal(await page.locator('a[href="/releases/2026-11-22/"]').count()>=1,true);
-  assert.ok(!(await page.locator("main").innerText()).includes("マスタリング"),"unconfirmed mastering is not attributed");
+  assert.ok((await page.locator("main").innerText()).includes("ミックスとマスタリングはヤスタケさんに担当"),"studio-confirmed mixing and mastering credit");
   const doc=await page.evaluate(()=>[document.documentElement.scrollWidth,document.documentElement.clientWidth]);
   assert.ok(doc[0]<=doc[1]+1.5,engine+" UCNUC horizontal overflow "+width);
   if(width===375)await page.screenshot({path:output+"/"+engine+"-ucnuc-375.png",fullPage:true,animations:"disabled"});
@@ -479,6 +479,8 @@ async function checkUcnucThanks(browser,engine){
   await index.goto(BASE+"/special-thanks/#jacket-artwork-thanks",{waitUntil:"domcontentloaded"});
   assert.equal(await index.locator('a[href="/special-thanks/ucnuc/"]').count(),1,"SPECIAL THANKS retains UCNUC");
   assert.equal(await index.locator('#ep-recording-thanks a[href="https://ucnuc.jp/"]').count(),1,"studio homepage accessible directly from thanks");
+  assert.deepEqual(await index.locator("#ep-recording-thanks .studio-credit-links a").evaluateAll(nodes=>nodes.map(a=>a.getAttribute("href"))),["https://www.ucnuc.jp/blog/post079","/special-thanks/ucnuc/","https://ucnuc.jp/"],"direct blog and studio links");
+  assert.equal(await index.locator("#ep-recording-thanks .studio-credit-links a").evaluateAll(nodes=>new Set(nodes.map(a=>getComputedStyle(a).fontFamily)).size),1,"consistent studio link typeface");
   assert.equal(await index.locator('a[href="/special-thanks/eastgate/"]').count(),1,"SPECIAL THANKS retains the choir");
   assert.deepEqual(await index.locator("article.person > div:first-child > h3").evaluateAll(nodes=>nodes.map(n=>n.textContent.replace(/\s/g,""))),["UCNUC","ジャケットイラスト","北千住イーストゲート合唱団"],"credit order is consistent with home");
   assert.equal(await index.locator("#choir-thanks audio").count(),1,"live audio belongs to choir credit");
@@ -576,23 +578,24 @@ async function checkHomepage(browser,engine){
     assert.equal(await page.locator('#top .home-music-link[href="https://link-map.jp/links/g0cbpeV-"]').count(),1,"one official listening link on home");
     assert.ok((await page.locator("#home-latest-primary").innerText()).includes("12月18日"),"latest release date announcement");
     assert.equal(await page.locator("#top > .home-creative-project").count(),1,"permanent central project feature");
-    assert.deepEqual(await page.locator("#top .home-creative-project a").evaluateAll(nodes=>nodes.map(n=>n.getAttribute("href"))),["/music-education/","/works/ongaku-no-fuukei/anata-to/","/works/ongaku-no-fuukei/korekara/"],"central project and work routes");
-    assert.equal(await page.locator("#top > .home-feature-artwork").count(),1,"small jacket-project link exists");
-    assert.equal(await page.locator("#top > .home-worklist nav a").count(),3,"choral, instrumental and school song links");
+    assert.deepEqual(await page.locator("#top .home-creative-project a").evaluateAll(nodes=>nodes.map(n=>n.getAttribute("href"))),["/music-education/"],"one central project overview link");
+    assert.equal(await page.locator("#top > .home-feature-artwork").count(),0,"jacket recruitment stays in EP detail and news");
+    assert.equal(await page.locator("#top > .home-worklist").count(),0,"work categories belong on the works page");
     assert.equal(await page.locator("#top .hero .site05-entrances").count(),1,"protected four-entrance navigation is restored");
     assert.deepEqual(await page.locator("#top .site05-entrances a:not(.entrance-thanks)").evaluateAll(nodes=>nodes.map(n=>n.getAttribute("href"))),["/works/","/lyrics/","/music-education/","/voice-box/"],"four protected destinations");
     assert.equal(await page.locator("#top .site05-entrances a").count(),5,"four entries and one SPECIAL THANKS");
     assert.equal(await page.locator("#top .site05-entrances a [aria-hidden=true]").count(),0,"no decorative arrows in entrance cards");
     assert.equal(await page.locator("#top .home-sub-links").count(),0,"no duplicate text navigation");
     assert.equal(await page.locator("#top .home-artwork-arrow, #top .home-worklist [aria-hidden=true]").count(),0,"no redundant arrows");
-    assert.deepEqual(await page.locator("#top .home-thanks-card").evaluateAll(nodes=>nodes.map(n=>n.getAttribute("href"))),["/special-thanks/ucnuc/","/special-thanks/#jacket-artwork-thanks","/special-thanks/eastgate/"],"UCNUC first and equal credit hierarchy");
+    assert.equal(await page.locator("#top .home-thanks-card").count(),0,"credit details belong on SPECIAL THANKS");
+    assert.equal(await page.locator("#home-thanks").getAttribute("href"),"/special-thanks/","visible acknowledgement entrance retained");
     assert.equal(await page.locator("#top .home-thanks-grid audio").count(),0,"recording remains on its dedicated page");
     assert.ok((await page.locator("#top .home-feature-ep-title").evaluate(el=>getComputedStyle(el).fontFamily)).includes("Hiragino Mincho ProN"),"EP title uses serif role");
-    for(const selector of ["#top .home-worklist h2","#top .home-worklist nav a","#top .home-artwork-title"]){
+    for(const selector of ["#top .home-creative-copy h2","#top .site05-entrances a:not(.entrance-thanks) strong"]){
       const families=await page.locator(selector).evaluateAll(nodes=>nodes.map(el=>getComputedStyle(el).fontFamily));
       assert.ok(families.length>0&&families.every(f=>f.includes("Hiragino Mincho ProN")),"editorial entrance uses serif role: "+selector);
     }
-    assert.ok((await page.locator("#top .home-artwork-desc").evaluate(el=>getComputedStyle(el).fontFamily)).includes("Hiragino Kaku Gothic ProN"),"metadata remains sans");
+
     assert.equal(await page.locator("#home-latest-primary").count(),1,"one latest update is featured");
     assert.equal(await page.locator("#home-latest-secondary").count(),0,"a second latest headline is not advertised");
     assert.equal(await page.locator(".home-latest-name").innerText(),"最新");
@@ -600,11 +603,11 @@ async function checkHomepage(browser,engine){
     assert.equal(await page.locator("#news .topics-history").evaluate(el=>el.open),false,"previous updates remain collapsed");
     assert.equal(await page.locator("#lyric-draw").count(),1,"LYRIC BOX retains interaction");
     assert.equal(await page.locator("#deai-live").getAttribute("href"),"/special-thanks/eastgate/","legacy recording anchor leads to dedicated recording");
-    for(const route of ["/releases/2026-11-22/","/releases/artwork-project/","/works/ongaku-no-fuukei/","/works/kotoba-wo-tebanashite/","/school-song/"]){
+    for(const route of ["/releases/2026-11-22/","/releases/artwork-project/","/works/","/special-thanks/","/music-education/"]){
       assert.ok(await page.locator('#top a[href="'+route+'"]').count(),engine+" at "+width+": route "+route+" is visible in homepage DOM");
     }
     const positions=await page.evaluate(()=>{
-      const selectors=[".home-latest-update",".home-feature-ep",".hero",".home-thanks",".home-creative-project",".home-feature-artwork",".home-worklist",".news",".lyric-box-section",".short-about"];
+      const selectors=[".home-feature-ep",".hero",".home-latest-update",".news",".home-creative-project",".lyric-box-section"];
       return selectors.map(selector=>document.querySelector("#top > "+selector).getBoundingClientRect().top);
     });
     assert.ok(positions.every((top,i)=>i===0||top>=positions[i-1]),engine+" at "+width+": main sections must be in visual order");
@@ -617,30 +620,30 @@ async function checkHomepage(browser,engine){
       ["#top>.news .section-title",small?20:24,small?24:28],
       ["#top .home-creative-copy h2",small?20:24,small?24:28],
       ["#top .home-creative-description",small?15:16,small?15:16],
-      ["#top>.home-worklist h2",small?20:24,small?24:28],
-      ["#top>.home-worklist nav a",small?15:16,small?15:16],
-      ["#top .home-artwork-title",small?15:16,small?15:16],
       ["#top .lyric-box-section .lyric-box-intro .section-title",small?20:24,small?24:28],
       ["#top .home-feature-ep-title",small?20:24,small?24:28],
       ["#top .site05-entrances a:not(.entrance-thanks) strong",16,small?18:20],
-      ["#top .home-thanks-card strong",small?18:20,small?20:24],
-      ["#top .home-thanks-card>span:not(:first-child)",12,12],
       ["#top .lyric-box-section #lyric-stage .fragment-text",small?18:20,small?20:24]
     ];
     for(const [selector,min,max] of sizeContract){
       const sizes=await page.locator(selector).evaluateAll(nodes=>nodes.map(el=>parseFloat(getComputedStyle(el).fontSize)));
       assert.ok(sizes.length>0 && sizes.every(n=>n>=min-.1&&n<=max+.1),engine+" "+width+"px: "+selector+" font sizes "+sizes.join(",")+" outside "+min+"–"+max);
     }
-    const artwork=page.locator("#top > .home-feature-artwork a");
-    const artHeight=await artwork.evaluate(el=>el.getBoundingClientRect().height);
-    assert.ok(artHeight>=44,engine+" at "+width+": artwork link touch area");
+    assert.ok(await page.locator("#home-thanks").evaluate(el=>el.getBoundingClientRect().height)>=44,"SPECIAL THANKS touch area");
     const epHeight=await page.locator("#top > .home-feature-ep .home-feature-ep-link").evaluate(el=>el.getBoundingClientRect().height);
     assert.ok(epHeight>=44,engine+" at "+width+": EP link touch area");
+    assert.equal(await page.locator("#top .home-feature-chevron").count(),0,"EP uses a readable text label instead of an arrow");
+    assert.deepEqual(await page.locator(".site-menu nav a").evaluateAll(nodes=>nodes.map(el=>el.getAttribute("href"))),["/releases/","/music-education/","/special-thanks/","/works/","/lyrics/","/#lyric-box","/voice-box/","/profile/","/contact/"],"primary destinations in shared menu");
+    assert.equal(await page.locator(".site-menu nav a[href=\"/releases/\"]").count(),1,"one release menu destination");
     assert.ok(await page.locator("#top .home-music-link").evaluate(el=>el.getBoundingClientRect().height)>=44,"LinkMAP touch area");
-    for(const a of await page.locator("#top > .home-worklist nav a").all()){
+    for(const a of await page.locator("#top .site05-entrances a").all()){
       const height=await a.evaluate(el=>el.getBoundingClientRect().height);
       assert.ok(height>=44,engine+" at "+width+": work link touch area");
     }
+    const introLayout=await page.evaluate(()=>{const copy=document.querySelector("#top>.hero .hero-copy").getBoundingClientRect(), image=document.querySelector("#top>.hero .hero-visual").getBoundingClientRect(), entries=document.querySelector("#top .site05-entrances").getBoundingClientRect();return {copyRight:copy.right,imageLeft:image.left,imageTop:image.top,entryBottom:entries.bottom};});
+    if(width>760)assert.ok(introLayout.imageLeft>=introLayout.copyRight-1,"portrait is to the right of the introduction");
+    else assert.ok(introLayout.imageTop>=introLayout.entryBottom-1,"portrait is below the entrances on mobile");
+    assert.equal(await page.locator("#top .portrait-frame img").getAttribute("src"),"assets/conducting-scene.webp","original illustration preserved");
     if(width<=430){
       const portraitHeight=await page.locator("#top > .hero .portrait-frame img").evaluate(el=>el.getBoundingClientRect().height);
       assert.ok(portraitHeight<=220,engine+" at "+width+": portrait remains compact on mobile");
@@ -649,7 +652,7 @@ async function checkHomepage(browser,engine){
       await page.screenshot({path:output+"/"+engine+"-homepage-new-"+width+".png",fullPage:true,animations:"disabled"});
     }
     await context.close();
-    log(engine+" homepage "+width+"px","one EP; jacket call; three works; no overflow");
+    log(engine+" homepage "+width+"px","one EP; four entrances; compact project; no overflow");
   }
 
   // The original announcement modal remains backward-compatible on its launch date.
@@ -808,7 +811,7 @@ async function testEngine(engineType,engine){
   await checkHomepage(browser,engine);
   await checkLocalPreview(browser,engine);
   await checkReleaseMetadata(browser,engine);
-  for(const route of ["/works/","/works/kotoba-wo-tebanashite/","/works/ongaku-no-fuukei/","/school-song/","/voice-box/","/releases/","/profile/","/lyrics/","/releases/artwork-project/","/lyric-clips/"]){
+  for(const route of ["/works/","/works/kotoba-wo-tebanashite/","/works/ongaku-no-fuukei/","/school-song/","/voice-box/","/releases/","/profile/","/lyrics/","/releases/artwork-project/","/lyric-clips/","/voices/","/works/aoiro-no-shi/","/works/ongaku-no-fuukei/anata-to/"]){
     for(const width of [390,1440]){
       const p=await browser.newPage({viewport:{width,height:900}});
       await p.goto(BASE+route,{waitUntil:"domcontentloaded"});
