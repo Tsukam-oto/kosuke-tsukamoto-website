@@ -465,10 +465,10 @@ async function checkUcnucThanks(browser,engine){
   assert.ok((await page.locator("main").innerText()).includes("marty / ヤスタケ"));
   assert.equal(await page.locator('a[href="https://www.ucnuc.jp/blog/post079"]').count(),1);
   assert.ok((await page.locator("main").innerText()).includes("ヤスタケさんに担当"));
-  assert.ok((await page.locator("main").innerText()).includes("録音からミックス"));
+  assert.ok((await page.locator("main").innerText()).includes("レコーディングはmartyさん"));
   assert.equal(await page.locator('a[href="https://ucnuc.jp/"]').count(),1);
   assert.equal(await page.locator('a[href="/releases/2026-11-22/"]').count()>=1,true);
-  assert.ok(!(await page.locator("main").innerText()).includes("マスタリング"),"unconfirmed mastering is not attributed");
+  assert.ok((await page.locator("main").innerText()).includes("ミックスとマスタリングはヤスタケさんに担当"),"studio-confirmed mixing and mastering credit");
   const doc=await page.evaluate(()=>[document.documentElement.scrollWidth,document.documentElement.clientWidth]);
   assert.ok(doc[0]<=doc[1]+1.5,engine+" UCNUC horizontal overflow "+width);
   if(width===375)await page.screenshot({path:output+"/"+engine+"-ucnuc-375.png",fullPage:true,animations:"disabled"});

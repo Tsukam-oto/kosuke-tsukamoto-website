@@ -2328,6 +2328,9 @@ document.addEventListener("DOMContentLoaded", () => {
   target.textContent=(first.getAttribute("data-latest-label")||link.textContent.replace(/[→↗]/g,"").trim());
 })();
 </script>
-</body>
+<script>
+/* Preserve the old recording anchor when its news item is in the collapsed archive. */
+(()=>{function reveal(){if(location.hash!=="#deai-live")return;const link=document.getElementById("deai-live");const archive=link?.closest("details");if(archive)archive.open=true;if(link)link.scrollIntoView({block:"start"});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",reveal,{once:true});else reveal();window.addEventListener("hashchange",reveal);})();
+</script></body>
 </html>
 
