@@ -636,6 +636,8 @@ async function checkHomepage(browser,engine){
     assert.ok(artHeight>=44,engine+" at "+width+": artwork link touch area");
     const epHeight=await page.locator("#top > .home-feature-ep .home-feature-ep-link").evaluate(el=>el.getBoundingClientRect().height);
     assert.ok(epHeight>=44,engine+" at "+width+": EP link touch area");
+    assert.deepEqual(await page.locator(".site-menu nav a").evaluateAll(nodes=>nodes.map(el=>el.getAttribute("href"))),["/releases/","/music-education/","/special-thanks/","/works/","/lyrics/","/#lyric-box","/voice-box/","/profile/","/contact/"],"primary destinations in shared menu");
+    assert.equal(await page.locator(".site-menu nav a[href=\"/releases/\"]").count(),1,"one release menu destination");
     assert.ok(await page.locator("#top .home-music-link").evaluate(el=>el.getBoundingClientRect().height)>=44,"LinkMAP touch area");
     for(const a of await page.locator("#top > .home-worklist nav a").all()){
       const height=await a.evaluate(el=>el.getBoundingClientRect().height);
@@ -808,7 +810,7 @@ async function testEngine(engineType,engine){
   await checkHomepage(browser,engine);
   await checkLocalPreview(browser,engine);
   await checkReleaseMetadata(browser,engine);
-  for(const route of ["/works/","/works/kotoba-wo-tebanashite/","/works/ongaku-no-fuukei/","/school-song/","/voice-box/","/releases/","/profile/","/lyrics/","/releases/artwork-project/","/lyric-clips/"]){
+  for(const route of ["/works/","/works/kotoba-wo-tebanashite/","/works/ongaku-no-fuukei/","/school-song/","/voice-box/","/releases/","/profile/","/lyrics/","/releases/artwork-project/","/lyric-clips/","/voices/","/works/aoiro-no-shi/","/works/ongaku-no-fuukei/anata-to/"]){
     for(const width of [390,1440]){
       const p=await browser.newPage({viewport:{width,height:900}});
       await p.goto(BASE+route,{waitUntil:"domcontentloaded"});
