@@ -607,7 +607,7 @@ async function checkHomepage(browser,engine){
       assert.ok(await page.locator('#top a[href="'+route+'"]').count(),engine+" at "+width+": route "+route+" is visible in homepage DOM");
     }
     const positions=await page.evaluate(()=>{
-      const selectors=[".home-feature-ep",".hero",".home-creative-project",".home-latest-update",".news",".lyric-box-section"];
+      const selectors=[".home-feature-ep",".hero",".home-latest-update",".news",".home-creative-project",".lyric-box-section"];
       return selectors.map(selector=>document.querySelector("#top > "+selector).getBoundingClientRect().top);
     });
     assert.ok(positions.every((top,i)=>i===0||top>=positions[i-1]),engine+" at "+width+": main sections must be in visual order");
