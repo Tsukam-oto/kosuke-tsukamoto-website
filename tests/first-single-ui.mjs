@@ -604,7 +604,7 @@ async function checkHomepage(browser,engine){
       assert.ok(await page.locator('#top a[href="'+route+'"]').count(),engine+" at "+width+": route "+route+" is visible in homepage DOM");
     }
     const positions=await page.evaluate(()=>{
-      const selectors=[".home-latest-update",".hero",".home-creative-project",".home-feature-ep",".home-feature-artwork",".home-worklist",".news",".lyric-box-section",".home-thanks",".short-about"];
+      const selectors=[".home-latest-update",".home-feature-ep",".hero",".home-thanks",".home-creative-project",".home-feature-artwork",".home-worklist",".news",".lyric-box-section",".short-about"];
       return selectors.map(selector=>document.querySelector("#top > "+selector).getBoundingClientRect().top);
     });
     assert.ok(positions.every((top,i)=>i===0||top>=positions[i-1]),engine+" at "+width+": main sections must be in visual order");
@@ -621,7 +621,7 @@ async function checkHomepage(browser,engine){
       ["#top>.home-worklist nav a",small?15:16,small?15:16],
       ["#top .home-artwork-title",small?15:16,small?15:16],
       ["#top .lyric-box-section .lyric-box-intro .section-title",small?20:24,small?24:28],
-      ["#top .home-feature-ep-title",small?18:20,small?20:24],
+      ["#top .home-feature-ep-title",small?20:24,small?24:28],
       ["#top .site05-entrances a:not(.entrance-thanks) strong",16,small?18:20],
       ["#top .home-thanks-card strong",small?18:20,small?20:24],
       ["#top .home-thanks-card>span:not(:first-child)",12,12],
@@ -634,8 +634,9 @@ async function checkHomepage(browser,engine){
     const artwork=page.locator("#top > .home-feature-artwork a");
     const artHeight=await artwork.evaluate(el=>el.getBoundingClientRect().height);
     assert.ok(artHeight>=44,engine+" at "+width+": artwork link touch area");
-    const epHeight=await page.locator("#top > .home-feature-ep a").evaluate(el=>el.getBoundingClientRect().height);
+    const epHeight=await page.locator("#top > .home-feature-ep .home-feature-ep-link").evaluate(el=>el.getBoundingClientRect().height);
     assert.ok(epHeight>=44,engine+" at "+width+": EP link touch area");
+    assert.ok(await page.locator("#top .home-music-link").evaluate(el=>el.getBoundingClientRect().height)>=44,"LinkMAP touch area");
     for(const a of await page.locator("#top > .home-worklist nav a").all()){
       const height=await a.evaluate(el=>el.getBoundingClientRect().height);
       assert.ok(height>=44,engine+" at "+width+": work link touch area");

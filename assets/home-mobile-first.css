@@ -19,7 +19,7 @@
 #top>.hero .portrait-frame img{display:block;width:100%;object-fit:cover}
 #top>.hero .scroll-mark{display:none}
 
-/* EP appears exactly once, below the author introduction. */
+/* EP appears exactly once, immediately after the latest announcement. */
 #top>.home-feature-ep,
 #top>.home-feature-artwork,
 #top>.home-worklist,
@@ -238,3 +238,34 @@
 #top .home-feature-ep-listen{display:flex;align-items:center;gap:4px 18px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:4px 0}
 #top .home-feature-ep-listen a{display:inline-flex;align-items:center;min-height:44px;font-family:var(--site-type-serif);font-size:var(--site-type-link);text-decoration:underline;text-underline-offset:4px}
 #top .home-feature-ep-listen span{font-family:var(--site-type-sans);font-size:var(--site-type-label);color:var(--muted)}
+
+/* Release prominence and acknowledgements: preserve four entrances and one featured EP. */
+#top>.home-feature-ep{padding-top:12px;padding-bottom:8px}
+#top>.home-feature-ep .home-feature-ep-link{grid-template-columns:144px minmax(0,1fr) auto;min-height:180px;gap:24px;padding:16px 20px;background:var(--white);border:1px solid var(--line)}
+#top .home-feature-ep-art{width:144px;height:144px}
+#top .home-feature-ep-title{font-size:var(--site-type-section);line-height:1.5;margin:5px 0}
+#top .home-feature-ep-date{font-size:var(--site-type-subtitle);color:#9f4426}
+#top .home-feature-ep-listen{padding:2px 0 0;border-bottom:0;justify-content:flex-end}
+#top .home-feature-ep-listen a{min-height:44px}
+#top .site05-entrances .entrance-thanks{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 12px}
+#top .site05-entrances .entrance-thanks strong{font-size:var(--site-type-card);letter-spacing:.02em}
+#top .entrance-thanks-note{font-family:var(--site-type-sans);font-size:var(--site-type-label);color:var(--muted)}
+#top>.home-thanks{max-width:1240px;margin:0 auto;padding:18px 5vw 26px;border-top:0}
+#top>.home-thanks h2{font-family:var(--site-type-latin);font-size:var(--site-type-section);margin:0 0 4px}
+#top>.home-thanks .home-thanks-intro{font-family:var(--site-type-serif);font-size:var(--site-type-body);margin:0 0 14px}
+#top .home-thanks-card{padding:16px;gap:5px}
+#top .home-thanks-all{margin-top:5px}
+@media(max-width:760px){
+ #top>.home-feature-ep{padding:12px 20px 4px}
+ #top>.home-feature-ep .home-feature-ep-link{grid-template-columns:92px minmax(0,1fr) 12px;gap:12px;min-height:142px;padding:12px}
+ #top .home-feature-ep-art{width:92px;height:92px}
+ #top>.home-thanks{padding:18px 20px 20px}
+ #top .home-thanks-grid{gap:0}
+ #top .home-thanks-card{padding:12px 14px;gap:3px}
+ #top .home-thanks-card+.home-thanks-card{border-top:0}
+}
+@media(max-width:350px){
+ #top>.home-feature-ep,#top>.home-thanks{padding-inline:15px}
+ #top>.home-feature-ep .home-feature-ep-link{grid-template-columns:72px minmax(0,1fr) 10px;gap:8px;padding:10px}
+ #top .home-feature-ep-art{width:72px;height:72px}
+}
