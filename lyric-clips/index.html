@@ -69,9 +69,9 @@ if(Number.isInteger(item.durationSeconds)&&item.durationSeconds>=0)meta.append(e
 content.append(meta,el("h3","","《"+item.song+"》"),el("p","clip-summary",(item.part||"")+(item.part?" / ":"")+(item.releaseTitle||"作品")));
 const links=el("div","clip-links");
 const addLink=(url,label,external,primary)=>{const a=el("a",primary?"primary":"",label);a.href=url;if(external){a.target="_blank";a.rel="noopener noreferrer"}links.append(a)};
-const yt=valid(item.youtubeUrl,["youtube.com","www.youtube.com","youtu.be"]);if(yt)addLink(yt,"YouTube Shortsで見る ↗",true,true);
-const tt=valid(item.tiktokVideoUrl,["tiktok.com","www.tiktok.com"])||valid(item.tiktokProfileUrl,["tiktok.com","www.tiktok.com"]);if(tt)addLink(tt,item.tiktokVideoUrl?"TikTokで見る ↗":"TikTokプロフィール ↗",true,false);
-if(typeof item.releaseUrl==="string"&&item.releaseUrl.startsWith("/")&&!item.releaseUrl.startsWith("//"))addLink(item.releaseUrl,"作品ページを見る →",false,false);
+const yt=valid(item.youtubeUrl,["youtube.com","www.youtube.com","youtu.be"]);if(yt)addLink(yt,"YouTube Shortsで見る",true,true);
+const tt=valid(item.tiktokVideoUrl,["tiktok.com","www.tiktok.com"])||valid(item.tiktokProfileUrl,["tiktok.com","www.tiktok.com"]);if(tt)addLink(tt,item.tiktokVideoUrl?"TikTokで見る":"TikTokプロフィール",true,false);
+if(typeof item.releaseUrl==="string"&&item.releaseUrl.startsWith("/")&&!item.releaseUrl.startsWith("//"))addLink(item.releaseUrl,"作品ページを見る",false,false);
 content.append(links);
 if(item.tiktokPublished&&!item.tiktokVideoUrl)content.append(el("p","clip-note","YouTube Shorts・TikTokに公開。TikTokはプロフィールへのリンクです。"));
 article.append(img,content);fragment.append(article);

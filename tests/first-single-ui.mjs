@@ -479,6 +479,8 @@ async function checkUcnucThanks(browser,engine){
   await index.goto(BASE+"/special-thanks/#jacket-artwork-thanks",{waitUntil:"domcontentloaded"});
   assert.equal(await index.locator('a[href="/special-thanks/ucnuc/"]').count(),1,"SPECIAL THANKS retains UCNUC");
   assert.equal(await index.locator('#ep-recording-thanks a[href="https://ucnuc.jp/"]').count(),1,"studio homepage accessible directly from thanks");
+  assert.deepEqual(await index.locator("#ep-recording-thanks .studio-credit-links a").evaluateAll(nodes=>nodes.map(a=>a.getAttribute("href"))),["https://www.ucnuc.jp/blog/post079","/special-thanks/ucnuc/","https://ucnuc.jp/"],"direct blog and studio links");
+  assert.equal(await index.locator("#ep-recording-thanks .studio-credit-links a").evaluateAll(nodes=>new Set(nodes.map(a=>getComputedStyle(a).fontFamily)).size),1,"consistent studio link typeface");
   assert.equal(await index.locator('a[href="/special-thanks/eastgate/"]').count(),1,"SPECIAL THANKS retains the choir");
   assert.deepEqual(await index.locator("article.person > div:first-child > h3").evaluateAll(nodes=>nodes.map(n=>n.textContent.replace(/\s/g,""))),["UCNUC","ジャケットイラスト","北千住イーストゲート合唱団"],"credit order is consistent with home");
   assert.equal(await index.locator("#choir-thanks audio").count(),1,"live audio belongs to choir credit");
@@ -636,6 +638,7 @@ async function checkHomepage(browser,engine){
     assert.ok(artHeight>=44,engine+" at "+width+": artwork link touch area");
     const epHeight=await page.locator("#top > .home-feature-ep .home-feature-ep-link").evaluate(el=>el.getBoundingClientRect().height);
     assert.ok(epHeight>=44,engine+" at "+width+": EP link touch area");
+    assert.equal(await page.locator("#top .home-feature-chevron").count(),0,"EP uses a readable text label instead of an arrow");
     assert.deepEqual(await page.locator(".site-menu nav a").evaluateAll(nodes=>nodes.map(el=>el.getAttribute("href"))),["/releases/","/music-education/","/special-thanks/","/works/","/lyrics/","/#lyric-box","/voice-box/","/profile/","/contact/"],"primary destinations in shared menu");
     assert.equal(await page.locator(".site-menu nav a[href=\"/releases/\"]").count(),1,"one release menu destination");
     assert.ok(await page.locator("#top .home-music-link").evaluate(el=>el.getBoundingClientRect().height)>=44,"LinkMAP touch area");
