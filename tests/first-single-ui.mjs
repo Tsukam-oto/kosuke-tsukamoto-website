@@ -522,6 +522,25 @@ async function checkLyrics(page,engine){
   await page.goto(BASE+"/lyrics/#korekaramo",{waitUntil:"domcontentloaded"});
   await page.locator("#korekaramo").waitFor();
   assert.equal(await page.locator(".lyrics-item").count(),12);
+  const originalViewport=page.viewportSize();
+  for(const width of [320,390,768,1440]){
+    await page.setViewportSize({width,height:840});
+    const rows=await page.locator(".poetry-index-grid a").evaluateAll(nodes=>nodes.map(a=>{
+      const ar=a.getBoundingClientRect(),nr=a.firstElementChild.getBoundingClientRect(),tr=a.lastElementChild.getBoundingClientRect();
+      return {left:ar.left,number:nr.left,title:tr.left,right:ar.right,titleRight:tr.right,height:ar.height,align:getComputedStyle(a).textAlign,href:a.getAttribute("href")};
+    }));
+    assert.equal(rows.length,12,"poetry index retains every poem");
+    for(const row of rows){
+      assert.ok(Math.abs(row.number-row.left)<1.5,"poem number starts at left edge");
+      assert.ok(Math.abs(row.title-row.left-32)<1.5,"poem titles start in fixed column");
+      assert.equal(row.align,"left");
+      assert.ok(row.titleRight<=row.right+1.5,"poem title fits its column");
+      assert.ok(row.height>=44,"poem index touch target");
+      assert.equal(await page.locator(row.href).count(),1,"poem index target preserved");
+    }
+  }
+  if(originalViewport)await page.setViewportSize(originalViewport);
+
   assert.equal(await page.locator("#korekaramo").evaluate(el=>el.open),true,"direct link should expand lyrics");
   assert.equal(await page.locator("#korekaramo .poem-line").count(),38,"Korekaramo must retain all 38 original lyric lines");
   assert.equal(await page.locator("#korekaramo .poem-line").first().innerText(),"僕のこれからを話したら","Korekaramo first lyric line unchanged");
