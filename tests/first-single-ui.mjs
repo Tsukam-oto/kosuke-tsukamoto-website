@@ -542,8 +542,26 @@ async function checkLyrics(page,engine){
   if(originalViewport)await page.setViewportSize(originalViewport);
 
   assert.equal(await page.locator("#korekaramo").evaluate(el=>el.open),true,"direct link should expand lyrics");
-  assert.equal(await page.locator("#korekaramo .poem-line").count(),38,"Korekaramo must retain all 38 original lyric lines");
-  assert.equal(await page.locator("#korekaramo .poem-line").first().innerText(),"僕のこれからを話したら","Korekaramo first lyric line unchanged");
+  const poetryOriginal=JSON.parse(await readFile(new URL("./poetry-original-text.json",import.meta.url),"utf8"));
+  const actualPoetry=await page.locator(".lyrics-item").evaluateAll(items=>Object.fromEntries(items.map(item=>{
+    const stanzas=[""];for(const el of item.querySelectorAll(".poem-text > span")){if(el.classList.contains("poem-gap"))stanzas.push("");else if(el.classList.contains("poem-line"))stanzas[stanzas.length-1]+=el.textContent;}
+    return [item.id,stanzas];
+  })));
+  assert.deepEqual(actualPoetry,poetryOriginal,"every character, punctuation, repeated phrase and stanza boundary is preserved across all 12 poems");
+  assert.equal(await page.locator("#korekaramo .poem-line").first().innerText(),"僕のこれからを話したら喜んでくれる人がいて","first poetic line follows the semantic grouping");
+  const poetryViewport=page.viewportSize();
+  for(const width of [320,390,768,1440]){
+    await page.setViewportSize({width,height:840});
+    for(const id of Object.keys(poetryOriginal)){
+      const item=page.locator("#"+id);
+      const previous=await item.evaluate(el=>el.open);
+      await item.evaluate(el=>el.open=true);
+      const fit=await item.locator(".poem-line").evaluateAll(lines=>lines.every(el=>el.scrollWidth<=el.clientWidth+2&&getComputedStyle(el).whiteSpace==="normal"));
+      assert.ok(fit,engine+" "+width+"px: "+id+" poetic lines wrap without clipping");
+      await item.evaluate((el,open)=>el.open=open,previous);
+    }
+  }
+  if(poetryViewport)await page.setViewportSize(poetryViewport);
   assert.equal(await page.locator("#korekaramo .poem-line").last().innerText(),"ありがとう、これからも","Korekaramo final lyric line unchanged");
   assert.equal(await page.locator('#korekaramo a[href="/releases/2026-11-22/"]').count(),1,"Korekaramo links to its EP feature");
   const releaseMeta=await page.locator("#korekaramo .poem-meta").innerText();
