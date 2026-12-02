@@ -576,6 +576,8 @@ async function checkHomepage(browser,engine){
     assert.equal(await page.locator("#top > .home-feature-ep").count(),1,"EP appears once as compact feature");
     assert.equal(await page.locator("#top .home-feature-ep-date").getAttribute("datetime"),"2026-12-18");
     assert.equal(await page.locator('#top .home-music-link[href="https://link-map.jp/links/g0cbpeV-"]').count(),1,"one official listening link on home");
+    assert.equal(await page.locator('#top .home-feature-ep-listen a[href="https://www.ucnuc.jp/blog/post079"]').count(),1,"UCNUC feature article accessible directly from EP frame");
+    assert.ok(await page.locator("#top .home-ep-studio-link").evaluate(el=>el.getBoundingClientRect().height)>=44,"UCNUC article touch target");
     assert.ok((await page.locator("#home-latest-primary").innerText()).includes("12月18日"),"latest release date announcement");
     assert.equal(await page.locator("#top > .home-creative-project").count(),1,"permanent central project feature");
     assert.deepEqual(await page.locator("#top .home-creative-project a").evaluateAll(nodes=>nodes.map(n=>n.getAttribute("href"))),["/music-education/"],"one central project overview link");
