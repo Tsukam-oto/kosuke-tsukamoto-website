@@ -34,3 +34,4 @@
 - special-thanks/ucnuc/index.html: 0 → 0
 - special-thanks/eastgate/index.html: 2 → 0
 未取得・要確認：voices/index.html changed link/media
+VOICES: 4 → 0。前回の検査は新規CSSリンクを差分として検知したため保留したが、今回リンク先とメディアタグを対象に再比較し一致確認。合計36ページ・173個削減。
