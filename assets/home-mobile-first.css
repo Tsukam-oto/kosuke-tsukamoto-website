@@ -283,3 +283,11 @@
 #top .home-feature-ep-listen .home-music-link{font-family:var(--site-type-sans)}
 @media(max-width:760px){#top>.home-feature-ep .home-feature-ep-link{grid-template-columns:100px minmax(0,1fr);gap:12px}#top .home-feature-ep-art{width:100px;height:100px}#top .home-feature-ep-listen{padding:0 12px}}
 @media(max-width:350px){#top>.home-feature-ep .home-feature-ep-link{grid-template-columns:76px minmax(0,1fr);gap:8px}#top .home-feature-ep-art{width:76px;height:76px}}
+
+/* v1.8: homepage is an introduction and navigation, not a duplicate of detail pages. */
+#top .home-creative-inner{grid-template-columns:minmax(0,1fr);gap:0;padding:24px 32px}
+#top .home-creative-description{margin-bottom:0}
+#top .home-creative-copy h2{margin-bottom:6px}
+#top>.home-latest-update{max-width:1240px;margin:0 auto}
+#top>.home-feature-ep{padding-top:20px}
+@media(max-width:760px){#top .home-creative-inner{padding:18px 20px}#top>.home-feature-ep{padding-top:12px}}
