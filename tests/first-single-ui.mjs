@@ -542,9 +542,22 @@ async function checkLyrics(page,engine){
   if(originalViewport)await page.setViewportSize(originalViewport);
 
   assert.equal(await page.locator("#korekaramo").evaluate(el=>el.open),true,"direct link should expand lyrics");
-  assert.equal(await page.locator("#korekaramo .poem-line").count(),38,"Korekaramo must retain all 38 original lyric lines");
-  assert.equal(await page.locator("#korekaramo .poem-line").first().innerText(),"僕のこれからを話したら","Korekaramo first lyric line unchanged");
-  assert.equal(await page.locator("#korekaramo .poem-line").last().innerText(),"ありがとう、これからも","Korekaramo final lyric line unchanged");
+  const authorPoems=JSON.parse(await readFile(new URL("./poetry-author-text.json",import.meta.url),"utf8"));
+  const actual=await page.locator(".lyrics-item").evaluateAll(items=>Object.fromEntries(items.map(item=>[item.id,Array.from(item.querySelectorAll(".poem-text > span")).map(el=>el.classList.contains("poem-gap")?"":el.textContent)])));
+  assert.deepEqual(actual,authorPoems,"all author-edited lines, punctuation, repetitions, spaces and stanza breaks match the approved manuscript");
+  const readingViewport=page.viewportSize();
+  for(const width of [320,390,768,1440]){
+    await page.setViewportSize({width,height:840});
+    for(const id of Object.keys(authorPoems)){
+      const item=page.locator("#"+id);
+      const opened=await item.evaluate(el=>el.open);
+      await item.evaluate(el=>el.open=true);
+      const fit=await item.locator(".poem-line").evaluateAll(lines=>lines.every(el=>el.scrollWidth<=el.clientWidth+2&&getComputedStyle(el).whiteSpace==="pre-wrap"));
+      assert.ok(fit,engine+" "+width+"px: "+id+" lines fit");
+      await item.evaluate((el,open)=>el.open=open,opened);
+    }
+  }
+  if(readingViewport)await page.setViewportSize(readingViewport);
   assert.equal(await page.locator('#korekaramo a[href="/releases/2026-11-22/"]').count(),1,"Korekaramo links to its EP feature");
   const releaseMeta=await page.locator("#korekaramo .poem-meta").innerText();
   assert.ok(releaseMeta.includes("1st EP"),"Korekaramo metadata uses 1st EP branding");
