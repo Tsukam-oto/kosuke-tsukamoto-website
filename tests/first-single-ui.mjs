@@ -504,8 +504,11 @@ async function checkUcnucThanks(browser,engine){
  }
  const home=await browser.newPage({viewport:{width:375,height:840}});
  await home.goto(BASE+"/",{waitUntil:"domcontentloaded"});
- const orderedTopics=await home.locator("#news > .wrap > .news-list > .news-item").evaluateAll(els=>els.slice(0,3).map(el=>el.id));
- assert.deepEqual(orderedTopics,["release-date-topic","lyric-clip-01-topic","voices-new-topic"],"current TOPICS lists release date and recent updates");
+ await home.waitForFunction(()=>document.documentElement.dataset.activityReady==="true");
+ const orderedTopics=await home.locator("#news > .wrap > .news-list > .news-item").evaluateAll(els=>els.map(el=>el.querySelector("time").getAttribute("datetime")));
+ assert.equal(orderedTopics.length,3,"current TOPICS remains compact");
+ assert.deepEqual(orderedTopics,[...orderedTopics].sort((a,b)=>b.localeCompare(a)),"current TOPICS sorted by publication date");
+ for(const id of ["release-date-topic","lyric-clip-01-topic","voices-new-topic"])assert.equal(await home.locator("#"+id).count(),1,"existing manual topic retained: "+id);
  assert.equal(await home.locator("#news .topics-history #first-single-topic").count(),1,"old EP notice remains in history");
  assert.equal(await home.locator("#news .topics-history #artwork-contest-topic").count(),1,"artwork announcement remains in history");
  assert.equal(await home.locator('#special-thanks-ep-topic a[href="/special-thanks/#jacket-artwork-thanks"]').count(),1,"updated TOPICS links directly to anonymous artwork credit");
@@ -516,6 +519,48 @@ async function checkUcnucThanks(browser,engine){
  assert.equal(await release.locator('.ucnuc-credit a[href="https://ucnuc.jp/"]').count(),1,"studio homepage accessible directly from release");
  await release.close();
  log(engine+" credits and TOPICS","4 widths; UCNUC, unnamed artwork, choir and topic archive preserved");
+}
+
+async function checkSiteActivity(browser,engine){
+ const mock={schema:1,youtube:[
+ {id:"sh1ZZZ8I-xQ",title:"束元康介「これから」｜Lyric Clip 01",publishedAt:"2026-12-05T11:25:24Z"},
+ {id:"IGanC1qqLKc",title:"Existing manual clip",publishedAt:"2026-11-29T10:48:56Z"},
+ {id:"sh1ZZZ8I-xQ",title:"duplicate",publishedAt:"2026-12-05T11:25:24Z"},
+ {id:"9sHQVSQfBnc",title:"Official Teaser",publishedAt:"2026-11-21T15:00:26Z"},
+ {id:"future00000",title:"Scheduled",publishedAt:"2099-12-31T00:00:00Z"},
+ {id:"bad/id",title:"Invalid",publishedAt:"2026-12-06T00:00:00Z"}
+ ],voice:{received:13,asOf:"2026-12-08",basis:"verified-mail-notifications"}};
+ for(const width of [320,1440]){
+  const page=await browser.newPage({viewport:{width,height:840}});
+  await page.addInitScript(()=>{const NativeDate=Date;class TestDate extends NativeDate{constructor(...args){super(...(args.length?args:["2026-12-08T08:00:00+09:00"]))}static now(){return new NativeDate("2026-12-08T08:00:00+09:00").valueOf()}}globalThis.Date=TestDate});
+  await page.route("**/assets/site-activity.json",route=>route.fulfill({json:mock}));
+  await page.goto(BASE+"/",{waitUntil:"domcontentloaded"});
+  await page.waitForFunction(()=>document.documentElement.dataset.activityReady==="true");
+  assert.deepEqual(await page.locator("#news > .wrap > .news-list > .news-item").evaluateAll(rows=>rows.map(x=>x.id)),["youtube-sh1ZZZ8I-xQ","release-date-topic","lyric-clip-01-topic"]);
+  assert.equal(await page.locator("#news [data-youtube-id='IGanC1qqLKc']").count(),1,"manual and automatic clip deduplicated");
+  assert.equal(await page.locator("#youtube-sh1ZZZ8I-xQ").count(),1);
+  assert.equal(await page.locator("#youtube-future00000").count(),0);
+  assert.equal(await page.locator("#news .topics-history #voices-new-topic").count(),1);
+  assert.equal(await page.locator("#news .topics-history #youtube-9sHQVSQfBnc").count(),1);
+  assert.equal(await page.locator("#home-latest-primary").getAttribute("href"),"https://www.youtube.com/watch?v=sh1ZZZ8I-xQ");
+  assert.equal(await page.locator("#home-latest-date").getAttribute("datetime"),"2026-12-05");
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1.5));
+  await page.goto(BASE+"/voices/",{waitUntil:"domcontentloaded"});
+  await page.waitForFunction(()=>document.documentElement.dataset.activityReady==="true");
+  assert.equal(await page.locator("#voice-received-count").innerText(),"13");
+  assert.equal(await page.locator("#voice-published-count").innerText(),"7");
+  await page.locator(".filter-btn[data-filter=ep]").click();
+  assert.equal(await page.locator("#voice-published-count").innerText(),"7","filter must not change total published");
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1.5));
+  await page.unroute("**/assets/site-activity.json");
+  await page.route("**/assets/site-activity.json",route=>route.fulfill({status:503,body:"unavailable"}));
+  await page.goto(BASE+"/voices/",{waitUntil:"domcontentloaded"});
+  await page.waitForFunction(()=>document.documentElement.dataset.activityReady==="true");
+  assert.equal(await page.locator("#voice-received-count").innerText(),"—","never show a fabricated zero");
+  assert.equal(await page.locator("#voice-published-count").innerText(),"7");
+  await page.close();
+ }
+ log(engine+" site activity","public uploads only, sorting, deduplication, aggregate counts, failure fallback");
 }
 
 async function checkLyrics(page,engine){
@@ -843,6 +888,7 @@ async function testEngine(engineType,engine){
   await checkLyrics(page,engine);
   await page.close();
   await checkHomepage(browser,engine);
+  await checkSiteActivity(browser,engine);
   await checkLocalPreview(browser,engine);
   await checkReleaseMetadata(browser,engine);
   for(const route of ["/works/","/works/kotoba-wo-tebanashite/","/works/ongaku-no-fuukei/","/school-song/","/voice-box/","/releases/","/profile/","/lyrics/","/releases/artwork-project/","/lyric-clips/","/voices/","/works/aoiro-no-shi/","/works/ongaku-no-fuukei/anata-to/"]){

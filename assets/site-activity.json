@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "youtube": [
+    {
+      "id": "sh1ZZZ8I-xQ",
+      "title": "束元康介「これから」｜Lyric Clip 01",
+      "publishedAt": "2026-12-05T11:25:24+00:00"
+    },
+    {
+      "id": "IGanC1qqLKc",
+      "title": "束元康介「あなたと」｜Lyric Clip 01",
+      "publishedAt": "2026-11-29T10:48:56+00:00"
+    },
+    {
+      "id": "9sHQVSQfBnc",
+      "title": "束元康介｜1st EP『あなたと、これから、これからも』Official Teaser",
+      "publishedAt": "2026-11-21T15:00:26+00:00"
+    }
+  ],
+  "voice": {
+    "received": 13,
+    "asOf": "2026-12-08",
+    "basis": "verified-mail-notifications"
+  }
+}

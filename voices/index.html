@@ -104,7 +104,8 @@ h1::after{content:".";color:var(--orange)}
 @media(max-width:680px){.header-inner{height:64px;padding:0 20px}.page{padding:0 23px}.crumbs{margin-top:22px}.hero{display:block;padding:28px 0}.hero-side{margin-top:28px;padding:16px 0 0;border-left:0;border-top:1px solid var(--line)}.side-links{display:flex;flex-wrap:wrap;gap:20px}.hero h1{font-size:52px}.hero-jp{font-size:21px}.hero-description{font-size:12px}.lead-voice{padding:28px 0 31px}.lead-voice h2{font-size:24px;margin:14px 0 20px}.lead-voice-grid{display:block}.lead-voice-side{margin-bottom:17px}.lead-voice-side p{display:none}.lead-voice-body{padding-left:16px}.lead-voice-body>p:not(.lead-voice-notice){font-size:15px;line-height:2.05;margin-bottom:16px}.lead-voice-notice{font-size:10px}.timeline{padding-top:32px}.timeline-heading h2{font-size:22px}.filter-btn{padding:12px 15px}.entry{display:block;padding:20px 0}.entry-meta{flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:13px}.entry-number{margin-left:auto}.entry-content{border-left:0;padding:0}.entry-text{font-size:15px}.afterwords{display:block}.afterwords .action{margin-top:23px}.footer-inner{display:block}.footer-links{margin:15px 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
-<link rel="stylesheet" href="/assets/typography-refinement.css"></head>
+<link rel="stylesheet" href="/assets/typography-refinement.css"><link rel="stylesheet" href="/assets/site-activity.css">
+</head>
 <body class="editorial-v14">
 <a class="skip" href="#main">本文へ移動</a>
 <header class="site-header"><div class="header-inner">
@@ -118,6 +119,7 @@ h1::after{content:".";color:var(--orange)}
 <div><div class="eyebrow"><span class="mark" aria-hidden="true"></span>VOICE BOX / ARCHIVE</div><h1 id="voices-title">VOICES</h1><p class="hero-jp">届いた言葉。</p><p class="hero-description">作品を聴いたあとに、歌詞を読んだあとに。<br>寄せられた言葉の中から、掲載の許可をいただいたものを、匿名で紹介しています。</p></div>
 <aside class="hero-side" aria-label="関連ページ"><div class="side-label">FROM MUSIC TO WORDS</div><p class="side-value">音楽から、言葉へ。<br>言葉から、また音楽へ。</p><div class="side-links"><a href="/releases/2026-11-22/">1st EP を見る </a><a href="/voice-box/#voice">言葉を届ける </a></div><div class="color-signature" aria-hidden="true"><i></i><i></i><i></i></div></aside>
 </section>
+<section class="voice-totals" aria-label="届いた言葉の件数"><div class="voice-total"><span>届いた言葉の総数</span><strong id="voice-received-count" aria-live="polite">—</strong><small id="voice-count-basis">受信確認数（掲載の希望にかかわらず集計）</small></div><div class="voice-total"><span>サイト掲載数</span><strong id="voice-published-count">7</strong><small>匿名で掲載した言葉</small></div><p class="voice-total-note">掲載を希望されなかった言葉も件数に含みます。本文は掲載許可をいただいたもののみ紹介しています。</p></section>
 <section class="lead-voice" id="korekara" aria-labelledby="lead-voice-title">
 <div class="lead-voice-top"><div class="eyebrow"><span class="mark" aria-hidden="true"></span>FEATURED VOICE / 001</div><time datetime="2026-09-26" class="lead-voice-date">2026.09.26 / ANONYMOUS</time></div>
 <h2 id="lead-voice-title">《これから》に寄せて</h2>
@@ -166,5 +168,6 @@ h1::after{content:".";color:var(--orange)}
 buttons.forEach(button=>button.addEventListener("click",()=>{const selected=button.dataset.filter;let visible=0;entries.forEach(entry=>{const show=selected==="all"||entry.dataset.group===selected;entry.hidden=!show;if(show)visible++});
 buttons.forEach(x=>x.setAttribute("aria-pressed",String(x===button)));counter.textContent=String(visible).padStart(2,"0")+" / "+String(entries.length).padStart(2,"0")+" VOICES";}));})();
 </script>
+<script src="/assets/site-activity.js"></script>
 </body>
 </html>
