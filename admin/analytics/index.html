@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>アクセス解析｜束元康介 公式サイト</title>
+<link rel="stylesheet" href="/assets/typography-refinement.css">
+<link rel="stylesheet" href="/assets/pageview-report.css">
+<script defer src="/assets/pageview-report.js"></script>
+</head>
+<body>
+<main>
+  <h1>アクセス解析</h1>
+  <form id="analytics-login">
+    <label for="analytics-token">管理用トークン</label>
+    <div class="control-row">
+      <input id="analytics-token" type="password" autocomplete="off" required maxlength="504">
+      <button type="submit">集計を表示</button>
+    </div>
+  </form>
+  <p id="report-status" role="status"></p>
+  <section id="report" hidden aria-label="閲覧数">
+    <button id="report-logout" type="button">表示を終了</button>
+    <dl class="report-totals">
+      <div><dt>サイト累計PV</dt><dd id="report-total"></dd></div>
+      <div><dt>内訳のない過去PV</dt><dd id="report-legacy"></dd></div>
+      <div><dt>新方式の累計PV</dt><dd id="report-tracked"></dd></div>
+    </dl>
+    <p id="report-note"></p>
+    <div class="control-row">
+      <label>期間<select id="report-days"><option value="30">直近30日</option><option value="90">直近90日</option><option value="365">直近365日</option></select></label>
+      <label>表示単位<select id="report-period"><option value="day">日別</option><option value="week">週別（月曜始まり）</option><option value="month">月別</option></select></label>
+      <label>ページ<select id="report-page"><option value="">全ページ</option></select></label>
+    </div>
+    <div class="report-tables">
+      <section>
+        <h2>閲覧数の推移</h2>
+        <p id="report-summary"></p>
+        <table aria-label="閲覧数の推移"><thead><tr><th scope="col">期間</th><th scope="col">PV</th></tr></thead><tbody id="report-timeline"></tbody></table>
+      </section>
+      <section>
+        <h2>ページ別閲覧数</h2>
+        <table aria-label="ページ別閲覧数"><thead><tr><th scope="col">ページ</th><th scope="col">PV</th></tr></thead><tbody id="report-pages"></tbody></table>
+        <p id="report-empty-pages" hidden>この期間に記録された閲覧はありません。</p>
+      </section>
+    </div>
+  </section>
+  <nav class="control-row" aria-label="管理用リンク">
+    <a href="/?analytics=off">集計を除外してサイトを開く</a>
+    <a href="/?analytics=on">このブラウザの集計を再開</a>
+    <a href="https://search.google.com/search-console?resource_id=https%3A%2F%2Fkosuke-tsukamoto-website.pages.dev%2F">Google Search Console</a>
+  </nav>
+</main>
+</body>
+</html>

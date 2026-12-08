@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "include": [
+    "/",
+    "/index",
+    "/index.html",
+    "/api/*",
+    "/chi-no-toshokan*",
+    "/contact*",
+    "/lyric-clips*",
+    "/lyric-constellation*",
+    "/lyric-strata*",
+    "/lyrics*",
+    "/mimi-history*",
+    "/music-education*",
+    "/profile*",
+    "/releases*",
+    "/school-song*",
+    "/special-thanks*",
+    "/tools*",
+    "/voice-box*",
+    "/voices*",
+    "/works*",
+    "/yohaku*"
+  ],
+  "exclude": []
+}

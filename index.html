@@ -1576,7 +1576,7 @@
 </div>
 </div>
 </section></main>
-<footer><div class="footer-grid"><div class="footer-name"><strong>束元康介</strong><span>KOSUKE TSUKAMOTO OFFICIAL WEBSITE</span></div><div class="footer-stats"><section class="social-views" aria-label="動画再生実績"><span class="social-views-label">VIDEO VIEWS / 総合視聴回数</span><strong id="social-views-total" aria-live="polite">—</strong><div class="social-views-breakdown"><a href="https://www.youtube.com/channel/UC3mLzMQottVyAoX3goOAouA" target="_blank" rel="noopener noreferrer">YouTube <b id="social-views-youtube">—</b></a><a href="https://www.tiktok.com/@tsukam.oto.kos" target="_blank" rel="noopener noreferrer">TikTok <b id="social-views-tiktok">—</b></a></div><small id="social-views-date">取得済みの延べ再生回数</small></section><div aria-live="polite" class="pv-counter"><span>PAGE VIEWS</span><strong id="page-view-count">—</strong><small>THIS SITE / TOTAL</small></div><div class="footer-copy">© 2026 Kosuke Tsukamoto<br/>思いあふれて、音になるまで。</div></div></div><nav class="footer-routes" aria-label="フッターメニュー"><a href="/releases/">配信作品</a><a href="/music-education/">創作プロジェクト</a><a href="/special-thanks/">SPECIAL THANKS</a><a href="/works/">作品集</a><a href="/profile/">プロフィール</a><a href="/voice-box/">言葉を届ける</a><a href="/contact/">お問い合わせ</a><a href="https://www.youtube.com/channel/UC3mLzMQottVyAoX3goOAouA" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://www.tiktok.com/@tsukam.oto.kos" target="_blank" rel="noopener noreferrer">TikTok</a></nav></footer>
+<footer><div class="footer-grid"><div class="footer-name"><strong>束元康介</strong><span>KOSUKE TSUKAMOTO OFFICIAL WEBSITE</span></div><div class="footer-stats"><section class="social-views" aria-label="動画再生実績"><span class="social-views-label">VIDEO VIEWS / 総合視聴回数</span><strong id="social-views-total" aria-live="polite">—</strong><div class="social-views-breakdown"><a href="https://www.youtube.com/channel/UC3mLzMQottVyAoX3goOAouA" target="_blank" rel="noopener noreferrer">YouTube <b id="social-views-youtube">—</b></a><a href="https://www.tiktok.com/@tsukam.oto.kos" target="_blank" rel="noopener noreferrer">TikTok <b id="social-views-tiktok">—</b></a></div><small id="social-views-date">取得済みの延べ再生回数</small></section><div class="pv-counter"><span>公式サイト累計PV</span><strong id="page-view-count" aria-live="polite">—</strong><small>閲覧回数</small><div class="footer-voice"><a href="/voices/">届いた言葉の受信確認数 <b id="footer-voice-received">—</b></a></div></div><div class="footer-copy">© 2026 Kosuke Tsukamoto<br/>思いあふれて、音になるまで。</div></div></div><nav class="footer-routes" aria-label="フッターメニュー"><a href="/releases/">配信作品</a><a href="/music-education/">創作プロジェクト</a><a href="/special-thanks/">SPECIAL THANKS</a><a href="/works/">作品集</a><a href="/profile/">プロフィール</a><a href="/voice-box/">言葉を届ける</a><a href="/contact/">お問い合わせ</a><a href="https://www.youtube.com/channel/UC3mLzMQottVyAoX3goOAouA" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://www.tiktok.com/@tsukam.oto.kos" target="_blank" rel="noopener noreferrer">TikTok</a></nav></footer>
 <script>
     (() => {
       "use strict";
@@ -1811,30 +1811,6 @@
 
       if (lyricDraw) lyricDraw.addEventListener("click", drawLyrics);
       drawLyrics();
-    })();
-  </script>
-<script>
-    (() => {
-      const el = document.getElementById("page-view-count");
-      if (!el) return;
-
-      fetch("/api/pageview", {
-        method: "POST",
-        headers: { "Accept": "application/json" },
-        cache: "no-store"
-      })
-        .then((r) => {
-          if (!r.ok) throw new Error("Counter unavailable");
-          return r.json();
-        })
-        .then(({ count }) => {
-          if (Number.isFinite(count)) {
-            el.textContent = new Intl.NumberFormat("ja-JP").format(count);
-          }
-        })
-        .catch(() => {
-          el.textContent = "—";
-        });
     })();
   </script>
 <div aria-live="polite" class="phrase-toolbar" id="phrase-toolbar">

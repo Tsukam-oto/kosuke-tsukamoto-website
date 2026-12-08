@@ -548,6 +548,7 @@ async function checkSiteActivity(browser,engine){
   assert.equal(await page.locator("#social-views-youtube").innerText(),"1,207");
   assert.equal(await page.locator("#social-views-tiktok").innerText(),"2,335");
   assert.equal(await page.locator("#page-view-count").count(),1,"site page views remain separate");
+  assert.equal(await page.locator("#footer-voice-received").innerText(),"13 件");
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1.5));
   await page.goto(BASE+"/voices/",{waitUntil:"domcontentloaded"});
   await page.waitForFunction(()=>document.documentElement.dataset.activityReady==="true");
@@ -565,6 +566,7 @@ async function checkSiteActivity(browser,engine){
   await page.goto(BASE+"/",{waitUntil:"domcontentloaded"});
   await page.waitForFunction(()=>document.documentElement.dataset.activityReady==="true");
   assert.equal(await page.locator("#social-views-total").innerText(),"—");
+  assert.equal(await page.locator("#footer-voice-received").innerText(),"—");
   await page.unroute("**/assets/site-activity.json");
   await page.route("**/assets/site-activity.json",route=>route.fulfill({json:{...mock,views:{youtube:mock.views.youtube}}}));
   await page.goto(BASE+"/",{waitUntil:"domcontentloaded"});

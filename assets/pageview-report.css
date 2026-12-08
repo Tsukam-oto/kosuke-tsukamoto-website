@@ -1,0 +1,25 @@
+:root{color-scheme:light;background:#f6f6f4;color:#111;font-family:var(--site-type-sans,sans-serif)}
+body{margin:0}
+main{width:min(100% - 32px,960px);margin:48px auto;line-height:1.65}
+h1,h2{font-family:var(--site-type-serif,serif);font-weight:500}
+h1{font-size:var(--site-type-page,2rem)}
+h2{font-size:var(--site-type-section,1.5rem)}
+a{color:inherit;text-underline-offset:3px}
+button,input,select{box-sizing:border-box;min-height:44px;max-width:100%;padding:8px 12px;font:inherit;color:inherit;background:#fff;border:1px solid #666;border-radius:0}
+button{cursor:pointer}
+input{width:min(360px,100%)}
+select{display:block;margin-top:4px}
+.control-row{display:flex;flex-wrap:wrap;align-items:end;gap:8px 16px}
+.report-totals,.report-tables{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 24px}
+.report-totals div{border-block-start:1px solid #aaa;padding-top:12px}
+dd{margin:0;font-size:1.7rem;font-variant-numeric:tabular-nums}
+.report-tables{grid-template-columns:1fr 1fr;margin-top:12px}
+table{border-collapse:collapse;width:100%;table-layout:fixed}
+th,td{border-bottom:1px solid #ccc;padding:8px 0;text-align:left;overflow-wrap:anywhere}
+th:last-child,td:last-child{width:5ch;text-align:right;font-variant-numeric:tabular-nums}
+nav{margin-top:32px;border-top:1px solid #aaa;padding-top:12px}
+nav a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:650px){
+  main{margin-block:24px}
+  .report-totals,.report-tables{grid-template-columns:1fr}
+}

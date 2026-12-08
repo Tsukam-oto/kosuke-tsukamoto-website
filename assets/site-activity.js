@@ -6,6 +6,7 @@ const main=document.querySelector("#news > .wrap > .news-list");
 const archive=document.querySelector("#news .topics-history > .news-list");
 const received=document.getElementById("voice-received-count");
 const published=document.getElementById("voice-published-count");
+const footerReceived=document.getElementById("footer-voice-received");
 const now=Date.now();
 const dateFormat=new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit"});
 const dateOf=row=>row.querySelector("time[datetime]")?.getAttribute("datetime")||"";
@@ -50,11 +51,11 @@ function renderVideos(items){
  syncLatest();
 }
 function renderCount(voice){
- if(!received||!published)return;
  const count=document.querySelectorAll(".lead-voice, #entries > .entry").length;
- published.textContent=String(count);
+ if(published)published.textContent=String(count);
  if(!voice||!Number.isSafeInteger(voice.received)||voice.received<count||typeof voice.asOf!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(voice.asOf)||voice.asOf>dateFormat.format(new Date(now)))return;
- received.textContent=String(voice.received);
+ if(received)received.textContent=String(voice.received);
+ if(footerReceived)footerReceived.textContent=voice.received.toLocaleString("ja-JP")+" 件";
  const note=document.getElementById("voice-count-basis");if(note)note.textContent="受信通知をもとに集計 / "+voice.asOf.replace(/-/g,".")+"時点";
 }
 function renderViews(stats){
