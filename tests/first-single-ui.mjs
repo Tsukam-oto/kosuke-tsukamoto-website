@@ -549,6 +549,16 @@ async function checkSiteActivity(browser,engine){
   assert.equal(await page.locator("#social-views-tiktok").innerText(),"2,335");
   assert.equal(await page.locator("#page-view-count").count(),1,"site page views remain separate");
   assert.equal(await page.locator("#footer-voice-received").innerText(),"13 件");
+  const metrics=await page.locator(".footer-activity-metrics .footer-metric").evaluateAll(els=>els.map(el=>({left:el.getBoundingClientRect().left,right:el.getBoundingClientRect().right,top:el.getBoundingClientRect().top,id:el.querySelector("strong").id,size:getComputedStyle(el.querySelector("strong")).fontSize,weight:getComputedStyle(el.querySelector("strong")).fontWeight})));
+  assert.deepEqual(metrics.map(x=>x.id),["page-view-count","social-views-total","footer-voice-received"],"website first, then video and received words");
+  assert.ok(metrics.every(x=>x.size==="18px"&&x.weight==="500"),"quiet equal-weight activity figures");
+  assert.ok(metrics.every((x,i)=>!i||x.left>=metrics[i-1].right-1),"three metrics do not overlap");
+  assert.ok(metrics.every(x=>Math.abs(x.top-metrics[0].top)<2),"same row");
+  assert.equal(await page.locator(".footer-metric-voice").getAttribute("href"),"/voices/");
+  assert.ok(await page.locator(".footer-metric-voice").evaluate(el=>el.getBoundingClientRect().height>=44),"voice link touch target");
+  assert.equal(await page.locator('.footer-routes a[href="https://www.tiktok.com/@tsukam.oto.kos"]').count(),1);
+  assert.equal(await page.locator('.footer-routes a[href="https://www.youtube.com/channel/UC3mLzMQottVyAoX3goOAouA"]').count(),1);
+  await page.locator("footer.home-footer").screenshot({path:output+"/"+engine+"-footer-"+width+".png",animations:"disabled"});
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1.5));
   await page.goto(BASE+"/voices/",{waitUntil:"domcontentloaded"});
   await page.waitForFunction(()=>document.documentElement.dataset.activityReady==="true");
