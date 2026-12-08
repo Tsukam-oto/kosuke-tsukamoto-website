@@ -1,0 +1,66 @@
+/* Public activity display. The JSON contains ONLY public video metadata and aggregate counts. */
+(()=>{
+"use strict";
+const dataUrl="/assets/site-activity.json";
+const main=document.querySelector("#news > .wrap > .news-list");
+const archive=document.querySelector("#news .topics-history > .news-list");
+const received=document.getElementById("voice-received-count");
+const published=document.getElementById("voice-published-count");
+const now=Date.now();
+const dateFormat=new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit"});
+const dateOf=row=>row.querySelector("time[datetime]")?.getAttribute("datetime")||"";
+function syncLatest(){
+ if(!main)return;
+ const rows=[...main.querySelectorAll(":scope > .news-item")].filter(row=>!row.hidden&&dateOf(row)&&row.querySelector("p a")).sort((a,b)=>dateOf(b).localeCompare(dateOf(a)));
+ if(!rows.length)return;
+ const row=rows[0],time=row.querySelector("time"),link=row.querySelector("p a"),date=document.getElementById("home-latest-date"),target=document.getElementById("home-latest-primary");
+ if(date){date.dateTime=dateOf(row);date.textContent=time.textContent.trim();}
+ if(target){target.href=link.href;target.textContent=row.dataset.latestLabel||link.textContent.replace(/[→↗]/g,"").trim();}
+}
+function renderVideos(items){
+ if(!main||!archive||!Array.isArray(items))return;
+ const ids=new Set([...document.querySelectorAll("#news [data-youtube-id]")].map(x=>x.dataset.youtubeId));
+ const rows=[];
+ for(const entry of items){
+  if(!entry||typeof entry.id!=="string"||!/^[A-Za-z0-9_-]{11}$/.test(entry.id)||ids.has(entry.id)||typeof entry.title!=="string"||!entry.title.trim()||entry.title.length>220||typeof entry.publishedAt!=="string")continue;
+  const when=Date.parse(entry.publishedAt);
+  if(!Number.isFinite(when)||when>now)continue;
+  ids.add(entry.id);
+  const date=dateFormat.format(new Date(when));
+  const row=document.createElement("div");row.className="news-item";row.id="youtube-"+entry.id;row.dataset.youtubeId=entry.id;row.dataset.latestLabel=entry.title;
+  const meta=document.createElement("div");meta.className="topic-meta";
+  const badge=document.createElement("span");badge.className="topic-badge";badge.textContent="動画公開";
+  const time=document.createElement("time");time.dateTime=date;time.textContent=date.replace(/-/g,".");
+  meta.append(badge,time);
+  const category=document.createElement("span");category.className="smallcaps";category.textContent="YOUTUBE";
+  const p=document.createElement("p"),a=document.createElement("a");a.href="https://www.youtube.com/watch?v="+entry.id;a.textContent=entry.title;a.target="_blank";a.rel="noopener noreferrer";p.append(a);
+  row.append(meta,category,p);rows.push(row);
+ }
+ if(!rows.length)return;
+ const all=[...main.querySelectorAll(":scope > .news-item"),...rows].sort((a,b)=>dateOf(b).localeCompare(dateOf(a)));
+ const visible=all.filter(row=>!row.hidden);
+ const featured=new Set(visible.slice(0,3));
+ for(const row of all)if(featured.has(row))main.append(row);
+ const older=all.filter(row=>!featured.has(row));
+ for(const row of older.reverse())archive.prepend(row);
+ // Preserve legacy archive nodes and hidden state; put dated items in descending order.
+ const history=[...archive.querySelectorAll(":scope > .news-item")];
+ history.sort((a,b)=>dateOf(b).localeCompare(dateOf(a)));
+ for(const row of history)archive.append(row);
+ syncLatest();
+}
+function renderCount(voice){
+ if(!received||!published)return;
+ const count=document.querySelectorAll(".lead-voice, #entries > .entry").length;
+ published.textContent=String(count);
+ if(!voice||!Number.isSafeInteger(voice.received)||voice.received<count||typeof voice.asOf!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(voice.asOf)||voice.asOf>dateFormat.format(new Date(now)))return;
+ received.textContent=String(voice.received);
+ const note=document.getElementById("voice-count-basis");if(note)note.textContent="受信通知をもとに集計 / "+voice.asOf.replace(/-/g,".")+"時点";
+}
+syncLatest();renderCount(null);
+if(!main&&!received)return;
+fetch(dataUrl,{cache:"no-cache",credentials:"same-origin"}).then(res=>{if(!res.ok)throw Error("activity unavailable");return res.json()}).then(data=>{
+ if(data?.schema!==1)return;
+ renderVideos(data.youtube);renderCount(data.voice);
+}).catch(()=>{/* Keep existing news and unavailable count; never invent zero. */}).finally(()=>{document.documentElement.dataset.activityReady="true"});
+})();

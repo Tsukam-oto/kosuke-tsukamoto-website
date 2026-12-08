@@ -1522,7 +1522,7 @@
 </div></aside>
 <section class="news" id="news" aria-labelledby="topics-title"><div class="wrap">
 <h2 class="section-title" id="topics-title">お知らせ</h2>
-<div class="news-list"><div class="news-item" id="release-date-topic" data-latest-label="1st EP 12月18日配信予定"><div class="topic-meta"><span class="topic-badge">新着・発表</span><time datetime="2026-11-30">2026.11.30</time></div><span class="smallcaps">RELEASE</span><p><a href="/releases/2026-11-22/">1st EP『あなたと、これから、これからも』の配信日が決定しました。2026年12月18日（金）配信予定。</a></p></div><div class="news-item" id="lyric-clip-01-topic" data-latest-label="《あなたと》Lyric Clip 01 公開"><div class="topic-meta"><span class="topic-badge">新着・公開</span><time datetime="2026-11-29">2026.11.29</time></div><span class="smallcaps">LYRIC CLIP</span><p><a href="/lyric-clips/#lyric-clip-01">《あなたと》サビの「Lyric Clip 01」を公開しました。YouTube Shorts・TikTokで公開中</a></p></div><div class="news-item" id="voices-new-topic" data-latest-label="VOICES《これから》への感想"><div class="topic-meta"><span class="topic-badge">新着・公開</span><time datetime="2026-11-29">2026.11.29</time></div><span class="smallcaps">VOICES</span><p><a href="/voices/">VOICES「届いた言葉」を公開しました。《これから》への感想と、寄せられた声を読む</a></p></div></div>
+<div class="news-list"><div class="news-item" id="release-date-topic" data-latest-label="1st EP 12月18日配信予定"><div class="topic-meta"><span class="topic-badge">新着・発表</span><time datetime="2026-11-30">2026.11.30</time></div><span class="smallcaps">RELEASE</span><p><a href="/releases/2026-11-22/">1st EP『あなたと、これから、これからも』の配信日が決定しました。2026年12月18日（金）配信予定。</a></p></div><div class="news-item" id="lyric-clip-01-topic" data-youtube-id="IGanC1qqLKc" data-latest-label="《あなたと》Lyric Clip 01 公開"><div class="topic-meta"><span class="topic-badge">新着・公開</span><time datetime="2026-11-29">2026.11.29</time></div><span class="smallcaps">LYRIC CLIP</span><p><a href="/lyric-clips/#lyric-clip-01">《あなたと》サビの「Lyric Clip 01」を公開しました。YouTube Shorts・TikTokで公開中</a></p></div><div class="news-item" id="voices-new-topic" data-latest-label="VOICES《これから》への感想"><div class="topic-meta"><span class="topic-badge">新着・公開</span><time datetime="2026-11-29">2026.11.29</time></div><span class="smallcaps">VOICES</span><p><a href="/voices/">VOICES「届いた言葉」を公開しました。《これから》への感想と、寄せられた声を読む</a></p></div></div>
 <details class="topics-history"><summary>過去のお知らせを表示</summary><div class="news-list"><div class="news-item" id="first-single-topic" hidden><div class="topic-meta"><span class="topic-badge">新着・公開</span><time datetime="2026-11-22">2026.11.22</time></div><span class="smallcaps">RELEASE</span><p><a href="/releases/2026-11-22/">1st EP『あなたと、これから、これからも』配信決定。特設ページを見る</a></p></div><div class="news-item" id="special-thanks-ep-topic" hidden><div class="topic-meta"><span class="topic-badge">新着・更新</span><time datetime="2026-11-22">2026.11.22</time></div><span class="smallcaps">SPECIAL THANKS</span><p><a href="/special-thanks/#jacket-artwork-thanks">1st EPの録音・ミックスとジャケット制作への感謝を掲載しました。SPECIAL THANKSを見る</a></p></div><div class="news-item" id="artwork-contest-topic" hidden><div class="topic-meta"><span class="topic-badge">新着・公開</span><time datetime="2026-11-22">2026.11.22</time></div><span class="smallcaps">ARTWORK PROJECT</span><p><a href="/releases/artwork-project/">《あなたと》《これから》のジャケット制作希望を募集します。まずはメッセージから</a></p></div><div class="news-item"><div class="topic-meta"><span class="topic-badge">新着・公開</span><time datetime="2026-10-29">2026.10.29</time></div><span class="smallcaps">CHORAL</span><p><a href="/works/all-around-you/">合唱作品《All around you》の制作デモ音源と楽譜の抜粋を公開しました。</a></p></div><div class="news-item"><div class="topic-meta"><span class="topic-badge">新着・公開</span><time datetime="2026-10-14">2026.10.14</time></div><span class="smallcaps">SPECIAL THANKS</span><p><a id="deai-live" href="/special-thanks/eastgate/">SPECIAL THANKSと《出会い》正式ライブ音源を公開しました。録音を聴く</a></p></div>
 <div class="news-item"><div class="topic-meta"><span class="topic-badge">新着・公開</span><time datetime="2026-10-14">2026.10.14</time></div><span class="smallcaps">POETRY</span><p><a href="/lyrics/">詩集《音楽の風景》を公開しました。詩集を読む</a></p></div>
 
@@ -2311,24 +2311,7 @@ document.addEventListener("DOMContentLoaded", () => {
  }).catch(()=>{});
 })();
 </script>
-<script id="home-latest-sync">
-/* Keep the single opening announcement in sync with the newest visible TOPICS entry. */
-(()=>{
-  const rows=[...document.querySelectorAll("#news > .wrap > .news-list > .news-item")]
-    .filter(row=>!row.hidden&&row.querySelector("time[datetime]")&&row.querySelector("p a"))
-    .map((row,index)=>({row,index,date:row.querySelector("time").getAttribute("datetime")}))
-    .sort((a,b)=>b.date.localeCompare(a.date)||a.index-b.index);
-  if(!rows.length)return;
-  const first=rows[0].row;
-  const date=document.getElementById("home-latest-date");
-  if(date){date.dateTime=rows[0].date;date.textContent=first.querySelector("time").textContent.trim();}
-  const target=document.getElementById("home-latest-primary");
-  if(!target)return;
-  const link=first.querySelector("p a");
-  target.href=link.href;
-  target.textContent=(first.getAttribute("data-latest-label")||link.textContent.replace(/[→↗]/g,"").trim());
-})();
-</script>
+<script src="/assets/site-activity.js"></script>
 <script>
 /* Preserve the old recording anchor when its news item is in the collapsed archive. */
 (()=>{function reveal(){if(location.hash!=="#deai-live")return;const link=document.getElementById("deai-live");const archive=link?.closest("details");if(archive)archive.open=true;if(link)link.scrollIntoView({block:"start"});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",reveal,{once:true});else reveal();window.addEventListener("hashchange",reveal);})();
