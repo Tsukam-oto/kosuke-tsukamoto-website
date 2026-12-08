@@ -6,3 +6,11 @@
 .voice-total small,.voice-total-note{font:400 12px/1.75 var(--sans);color:var(--muted)}
 .voice-total-note{grid-column:1/-1;margin:0}
 @media(max-width:550px){.voice-totals{gap:12px 16px;padding:18px 0}}
+
+.social-views{font-family:var(--sans,sans-serif);display:flex;flex-direction:column;gap:5px;max-width:100%;min-width:0;text-align:right;padding-bottom:12px;border-bottom:1px solid currentColor}
+.social-views-label{font-size:11px;letter-spacing:.045em}
+.social-views>strong{font-size:clamp(28px,4vw,38px);line-height:1.2;font-variant-numeric:tabular-nums;font-weight:600}
+.social-views-breakdown{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 16px;font-size:12px}
+.social-views-breakdown a{display:inline-flex;align-items:center;gap:7px;min-height:44px;max-width:100%;text-decoration:underline;text-underline-offset:3px}
+.social-views small{font-size:11px;line-height:1.5}
+@media(max-width:760px){.social-views{text-align:left}.social-views-breakdown{justify-content:flex-start}}

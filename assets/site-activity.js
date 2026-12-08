@@ -57,10 +57,26 @@ function renderCount(voice){
  received.textContent=String(voice.received);
  const note=document.getElementById("voice-count-basis");if(note)note.textContent="受信通知をもとに集計 / "+voice.asOf.replace(/-/g,".")+"時点";
 }
+function renderViews(stats){
+ const total=document.getElementById("social-views-total"),date=document.getElementById("social-views-date");
+ if(!total)return;
+ const counts=[];
+ const dates=[];
+ for(const key of ["youtube","tiktok"]){
+  const item=stats?.[key],el=document.getElementById("social-views-"+key);
+  if(!el)continue;
+  if(!item||!Number.isSafeInteger(item.views)||item.views<0||typeof item.asOf!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(item.asOf)||item.asOf>dateFormat.format(new Date(now)))continue;
+  counts.push(item.views);dates.push(item.asOf);el.textContent=item.views.toLocaleString("ja-JP");
+ }
+ const sum=counts.reduce((a,b)=>a+b,0);
+ if(counts.length===2&&Number.isSafeInteger(sum))total.textContent=sum.toLocaleString("ja-JP")+" 回";
+ if(date&&dates.length===2)date.textContent=(dates[0]===dates[1]?dates[0].replace(/-/g,".")+" 取得":"取得日 YouTube "+dates[0].replace(/-/g,".")+" / TikTok "+dates[1].replace(/-/g,"."))+" / 延べ再生回数";
+ if(date&&dates.length===1)date.textContent="一部未取得 / 合計は未表示";
+}
 syncLatest();renderCount(null);
 if(!main&&!received)return;
 fetch(dataUrl,{cache:"no-cache",credentials:"same-origin"}).then(res=>{if(!res.ok)throw Error("activity unavailable");return res.json()}).then(data=>{
  if(data?.schema!==1)return;
- renderVideos(data.youtube);renderCount(data.voice);
+ renderVideos(data.youtube);renderCount(data.voice);renderViews(data.views);
 }).catch(()=>{/* Keep existing news and unavailable count; never invent zero. */}).finally(()=>{document.documentElement.dataset.activityReady="true"});
 })();
