@@ -529,7 +529,7 @@ async function checkSiteActivity(browser,engine){
  {id:"9sHQVSQfBnc",title:"Official Teaser",publishedAt:"2026-11-21T15:00:26Z"},
  {id:"future00000",title:"Scheduled",publishedAt:"2099-12-31T00:00:00Z"},
  {id:"bad/id",title:"Invalid",publishedAt:"2026-12-06T00:00:00Z"}
- ],voice:{received:13,asOf:"2026-12-08",basis:"verified-mail-notifications"}};
+ ],voice:{received:13,asOf:"2026-12-08",basis:"verified-mail-notifications"},views:{youtube:{views:1207,asOf:"2026-12-08"},tiktok:{views:2335,asOf:"2026-12-08"}}};
  for(const width of [320,1440]){
   const page=await browser.newPage({viewport:{width,height:840}});
   await page.addInitScript(()=>{const NativeDate=Date;class TestDate extends NativeDate{constructor(...args){super(...(args.length?args:["2026-12-08T08:00:00+09:00"]))}static now(){return new NativeDate("2026-12-08T08:00:00+09:00").valueOf()}}globalThis.Date=TestDate});
@@ -544,6 +544,10 @@ async function checkSiteActivity(browser,engine){
   assert.equal(await page.locator("#news .topics-history #youtube-9sHQVSQfBnc").count(),1);
   assert.equal(await page.locator("#home-latest-primary").getAttribute("href"),"https://www.youtube.com/watch?v=sh1ZZZ8I-xQ");
   assert.equal(await page.locator("#home-latest-date").getAttribute("datetime"),"2026-12-05");
+  assert.equal(await page.locator("#social-views-total").innerText(),"3,542 回");
+  assert.equal(await page.locator("#social-views-youtube").innerText(),"1,207");
+  assert.equal(await page.locator("#social-views-tiktok").innerText(),"2,335");
+  assert.equal(await page.locator("#page-view-count").count(),1,"site page views remain separate");
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1.5));
   await page.goto(BASE+"/voices/",{waitUntil:"domcontentloaded"});
   await page.waitForFunction(()=>document.documentElement.dataset.activityReady==="true");
@@ -558,6 +562,16 @@ async function checkSiteActivity(browser,engine){
   await page.waitForFunction(()=>document.documentElement.dataset.activityReady==="true");
   assert.equal(await page.locator("#voice-received-count").innerText(),"—","never show a fabricated zero");
   assert.equal(await page.locator("#voice-published-count").innerText(),"7");
+  await page.goto(BASE+"/",{waitUntil:"domcontentloaded"});
+  await page.waitForFunction(()=>document.documentElement.dataset.activityReady==="true");
+  assert.equal(await page.locator("#social-views-total").innerText(),"—");
+  await page.unroute("**/assets/site-activity.json");
+  await page.route("**/assets/site-activity.json",route=>route.fulfill({json:{...mock,views:{youtube:mock.views.youtube}}}));
+  await page.goto(BASE+"/",{waitUntil:"domcontentloaded"});
+  await page.waitForFunction(()=>document.documentElement.dataset.activityReady==="true");
+  assert.equal(await page.locator("#social-views-youtube").innerText(),"1,207");
+  assert.equal(await page.locator("#social-views-tiktok").innerText(),"—");
+  assert.equal(await page.locator("#social-views-total").innerText(),"—","do not publish a misleading partial combined total");
   await page.close();
  }
  log(engine+" site activity","public uploads only, sorting, deduplication, aggregate counts, failure fallback");

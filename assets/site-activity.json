@@ -21,5 +21,15 @@
     "received": 13,
     "asOf": "2026-12-08",
     "basis": "verified-mail-notifications"
+  },
+  "views": {
+    "youtube": {
+      "views": 1207,
+      "asOf": "2026-12-08"
+    },
+    "tiktok": {
+      "views": 2335,
+      "asOf": "2026-12-08"
+    }
   }
 }
