@@ -10,6 +10,14 @@ on:
       - 'assets/releases/first-single-2026-cover.webp'
       - 'assets/releases/first-single-2026-og.jpg'
       - 'assets/first-single-home-spotlight.css'
+      - 'assets/site-activity.*'
+      - 'assets/pageview*'
+      - 'functions/**'
+      - 'lib/pageview-*.mjs'
+      - 'admin/analytics/**'
+      - '_routes.json'
+      - '**/*.html'
+      - 'tests/pageview.mjs'
       - 'tests/first-single-ui.mjs'
       - '.github/workflows/first-single-ui.yml'
   workflow_dispatch:
@@ -26,6 +34,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Test D1 migration and pageview integrity
+        run: node tests/pageview.mjs
       - name: Install browsers for Chromium and Safari-engine checks
         run: |
           npm install --no-save playwright@1.56.1
