@@ -2,6 +2,11 @@
   "schema": 1,
   "youtube": [
     {
+      "id": "YqVxMTh4jkU",
+      "title": "束元康介「あなたと」｜Lyric Clip 02",
+      "publishedAt": "2026-12-09T09:00:01+00:00"
+    },
+    {
       "id": "HcJGrgZD-JE",
       "title": "束元康介「これからも」｜Lyric Clip 01",
       "publishedAt": "2026-12-08T09:00:36+00:00"
@@ -24,7 +29,7 @@
   ],
   "voice": {
     "received": 13,
-    "asOf": "2026-12-08",
+    "asOf": "2026-12-10",
     "basis": "verified-mail-notifications"
   },
   "views": {
@@ -33,8 +38,8 @@
       "asOf": "2026-12-08"
     },
     "tiktok": {
-      "views": 2337,
-      "asOf": "2026-12-08"
+      "views": 3019,
+      "asOf": "2026-12-10"
     }
   }
 }
