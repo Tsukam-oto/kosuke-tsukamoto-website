@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastRunAt": "2026-11-30T13:48:10+00:00",
+  "lastRunAt": "2026-12-10T18:21:15+00:00",
   "editorialPolicy": "これは検索APIから得た候補資料と書誌情報です。本文・研究結果・原典の該当箇所は未照合です。記事の根拠として承認していません。",
   "automation": {
     "frequency": "週2回（GitHub Actions）",
@@ -8,32 +8,1223 @@
   },
   "runSummary": {
     "topicsSearched": [
-      "therapeutic-alliance",
       "care",
-      "zeus-titans",
+      "habit-formation",
       "bronze-collapse",
-      "roman-concrete",
-      "exoplanets",
+      "oral-epic",
+      "microbiome",
+      "city",
       "bachcello",
       "music-emotion"
     ],
-    "providerCallsSucceeded": 16,
-    "errors": [
-      {
-        "source": "MusicBrainz",
-        "topicId": "beethoven5",
-        "errorType": "TimeoutError",
-        "httpStatus": null
-      },
-      {
-        "source": "MusicBrainz",
-        "topicId": "ravelbolero",
-        "errorType": "URLError",
-        "httpStatus": null
-      }
-    ]
+    "providerCallsSucceeded": 18,
+    "errors": []
   },
   "items": [
+    {
+      "id": "openalex:W2949233698",
+      "kind": "research-metadata",
+      "title": "Therapeutic Processes in Equine Assisted Psychotherapy: An exploratory qualitative study",
+      "url": "https://openalex.org/W2949233698",
+      "area": "心理・臨床",
+      "topicIds": [
+        "care"
+      ],
+      "providers": [
+        "OpenAlex"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2017,
+      "authors": [
+        "Anna Nina Lee"
+      ],
+      "publication": "eScholarship (California Digital Library)",
+      "recordType": "dissertation",
+      "doi": "",
+      "firstSeen": "2026-11-05T10:59:54+00:00",
+      "lastSeen": "2026-12-10T18:21:15+00:00"
+    },
+    {
+      "id": "met:247308",
+      "kind": "museum-object",
+      "title": "Terracotta pelike (jar)",
+      "url": "https://www.metmuseum.org/art/collection/search/247308",
+      "area": "美術館所蔵品",
+      "topicIds": [
+        "zeus-titans"
+      ],
+      "providers": [
+        "The Met"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": null,
+      "medium": "Terracotta",
+      "objectDate": "ca. 460–450 BCE",
+      "accession": "06.1021.144",
+      "imageUrl": "https://images.metmuseum.org/CRDImages/gr/web-large/DP161808.jpg",
+      "imageRights": "Met Open Access / CC0",
+      "note": "画像の公開範囲は公式APIのisPublicDomainフラグを確認して判断しました。",
+      "firstSeen": "2026-11-04T10:07:48+00:00",
+      "lastSeen": "2026-12-10T18:21:15+00:00"
+    },
+    {
+      "id": "mb-work:bae1d18e-2c26-42f0-9e19-fe1a7e5d622a",
+      "kind": "music-work-metadata",
+      "title": "Symphony no. 5",
+      "url": "https://musicbrainz.org/work/bae1d18e-2c26-42f0-9e19-fe1a7e5d622a",
+      "area": "音楽作品データ",
+      "topicIds": [
+        "beethoven5"
+      ],
+      "providers": [
+        "MusicBrainz"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "recordType": "Symphony",
+      "note": "作品IDの候補です。特定の録音やApple Musicの再生先を保証しません。",
+      "firstSeen": "2026-11-04T10:07:48+00:00",
+      "lastSeen": "2026-12-10T18:21:15+00:00"
+    },
+    {
+      "id": "mb-work:adcdc472-8b19-4e6f-aa4e-be8c6aea5f8a",
+      "kind": "music-work-metadata",
+      "title": "Symphony no. 5",
+      "url": "https://musicbrainz.org/work/adcdc472-8b19-4e6f-aa4e-be8c6aea5f8a",
+      "area": "音楽作品データ",
+      "topicIds": [
+        "beethoven5"
+      ],
+      "providers": [
+        "MusicBrainz"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "recordType": "Symphony",
+      "note": "作品IDの候補です。特定の録音やApple Musicの再生先を保証しません。",
+      "firstSeen": "2026-11-04T10:07:48+00:00",
+      "lastSeen": "2026-12-10T18:21:15+00:00"
+    },
+    {
+      "id": "mb-work:487527b9-a525-33f4-b948-ea41b9a2672f",
+      "kind": "music-work-metadata",
+      "title": "Boléro",
+      "url": "https://musicbrainz.org/work/487527b9-a525-33f4-b948-ea41b9a2672f",
+      "area": "音楽作品データ",
+      "topicIds": [
+        "ravelbolero"
+      ],
+      "providers": [
+        "MusicBrainz"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "recordType": "Ballet",
+      "note": "作品IDの候補です。特定の録音やApple Musicの再生先を保証しません。",
+      "firstSeen": "2026-11-04T10:07:48+00:00",
+      "lastSeen": "2026-12-10T18:21:15+00:00"
+    },
+    {
+      "id": "mb-work:005f669d-00d1-4b64-b7ea-dca40e57c32f",
+      "kind": "music-work-metadata",
+      "title": "Ravel",
+      "url": "https://musicbrainz.org/work/005f669d-00d1-4b64-b7ea-dca40e57c32f",
+      "area": "音楽作品データ",
+      "topicIds": [
+        "ravelbolero"
+      ],
+      "providers": [
+        "MusicBrainz"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "recordType": "",
+      "note": "作品IDの候補です。特定の録音やApple Musicの再生先を保証しません。",
+      "firstSeen": "2026-11-04T10:07:48+00:00",
+      "lastSeen": "2026-12-10T18:21:15+00:00"
+    },
+    {
+      "id": "doi:10.5642/perfpr.200914.01.11",
+      "kind": "research-metadata",
+      "title": "\"Trills in the Bach Cello Suites\" by Jerome Carrington",
+      "url": "https://doi.org/10.5642/perfpr.200914.01.11",
+      "area": "音楽",
+      "topicIds": [
+        "bachcello"
+      ],
+      "providers": [
+        "OpenAlex"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2009,
+      "authors": [
+        "Marc Vanscheeuwijck"
+      ],
+      "publication": "Performance Practice Review",
+      "recordType": "article",
+      "doi": "10.5642/perfpr.200914.01.11",
+      "firstSeen": "2026-11-09T11:38:41+00:00",
+      "lastSeen": "2026-12-10T18:21:15+00:00"
+    },
+    {
+      "id": "doi:10.5325/jeasmedarcherstu.10.2.0186",
+      "kind": "research-metadata",
+      "title": "Revisiting 1177 BCE and the Late Bronze Age Collapse",
+      "url": "https://doi.org/10.5325/jeasmedarcherstu.10.2.0186",
+      "area": "神話・歴史",
+      "topicIds": [
+        "bronze-collapse"
+      ],
+      "providers": [
+        "Crossref"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2022,
+      "authors": [
+        "Guy D. Middleton"
+      ],
+      "publication": "Journal of Eastern Mediterranean Archaeology and Heritage Studies",
+      "recordType": "journal-article",
+      "doi": "10.5325/jeasmedarcherstu.10.2.0186",
+      "firstSeen": "2026-11-05T10:59:54+00:00",
+      "lastSeen": "2026-12-10T18:21:15+00:00"
+    },
+    {
+      "id": "doi:10.5325/jeasmedarcherstu.10.2.0181",
+      "kind": "research-metadata",
+      "title": "Revisiting 1177 BCE and the Late Bronze Age Collapse",
+      "url": "https://doi.org/10.5325/jeasmedarcherstu.10.2.0181",
+      "area": "神話・歴史",
+      "topicIds": [
+        "bronze-collapse"
+      ],
+      "providers": [
+        "Crossref"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2022,
+      "authors": [
+        "Eric H. Cline"
+      ],
+      "publication": "Journal of Eastern Mediterranean Archaeology and Heritage Studies",
+      "recordType": "journal-article",
+      "doi": "10.5325/jeasmedarcherstu.10.2.0181",
+      "firstSeen": "2026-11-05T10:59:54+00:00",
+      "lastSeen": "2026-12-10T18:21:15+00:00"
+    },
+    {
+      "id": "doi:10.4324/9781315008912-8",
+      "kind": "research-metadata",
+      "title": "THE THERAPEUTIC PROCESS",
+      "url": "https://doi.org/10.4324/9781315008912-8",
+      "area": "心理・臨床",
+      "topicIds": [
+        "care"
+      ],
+      "providers": [
+        "Crossref"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2013,
+      "authors": [],
+      "publication": "Psychotherapy with Children",
+      "recordType": "book-chapter",
+      "doi": "10.4324/9781315008912-8",
+      "firstSeen": "2026-11-05T10:59:54+00:00",
+      "lastSeen": "2026-12-10T18:21:15+00:00"
+    },
+    {
+      "id": "doi:10.3764/aja.120.1.0099",
+      "kind": "research-metadata",
+      "title": "Crisis in Context: The End of the Late Bronze Age in the Eastern Mediterranean",
+      "url": "https://doi.org/10.3764/aja.120.1.0099",
+      "area": "神話・歴史",
+      "topicIds": [
+        "bronze-collapse"
+      ],
+      "providers": [
+        "OpenAlex"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2015,
+      "authors": [
+        "A. Bernard Knapp",
+        "Sturt W. Manning"
+      ],
+      "publication": "American Journal of Archaeology",
+      "recordType": "article",
+      "doi": "10.3764/aja.120.1.0099",
+      "firstSeen": "2026-11-23T12:52:55+00:00",
+      "lastSeen": "2026-12-10T18:21:15+00:00"
+    },
+    {
+      "id": "doi:10.3390/nu14071527",
+      "kind": "research-metadata",
+      "title": "Fermented Foods, Health and the Gut Microbiome",
+      "url": "https://doi.org/10.3390/nu14071527",
+      "area": "科学・社会",
+      "topicIds": [
+        "microbiome"
+      ],
+      "providers": [
+        "OpenAlex"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2022,
+      "authors": [
+        "Natasha Leeuwendaal",
+        "Catherine Stanton",
+        "Paul William O’Toole"
+      ],
+      "publication": "Nutrients",
+      "recordType": "review",
+      "doi": "10.3390/nu14071527",
+      "firstSeen": "2026-11-04T10:07:48+00:00",
+      "lastSeen": "2026-12-10T18:21:15+00:00"
+    },
+    {
+      "id": "doi:10.3390/brainsci16020161",
+      "kind": "research-metadata",
+      "title": "Cognitive Enhancement Through Music Education: Affective Pathways to Executive Function Improvement in Musicians.",
+      "url": "https://doi.org/10.3390/brainsci16020161",
+      "area": "音楽",
+      "topicIds": [
+        "music-emotion"
+      ],
+      "providers": [
+        "Europe PMC"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2026,
+      "authors": [
+        "Gkintoni E, Kanellopoulou H, Pouris C, Vassilopoulos SP, Nikolaou G, Halkiopoulos C."
+      ],
+      "publication": "Brain sciences",
+      "recordType": "indexed-publication",
+      "doi": "10.3390/brainsci16020161",
+      "pmid": "41750162",
+      "publicationTypes": [
+        "research-article",
+        "Journal Article"
+      ],
+      "abstractAvailable": true,
+      "note": "公開索引の書誌・文献種別です。抄録・本文の結論と妥当性は未照合です。",
+      "firstSeen": "2026-11-30T13:48:10+00:00",
+      "lastSeen": "2026-12-10T18:21:15+00:00"
+    },
+    {
+      "id": "doi:10.3389/fpsyg.2026.1914910",
+      "kind": "research-metadata",
+      "title": "From \"usefulness\" to \"dependence\": the dynamic evolution mechanism of generative AI use behaviors.",
+      "url": "https://doi.org/10.3389/fpsyg.2026.1914910",
+      "area": "心理・臨床",
+      "topicIds": [
+        "habit-formation"
+      ],
+      "providers": [
+        "Europe PMC"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2026,
+      "authors": [
+        "Zhang R."
+      ],
+      "publication": "Frontiers in psychology",
+      "recordType": "indexed-publication",
+      "doi": "10.3389/fpsyg.2026.1914910",
+      "pmid": "43047594",
+      "publicationTypes": [
+        "research-article",
+        "Journal Article"
+      ],
+      "abstractAvailable": true,
+      "note": "公開索引の書誌・文献種別です。抄録・本文の結論と妥当性は未照合です。",
+      "firstSeen": "2026-11-23T12:52:55+00:00",
+      "lastSeen": "2026-12-10T18:21:15+00:00"
+    },
+    {
+      "id": "doi:10.3389/fpsyg.2026.1897870",
+      "kind": "research-metadata",
+      "title": "Sudden gains and early response in routine outpatient psychotherapy: a study protocol for predicting symptom change.",
+      "url": "https://doi.org/10.3389/fpsyg.2026.1897870",
+      "area": "心理・臨床",
+      "topicIds": [
+        "care",
+        "therapeutic-alliance"
+      ],
+      "providers": [
+        "Europe PMC"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2026,
+      "authors": [
+        "Claus L, Raulfs F, Goltermann J, Driessen M, Steuwe C."
+      ],
+      "publication": "Frontiers in psychology",
+      "recordType": "indexed-publication",
+      "doi": "10.3389/fpsyg.2026.1897870",
+      "pmid": "42973837",
+      "publicationTypes": [
+        "methods-article",
+        "Journal Article"
+      ],
+      "abstractAvailable": true,
+      "note": "公開索引の書誌・文献種別です。抄録・本文の結論と妥当性は未照合です。",
+      "firstSeen": "2026-11-04T10:34:34+00:00",
+      "lastSeen": "2026-12-10T18:21:15+00:00"
+    },
+    {
+      "id": "doi:10.3389/fpsyg.2026.1767623",
+      "kind": "research-metadata",
+      "title": "Music and awe: complex emotions evoked by tonal dissonance.",
+      "url": "https://doi.org/10.3389/fpsyg.2026.1767623",
+      "area": "音楽",
+      "topicIds": [
+        "music-emotion"
+      ],
+      "providers": [
+        "Europe PMC"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2026,
+      "authors": [
+        "Wilson S, Braaten RF, Coluzzi SJ."
+      ],
+      "publication": "Frontiers in psychology",
+      "recordType": "indexed-publication",
+      "doi": "10.3389/fpsyg.2026.1767623",
+      "pmid": "42077289",
+      "publicationTypes": [
+        "research-article",
+        "Journal Article"
+      ],
+      "abstractAvailable": true,
+      "note": "公開索引の書誌・文献種別です。抄録・本文の結論と妥当性は未照合です。",
+      "firstSeen": "2026-11-30T13:48:10+00:00",
+      "lastSeen": "2026-12-10T18:21:15+00:00"
+    },
+    {
+      "id": "doi:10.3138/9781442653382-005",
+      "kind": "research-metadata",
+      "title": "3. Oral Formulaic Composition and Texts",
+      "url": "https://doi.org/10.3138/9781442653382-005",
+      "area": "神話・歴史",
+      "topicIds": [
+        "oral-epic"
+      ],
+      "providers": [
+        "Crossref"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 1967,
+      "authors": [],
+      "publication": "Oral Formulaic Language in the Biblical Psalms",
+      "recordType": "book-chapter",
+      "doi": "10.3138/9781442653382-005",
+      "firstSeen": "2026-11-05T10:59:54+00:00",
+      "lastSeen": "2026-12-10T18:21:15+00:00"
+    },
+    {
+      "id": "doi:10.3138/9781442653382-003",
+      "kind": "research-metadata",
+      "title": "1. Oral Formulaic Composition",
+      "url": "https://doi.org/10.3138/9781442653382-003",
+      "area": "神話・歴史",
+      "topicIds": [
+        "oral-epic"
+      ],
+      "providers": [
+        "Crossref"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 1967,
+      "authors": [],
+      "publication": "Oral Formulaic Language in the Biblical Psalms",
+      "recordType": "book-chapter",
+      "doi": "10.3138/9781442653382-003",
+      "firstSeen": "2026-11-05T10:59:54+00:00",
+      "lastSeen": "2026-12-10T18:21:15+00:00"
+    },
+    {
+      "id": "doi:10.2196/98961",
+      "kind": "research-metadata",
+      "title": "From Prediction to Interaction: A Behavioral Informatics Framework for AI in Preventive Health.",
+      "url": "https://doi.org/10.2196/98961",
+      "area": "心理・臨床",
+      "topicIds": [
+        "habit-formation"
+      ],
+      "providers": [
+        "Europe PMC"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2026,
+      "authors": [
+        "Gavai A, Heringa J."
+      ],
+      "publication": "Journal of medical Internet research",
+      "recordType": "indexed-publication",
+      "doi": "10.2196/98961",
+      "pmid": "42950341",
+      "publicationTypes": [
+        "research-article",
+        "Journal Article"
+      ],
+      "abstractAvailable": true,
+      "note": "公開索引の書誌・文献種別です。抄録・本文の結論と妥当性は未照合です。",
+      "firstSeen": "2026-11-05T10:59:54+00:00",
+      "lastSeen": "2026-12-10T18:21:15+00:00"
+    },
+    {
+      "id": "doi:10.2196/82857",
+      "kind": "research-metadata",
+      "title": "Multicomponent Behavior Change Technique Intervention for Caregivers of People With Alzheimer Disease and Related Dementias: Protocol for a Single-Arm, Personalized Behavioral Trial to Disrupt Sedentary Time.",
+      "url": "https://doi.org/10.2196/82857",
+      "area": "心理・臨床",
+      "topicIds": [
+        "habit-formation"
+      ],
+      "providers": [
+        "Europe PMC"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2026,
+      "authors": [
+        "Miller D, Lambert S, Jordan L, Butler MJ, Sinvani L, Perrin A, Cheung YK, Cheung YK, Davidson KW, Goodwin AM."
+      ],
+      "publication": "JMIR research protocols",
+      "recordType": "indexed-publication",
+      "doi": "10.2196/82857",
+      "pmid": "42263197",
+      "publicationTypes": [
+        "Clinical Trial Protocol",
+        "research-article",
+        "Journal Article",
+        "Research Support, N.I.H., Extramural"
+      ],
+      "abstractAvailable": true,
+      "note": "公開索引の書誌・文献種別です。抄録・本文の結論と妥当性は未照合です。",
+      "firstSeen": "2026-11-05T10:59:54+00:00",
+      "lastSeen": "2026-12-10T18:21:15+00:00"
+    },
+    {
+      "id": "doi:10.18061/1811/49760",
+      "kind": "research-metadata",
+      "title": "Variety in Performance: A comparative Analysis of Recorded Performances of Bach's Sixth Suite for Solo Cello from 1961 to 1998",
+      "url": "https://doi.org/10.18061/1811/49760",
+      "area": "音楽",
+      "topicIds": [
+        "bachcello"
+      ],
+      "providers": [
+        "OpenAlex"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2011,
+      "authors": [
+        "Alistair Sung",
+        "Dorottya Fabian"
+      ],
+      "publication": "Empirical Musicology Review",
+      "recordType": "article",
+      "doi": "10.18061/1811/49760",
+      "firstSeen": "2026-11-30T13:48:10+00:00",
+      "lastSeen": "2026-12-10T18:21:15+00:00"
+    },
+    {
+      "id": "doi:10.1515/9783110272017.73",
+      "kind": "research-metadata",
+      "title": "Oral Formulaic Theory and the Individual Poet",
+      "url": "https://doi.org/10.1515/9783110272017.73",
+      "area": "神話・歴史",
+      "topicIds": [
+        "oral-epic"
+      ],
+      "providers": [
+        "Crossref"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2012,
+      "authors": [
+        "Margalit Finkelberg"
+      ],
+      "publication": "Homeric Contexts",
+      "recordType": "book-chapter",
+      "doi": "10.1515/9783110272017.73",
+      "firstSeen": "2026-11-23T12:52:55+00:00",
+      "lastSeen": "2026-12-10T18:21:15+00:00"
+    },
+    {
+      "id": "doi:10.1484/j.jua.5.137197",
+      "kind": "research-metadata",
+      "title": "Placing Space, Shaping Cities, and Making History in the Ancient Classical World",
+      "url": "https://doi.org/10.1484/j.jua.5.137197",
+      "area": "科学・社会",
+      "topicIds": [
+        "city"
+      ],
+      "providers": [
+        "Crossref"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2024,
+      "authors": [
+        "Rubina Raja",
+        "Søren Sindbæk"
+      ],
+      "publication": "Journal of Urban Archaeology",
+      "recordType": "journal-article",
+      "doi": "10.1484/j.jua.5.137197",
+      "firstSeen": "2026-11-04T10:07:48+00:00",
+      "lastSeen": "2026-12-10T18:21:15+00:00"
+    },
+    {
+      "id": "doi:10.1484/j.jua.5.131730",
+      "kind": "research-metadata",
+      "title": "Embattled Cities: The Urban Reinvention of History – Editorial",
+      "url": "https://doi.org/10.1484/j.jua.5.131730",
+      "area": "科学・社会",
+      "topicIds": [
+        "city"
+      ],
+      "providers": [
+        "Crossref"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2022,
+      "authors": [
+        "Rubina Raja",
+        "Søren M. Sindbæk"
+      ],
+      "publication": "Journal of Urban Archaeology",
+      "recordType": "journal-article",
+      "doi": "10.1484/j.jua.5.131730",
+      "firstSeen": "2026-11-04T10:07:48+00:00",
+      "lastSeen": "2026-12-10T18:21:15+00:00"
+    },
+    {
+      "id": "doi:10.14418/wes01.1.684",
+      "kind": "research-metadata",
+      "title": "The Cello Suites of Bach and Britten: History, Form and Performance",
+      "url": "https://doi.org/10.14418/wes01.1.684",
+      "area": "音楽",
+      "topicIds": [
+        "bachcello"
+      ],
+      "providers": [
+        "Crossref"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": null,
+      "authors": [
+        "Lucia Jones Strother"
+      ],
+      "publication": "",
+      "recordType": "dissertation",
+      "doi": "10.14418/wes01.1.684",
+      "firstSeen": "2026-11-09T11:38:41+00:00",
+      "lastSeen": "2026-12-10T18:21:15+00:00"
+    },
+    {
+      "id": "doi:10.1371/journal.pone.0071004",
+      "kind": "research-metadata",
+      "title": "Environmental Roots of the Late Bronze Age Crisis",
+      "url": "https://doi.org/10.1371/journal.pone.0071004",
+      "area": "神話・歴史",
+      "topicIds": [
+        "bronze-collapse"
+      ],
+      "providers": [
+        "OpenAlex"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2013,
+      "authors": [
+        "David Kaniewski",
+        "Elise Van Campo",
+        "Joël Guiot"
+      ],
+      "publication": "PLoS ONE",
+      "recordType": "article",
+      "doi": "10.1371/journal.pone.0071004",
+      "firstSeen": "2026-11-23T12:52:55+00:00",
+      "lastSeen": "2026-12-10T18:21:15+00:00"
+    },
+    {
+      "id": "doi:10.1201/b18279-8",
+      "kind": "research-metadata",
+      "title": "Diet, Microbiome, and Human Health",
+      "url": "https://doi.org/10.1201/b18279-8",
+      "area": "科学・社会",
+      "topicIds": [
+        "microbiome"
+      ],
+      "providers": [
+        "Crossref"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2015,
+      "authors": [],
+      "publication": "Health Benefits of Fermented Foods and Beverages",
+      "recordType": "book-chapter",
+      "doi": "10.1201/b18279-8",
+      "firstSeen": "2026-11-04T10:07:48+00:00",
+      "lastSeen": "2026-12-10T18:21:15+00:00"
+    },
+    {
+      "id": "doi:10.1186/s42779-026-00328-3",
+      "kind": "research-metadata",
+      "title": "Traditional fermented foods, indigenous knowledge systems, and gut microbiome health among tribal communities of Tripura, India: an integrative review",
+      "url": "https://doi.org/10.1186/s42779-026-00328-3",
+      "area": "科学・社会",
+      "topicIds": [
+        "microbiome"
+      ],
+      "providers": [
+        "Crossref"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2026,
+      "authors": [
+        "Manabendra Debnath"
+      ],
+      "publication": "Journal of Ethnic Foods",
+      "recordType": "journal-article",
+      "doi": "10.1186/s42779-026-00328-3",
+      "firstSeen": "2026-11-04T10:07:48+00:00",
+      "lastSeen": "2026-12-10T18:21:15+00:00"
+    },
+    {
+      "id": "doi:10.1177/14713012261498931",
+      "kind": "research-metadata",
+      "title": "The Experiences of Psychotherapy for People With Dementia: A Qualitative Interview Study With Family Members.",
+      "url": "https://doi.org/10.1177/14713012261498931",
+      "area": "心理・臨床",
+      "topicIds": [
+        "care"
+      ],
+      "providers": [
+        "Europe PMC"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2026,
+      "authors": [
+        "Webster EJ, Griffiths AW, Mikhaylova-O'Connell Y, Whittlesea Reed E, Charura D, Jeffery S, Wilkinson H, Gates C, O'Donnell J, Donnellan WJ."
+      ],
+      "publication": "Dementia (London, England)",
+      "recordType": "indexed-publication",
+      "doi": "10.1177/14713012261498931",
+      "pmid": "42973085",
+      "publicationTypes": [
+        "Journal Article"
+      ],
+      "abstractAvailable": true,
+      "note": "公開索引の書誌・文献種別です。抄録・本文の結論と妥当性は未照合です。",
+      "firstSeen": "2026-11-05T10:59:54+00:00",
+      "lastSeen": "2026-12-10T18:21:15+00:00"
+    },
+    {
+      "id": "doi:10.1111/cp.12102",
+      "kind": "research-metadata",
+      "title": "The impact of technology on therapeutic alliance and engagement in psychotherapy: The therapist's perspective",
+      "url": "https://doi.org/10.1111/cp.12102",
+      "area": "心理・臨床",
+      "topicIds": [
+        "care"
+      ],
+      "providers": [
+        "OpenAlex"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2018,
+      "authors": [
+        "Penelope Richards",
+        "Susan Simpson",
+        "Tarun Joseph Bastiampillai"
+      ],
+      "publication": "Clinical Psychologist",
+      "recordType": "article",
+      "doi": "10.1111/cp.12102",
+      "firstSeen": "2026-11-05T10:59:54+00:00",
+      "lastSeen": "2026-12-10T18:21:15+00:00"
+    },
+    {
+      "id": "doi:10.1101/2021.07.29.454400",
+      "kind": "research-metadata",
+      "title": "Habit formation viewed as structural change in the behavioral network",
+      "url": "https://doi.org/10.1101/2021.07.29.454400",
+      "area": "心理・臨床",
+      "topicIds": [
+        "habit-formation"
+      ],
+      "providers": [
+        "Crossref"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2021,
+      "authors": [
+        "Kota Yamada",
+        "Koji Toda"
+      ],
+      "publication": "",
+      "recordType": "posted-content",
+      "doi": "10.1101/2021.07.29.454400",
+      "firstSeen": "2026-11-05T10:59:54+00:00",
+      "lastSeen": "2026-12-10T18:21:15+00:00"
+    },
+    {
+      "id": "doi:10.1093/oso/9780190498900.003.0013",
+      "kind": "research-metadata",
+      "title": "Spatial Representation of Vienna’s Street-Level Environment",
+      "url": "https://doi.org/10.1093/oso/9780190498900.003.0013",
+      "area": "科学・社会",
+      "topicIds": [
+        "city"
+      ],
+      "providers": [
+        "Crossref"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2020,
+      "authors": [
+        "Angelika Psenner"
+      ],
+      "publication": "Digital Cities",
+      "recordType": "book-chapter",
+      "doi": "10.1093/oso/9780190498900.003.0013",
+      "firstSeen": "2026-11-04T10:07:48+00:00",
+      "lastSeen": "2026-12-10T18:21:15+00:00"
+    },
+    {
+      "id": "doi:10.1093/obo/9780199828340-0232",
+      "kind": "research-metadata",
+      "title": "Habit Formation and Behavior Change",
+      "url": "https://doi.org/10.1093/obo/9780199828340-0232",
+      "area": "心理・臨床",
+      "topicIds": [
+        "habit-formation"
+      ],
+      "providers": [
+        "Crossref"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2019,
+      "authors": [
+        "Benjamin Gardner",
+        "Amanda L Rebar"
+      ],
+      "publication": "Oxford Bibliographies in Psychology",
+      "recordType": "reference-entry",
+      "doi": "10.1093/obo/9780199828340-0232",
+      "firstSeen": "2026-11-05T10:59:54+00:00",
+      "lastSeen": "2026-12-10T18:21:15+00:00"
+    },
+    {
+      "id": "doi:10.1093/acrefore/9780190236557.013.129",
+      "kind": "research-metadata",
+      "title": "Habit Formation and Behavior Change",
+      "url": "https://doi.org/10.1093/acrefore/9780190236557.013.129",
+      "area": "心理・臨床",
+      "topicIds": [
+        "habit-formation"
+      ],
+      "providers": [
+        "Crossref"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2019,
+      "authors": [
+        "Benjamin Gardner",
+        "Amanda L Rebar"
+      ],
+      "publication": "Oxford Research Encyclopedia of Psychology",
+      "recordType": "reference-entry",
+      "doi": "10.1093/acrefore/9780190236557.013.129",
+      "firstSeen": "2026-11-05T10:59:54+00:00",
+      "lastSeen": "2026-12-10T18:21:15+00:00"
+    },
+    {
+      "id": "doi:10.1093/acprof:oso/9780199230143.003.0021",
+      "kind": "research-metadata",
+      "title": "Musical Expectancy and Thrills",
+      "url": "https://doi.org/10.1093/acprof:oso/9780199230143.003.0021",
+      "area": "音楽",
+      "topicIds": [
+        "music-emotion"
+      ],
+      "providers": [
+        "Crossref"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2010,
+      "authors": [
+        "David Huron",
+        "Elizabeth Hellmuth Margulis"
+      ],
+      "publication": "Handbook of Music and Emotion: Theory, Research, Applications",
+      "recordType": "book-chapter",
+      "doi": "10.1093/acprof:oso/9780199230143.003.0021",
+      "firstSeen": "2026-11-09T11:38:41+00:00",
+      "lastSeen": "2026-12-10T18:21:15+00:00"
+    },
+    {
+      "id": "doi:10.1080/87565640903526504",
+      "kind": "research-metadata",
+      "title": "Event-Related Potentials, Emotion, and Emotion Regulation: An Integrative Review",
+      "url": "https://doi.org/10.1080/87565640903526504",
+      "area": "音楽",
+      "topicIds": [
+        "music-emotion"
+      ],
+      "providers": [
+        "Crossref"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2010,
+      "authors": [
+        "Greg Hajcak",
+        "Annmarie MacNamara",
+        "Doreen M. Olvet"
+      ],
+      "publication": "Developmental Neuropsychology",
+      "recordType": "journal-article",
+      "doi": "10.1080/87565640903526504",
+      "firstSeen": "2026-11-09T11:38:41+00:00",
+      "lastSeen": "2026-12-10T18:21:15+00:00"
+    },
+    {
+      "id": "doi:10.1037/e504092014-032",
+      "kind": "research-metadata",
+      "title": "The process of conducting qualitative research as an adjunct to the development of therapeutic abilities in psychology, psychotherapy and counseling students",
+      "url": "https://doi.org/10.1037/e504092014-032",
+      "area": "心理・臨床",
+      "topicIds": [
+        "care"
+      ],
+      "providers": [
+        "Crossref"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2013,
+      "authors": [],
+      "publication": "PsycEXTRA Dataset",
+      "recordType": "dataset",
+      "doi": "10.1037/e504092014-032",
+      "firstSeen": "2026-11-05T10:59:54+00:00",
+      "lastSeen": "2026-12-10T18:21:15+00:00"
+    },
+    {
+      "id": "doi:10.1017/9781009053839.006",
+      "kind": "research-metadata",
+      "title": "Transmission, Performance, and Reception: After c. 1900",
+      "url": "https://doi.org/10.1017/9781009053839.006",
+      "area": "音楽",
+      "topicIds": [
+        "bachcello"
+      ],
+      "providers": [
+        "Crossref"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2025,
+      "authors": [],
+      "publication": "Bach: The Cello Suites",
+      "recordType": "book-chapter",
+      "doi": "10.1017/9781009053839.006",
+      "firstSeen": "2026-11-09T11:38:41+00:00",
+      "lastSeen": "2026-12-10T18:21:15+00:00"
+    },
+    {
+      "id": "doi:10.1017/9781009053839.005",
+      "kind": "research-metadata",
+      "title": "Transmission, Performance, and Reception: 1720–c. 1900",
+      "url": "https://doi.org/10.1017/9781009053839.005",
+      "area": "音楽",
+      "topicIds": [
+        "bachcello"
+      ],
+      "providers": [
+        "Crossref"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2025,
+      "authors": [],
+      "publication": "Bach: The Cello Suites",
+      "recordType": "book-chapter",
+      "doi": "10.1017/9781009053839.005",
+      "firstSeen": "2026-11-09T11:38:41+00:00",
+      "lastSeen": "2026-12-10T18:21:15+00:00"
+    },
+    {
+      "id": "doi:10.1016/j.scog.2026.100462",
+      "kind": "research-metadata",
+      "title": "A remote and avatar-based approach for social cognitive impairments in psychotic disorders: A Canadian adaptation of RC2S.",
+      "url": "https://doi.org/10.1016/j.scog.2026.100462",
+      "area": "音楽",
+      "topicIds": [
+        "music-emotion"
+      ],
+      "providers": [
+        "Europe PMC"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2026,
+      "authors": [
+        "Thibaudeau E, Peyroux E, Franck N, Prost Z, Lepage M."
+      ],
+      "publication": "Schizophrenia research. Cognition",
+      "recordType": "indexed-publication",
+      "doi": "10.1016/j.scog.2026.100462",
+      "pmid": "42733491",
+      "publicationTypes": [
+        "research-article",
+        "Journal Article"
+      ],
+      "abstractAvailable": true,
+      "note": "公開索引の書誌・文献種別です。抄録・本文の結論と妥当性は未照合です。",
+      "firstSeen": "2026-11-30T13:48:10+00:00",
+      "lastSeen": "2026-12-10T18:21:15+00:00"
+    },
+    {
+      "id": "doi:10.1016/j.micpath.2025.107718",
+      "kind": "research-metadata",
+      "title": "Comprehensive review of food Archaeome: Exploring the understudied microbiome and health benefits of fermented foods",
+      "url": "https://doi.org/10.1016/j.micpath.2025.107718",
+      "area": "科学・社会",
+      "topicIds": [
+        "microbiome"
+      ],
+      "providers": [
+        "OpenAlex"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2025,
+      "authors": [
+        "Ramalakshmi Alaguthevar",
+        "Amol Vishwas Pawale",
+        "Balakrishnan Murugesan"
+      ],
+      "publication": "Microbial Pathogenesis",
+      "recordType": "review",
+      "doi": "10.1016/j.micpath.2025.107718",
+      "firstSeen": "2026-11-04T10:07:48+00:00",
+      "lastSeen": "2026-12-10T18:21:15+00:00"
+    },
+    {
+      "id": "doi:10.1016/b978-0-323-98341-9.00018-9",
+      "kind": "research-metadata",
+      "title": "Fermented foods and gut microbiome: a focus on African Indigenous fermented foods",
+      "url": "https://doi.org/10.1016/b978-0-323-98341-9.00018-9",
+      "area": "科学・社会",
+      "topicIds": [
+        "microbiome"
+      ],
+      "providers": [
+        "Crossref"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2023,
+      "authors": [
+        "Beatrice Mofoluwaso Fasogbon",
+        "Oluwaseun Hannah Ademuyiwa",
+        "Oluwafemi Ayodeji Adebo"
+      ],
+      "publication": "Indigenous Fermented Foods for the Tropics",
+      "recordType": "book-chapter",
+      "doi": "10.1016/b978-0-323-98341-9.00018-9",
+      "firstSeen": "2026-11-04T10:07:48+00:00",
+      "lastSeen": "2026-12-10T18:21:15+00:00"
+    },
+    {
+      "id": "doi:10.1007/springerreference_302560",
+      "kind": "research-metadata",
+      "title": "Neuropsychology of Emotion",
+      "url": "https://doi.org/10.1007/springerreference_302560",
+      "area": "音楽",
+      "topicIds": [
+        "music-emotion"
+      ],
+      "providers": [
+        "Crossref"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": null,
+      "authors": [],
+      "publication": "SpringerReference",
+      "recordType": "reference-entry",
+      "doi": "10.1007/springerreference_302560",
+      "firstSeen": "2026-11-09T11:38:41+00:00",
+      "lastSeen": "2026-12-10T18:21:15+00:00"
+    },
+    {
+      "id": "doi:10.1007/s10597-026-01720-8",
+      "kind": "research-metadata",
+      "title": "Understanding Psychotherapy Discontinuation Among Ethnically Minoritised Adults: A Systematic Review and Qualitative Synthesis.",
+      "url": "https://doi.org/10.1007/s10597-026-01720-8",
+      "area": "心理・臨床",
+      "topicIds": [
+        "care"
+      ],
+      "providers": [
+        "Europe PMC"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2026,
+      "authors": [
+        "Fakolade J, Kinderman P, Hassan S, Elahi A."
+      ],
+      "publication": "Community mental health journal",
+      "recordType": "indexed-publication",
+      "doi": "10.1007/s10597-026-01720-8",
+      "pmid": "42726438",
+      "publicationTypes": [
+        "Journal Article"
+      ],
+      "abstractAvailable": true,
+      "note": "公開索引の書誌・文献種別です。抄録・本文の結論と妥当性は未照合です。",
+      "firstSeen": "2026-11-05T10:59:54+00:00",
+      "lastSeen": "2026-12-10T18:21:15+00:00"
+    },
+    {
+      "id": "doi:10.1007/bf02393345",
+      "kind": "research-metadata",
+      "title": "Therapeutic preliminaries: Conversational context and process in psychotherapy",
+      "url": "https://doi.org/10.1007/bf02393345",
+      "area": "心理・臨床",
+      "topicIds": [
+        "care"
+      ],
+      "providers": [
+        "Crossref"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 1995,
+      "authors": [
+        "Mark Peyrot"
+      ],
+      "publication": "Qualitative Sociology",
+      "recordType": "journal-article",
+      "doi": "10.1007/bf02393345",
+      "firstSeen": "2026-11-05T10:59:54+00:00",
+      "lastSeen": "2026-12-10T18:21:15+00:00"
+    },
+    {
+      "id": "doi:10.1002/9781444342369.ch8",
+      "kind": "research-metadata",
+      "title": "The Late Bronze Age Collapse and its Aftermath",
+      "url": "https://doi.org/10.1002/9781444342369.ch8",
+      "area": "神話・歴史",
+      "topicIds": [
+        "bronze-collapse"
+      ],
+      "providers": [
+        "Crossref"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2011,
+      "authors": [],
+      "publication": "The Mediterranean Context of Early Greek History",
+      "recordType": "other",
+      "doi": "10.1002/9781444342369.ch8",
+      "firstSeen": "2026-11-05T10:59:54+00:00",
+      "lastSeen": "2026-12-10T18:21:15+00:00"
+    },
+    {
+      "id": "anchor:zeus-titans",
+      "kind": "curated-reference-path",
+      "title": "Hesiod, Theogony (translated text)",
+      "url": "https://www.theoi.com/Text/HesiodTheogony.html",
+      "area": "原典・翻訳",
+      "topicIds": [
+        "zeus-titans"
+      ],
+      "providers": [
+        "事前登録リンク"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "note": "固定の参照先。今回の自動処理では本文も到達性も確認していません。",
+      "firstSeen": "2026-11-04T10:07:48+00:00",
+      "lastSeen": "2026-12-10T18:21:15+00:00"
+    },
+    {
+      "id": "anchor:odyssey-xenia",
+      "kind": "curated-reference-path",
+      "title": "Homer, Odyssey, Book VI (translated text)",
+      "url": "https://www.theoi.com/Text/HomerOdyssey6.html",
+      "area": "原典・翻訳",
+      "topicIds": [
+        "odyssey-xenia"
+      ],
+      "providers": [
+        "事前登録リンク"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "note": "固定の参照先。今回の自動処理では本文も到達性も確認していません。",
+      "firstSeen": "2026-11-04T10:07:48+00:00",
+      "lastSeen": "2026-12-10T18:21:15+00:00"
+    },
+    {
+      "id": "anchor:human-ages",
+      "kind": "curated-reference-path",
+      "title": "Hesiod, Works and Days (translated text)",
+      "url": "https://www.theoi.com/Text/HesiodWorksDays.html",
+      "area": "原典・翻訳",
+      "topicIds": [
+        "human-ages"
+      ],
+      "providers": [
+        "事前登録リンク"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "note": "固定の参照先。今回の自動処理では本文も到達性も確認していません。",
+      "firstSeen": "2026-11-04T10:13:01+00:00",
+      "lastSeen": "2026-12-10T18:21:15+00:00"
+    },
     {
       "id": "openalex:W830314902",
       "kind": "research-metadata",
@@ -108,30 +1299,6 @@
       "lastSeen": "2026-11-30T13:48:10+00:00"
     },
     {
-      "id": "met:247308",
-      "kind": "museum-object",
-      "title": "Terracotta pelike (jar)",
-      "url": "https://www.metmuseum.org/art/collection/search/247308",
-      "area": "美術館所蔵品",
-      "topicIds": [
-        "zeus-titans"
-      ],
-      "providers": [
-        "The Met"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": null,
-      "medium": "Terracotta",
-      "objectDate": "ca. 460–450 BCE",
-      "accession": "06.1021.144",
-      "imageUrl": "https://images.metmuseum.org/CRDImages/gr/web-large/DP161808.jpg",
-      "imageRights": "Met Open Access / CC0",
-      "note": "画像の公開範囲は公式APIのisPublicDomainフラグを確認して判断しました。",
-      "firstSeen": "2026-11-04T10:07:48+00:00",
-      "lastSeen": "2026-11-30T13:48:10+00:00"
-    },
-    {
       "id": "doi:10.5703/1288284317973",
       "kind": "research-metadata",
       "title": "Activation of self-healing in pozzolanic natural hydraulic lime-based self-compacting concrete under cyclic compression",
@@ -154,219 +1321,6 @@
       "recordType": "proceedings-article",
       "doi": "10.5703/1288284317973",
       "firstSeen": "2026-11-04T10:13:01+00:00",
-      "lastSeen": "2026-11-30T13:48:10+00:00"
-    },
-    {
-      "id": "doi:10.5642/perfpr.200914.01.11",
-      "kind": "research-metadata",
-      "title": "\"Trills in the Bach Cello Suites\" by Jerome Carrington",
-      "url": "https://doi.org/10.5642/perfpr.200914.01.11",
-      "area": "音楽",
-      "topicIds": [
-        "bachcello"
-      ],
-      "providers": [
-        "OpenAlex"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2009,
-      "authors": [
-        "Marc Vanscheeuwijck"
-      ],
-      "publication": "Performance Practice Review",
-      "recordType": "article",
-      "doi": "10.5642/perfpr.200914.01.11",
-      "firstSeen": "2026-11-09T11:38:41+00:00",
-      "lastSeen": "2026-11-30T13:48:10+00:00"
-    },
-    {
-      "id": "doi:10.5325/jeasmedarcherstu.10.2.0186",
-      "kind": "research-metadata",
-      "title": "Revisiting 1177 BCE and the Late Bronze Age Collapse",
-      "url": "https://doi.org/10.5325/jeasmedarcherstu.10.2.0186",
-      "area": "神話・歴史",
-      "topicIds": [
-        "bronze-collapse"
-      ],
-      "providers": [
-        "Crossref"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2022,
-      "authors": [
-        "Guy D. Middleton"
-      ],
-      "publication": "Journal of Eastern Mediterranean Archaeology and Heritage Studies",
-      "recordType": "journal-article",
-      "doi": "10.5325/jeasmedarcherstu.10.2.0186",
-      "firstSeen": "2026-11-05T10:59:54+00:00",
-      "lastSeen": "2026-11-30T13:48:10+00:00"
-    },
-    {
-      "id": "doi:10.5325/jeasmedarcherstu.10.2.0181",
-      "kind": "research-metadata",
-      "title": "Revisiting 1177 BCE and the Late Bronze Age Collapse",
-      "url": "https://doi.org/10.5325/jeasmedarcherstu.10.2.0181",
-      "area": "神話・歴史",
-      "topicIds": [
-        "bronze-collapse"
-      ],
-      "providers": [
-        "Crossref"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2022,
-      "authors": [
-        "Eric H. Cline"
-      ],
-      "publication": "Journal of Eastern Mediterranean Archaeology and Heritage Studies",
-      "recordType": "journal-article",
-      "doi": "10.5325/jeasmedarcherstu.10.2.0181",
-      "firstSeen": "2026-11-05T10:59:54+00:00",
-      "lastSeen": "2026-11-30T13:48:10+00:00"
-    },
-    {
-      "id": "doi:10.4324/9781315008912-8",
-      "kind": "research-metadata",
-      "title": "THE THERAPEUTIC PROCESS",
-      "url": "https://doi.org/10.4324/9781315008912-8",
-      "area": "心理・臨床",
-      "topicIds": [
-        "care"
-      ],
-      "providers": [
-        "Crossref"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2013,
-      "authors": [],
-      "publication": "Psychotherapy with Children",
-      "recordType": "book-chapter",
-      "doi": "10.4324/9781315008912-8",
-      "firstSeen": "2026-11-05T10:59:54+00:00",
-      "lastSeen": "2026-11-30T13:48:10+00:00"
-    },
-    {
-      "id": "doi:10.3390/brainsci16020161",
-      "kind": "research-metadata",
-      "title": "Cognitive Enhancement Through Music Education: Affective Pathways to Executive Function Improvement in Musicians.",
-      "url": "https://doi.org/10.3390/brainsci16020161",
-      "area": "音楽",
-      "topicIds": [
-        "music-emotion"
-      ],
-      "providers": [
-        "Europe PMC"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2026,
-      "authors": [
-        "Gkintoni E, Kanellopoulou H, Pouris C, Vassilopoulos SP, Nikolaou G, Halkiopoulos C."
-      ],
-      "publication": "Brain sciences",
-      "recordType": "indexed-publication",
-      "doi": "10.3390/brainsci16020161",
-      "pmid": "41750162",
-      "publicationTypes": [
-        "research-article",
-        "Journal Article"
-      ],
-      "abstractAvailable": true,
-      "note": "公開索引の書誌・文献種別です。抄録・本文の結論と妥当性は未照合です。",
-      "firstSeen": "2026-11-30T13:48:10+00:00",
-      "lastSeen": "2026-11-30T13:48:10+00:00"
-    },
-    {
-      "id": "doi:10.3389/fpsyg.2026.1897870",
-      "kind": "research-metadata",
-      "title": "Sudden gains and early response in routine outpatient psychotherapy: a study protocol for predicting symptom change.",
-      "url": "https://doi.org/10.3389/fpsyg.2026.1897870",
-      "area": "心理・臨床",
-      "topicIds": [
-        "care",
-        "therapeutic-alliance"
-      ],
-      "providers": [
-        "Europe PMC"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2026,
-      "authors": [
-        "Claus L, Raulfs F, Goltermann J, Driessen M, Steuwe C."
-      ],
-      "publication": "Frontiers in psychology",
-      "recordType": "indexed-publication",
-      "doi": "10.3389/fpsyg.2026.1897870",
-      "pmid": "42973837",
-      "publicationTypes": [
-        "methods-article",
-        "Journal Article"
-      ],
-      "abstractAvailable": true,
-      "note": "公開索引の書誌・文献種別です。抄録・本文の結論と妥当性は未照合です。",
-      "firstSeen": "2026-11-04T10:34:34+00:00",
-      "lastSeen": "2026-11-30T13:48:10+00:00"
-    },
-    {
-      "id": "doi:10.3389/fpsyg.2026.1767623",
-      "kind": "research-metadata",
-      "title": "Music and awe: complex emotions evoked by tonal dissonance.",
-      "url": "https://doi.org/10.3389/fpsyg.2026.1767623",
-      "area": "音楽",
-      "topicIds": [
-        "music-emotion"
-      ],
-      "providers": [
-        "Europe PMC"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2026,
-      "authors": [
-        "Wilson S, Braaten RF, Coluzzi SJ."
-      ],
-      "publication": "Frontiers in psychology",
-      "recordType": "indexed-publication",
-      "doi": "10.3389/fpsyg.2026.1767623",
-      "pmid": "42077289",
-      "publicationTypes": [
-        "research-article",
-        "Journal Article"
-      ],
-      "abstractAvailable": true,
-      "note": "公開索引の書誌・文献種別です。抄録・本文の結論と妥当性は未照合です。",
-      "firstSeen": "2026-11-30T13:48:10+00:00",
-      "lastSeen": "2026-11-30T13:48:10+00:00"
-    },
-    {
-      "id": "doi:10.18061/1811/49760",
-      "kind": "research-metadata",
-      "title": "Variety in Performance: A comparative Analysis of Recorded Performances of Bach's Sixth Suite for Solo Cello from 1961 to 1998",
-      "url": "https://doi.org/10.18061/1811/49760",
-      "area": "音楽",
-      "topicIds": [
-        "bachcello"
-      ],
-      "providers": [
-        "OpenAlex"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2011,
-      "authors": [
-        "Alistair Sung",
-        "Dorottya Fabian"
-      ],
-      "publication": "Empirical Musicology Review",
-      "recordType": "article",
-      "doi": "10.18061/1811/49760",
-      "firstSeen": "2026-11-30T13:48:10+00:00",
       "lastSeen": "2026-11-30T13:48:10+00:00"
     },
     {
@@ -447,60 +1401,6 @@
       "recordType": "book-chapter",
       "doi": "10.1525/9780520966222-007",
       "firstSeen": "2026-11-19T11:45:22+00:00",
-      "lastSeen": "2026-11-30T13:48:10+00:00"
-    },
-    {
-      "id": "doi:10.14418/wes01.1.684",
-      "kind": "research-metadata",
-      "title": "The Cello Suites of Bach and Britten: History, Form and Performance",
-      "url": "https://doi.org/10.14418/wes01.1.684",
-      "area": "音楽",
-      "topicIds": [
-        "bachcello"
-      ],
-      "providers": [
-        "Crossref"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": null,
-      "authors": [
-        "Lucia Jones Strother"
-      ],
-      "publication": "",
-      "recordType": "dissertation",
-      "doi": "10.14418/wes01.1.684",
-      "firstSeen": "2026-11-09T11:38:41+00:00",
-      "lastSeen": "2026-11-30T13:48:10+00:00"
-    },
-    {
-      "id": "doi:10.1177/14713012261498931",
-      "kind": "research-metadata",
-      "title": "The Experiences of Psychotherapy for People With Dementia: A Qualitative Interview Study With Family Members.",
-      "url": "https://doi.org/10.1177/14713012261498931",
-      "area": "心理・臨床",
-      "topicIds": [
-        "care"
-      ],
-      "providers": [
-        "Europe PMC"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2026,
-      "authors": [
-        "Webster EJ, Griffiths AW, Mikhaylova-O'Connell Y, Whittlesea Reed E, Charura D, Jeffery S, Wilkinson H, Gates C, O'Donnell J, Donnellan WJ."
-      ],
-      "publication": "Dementia (London, England)",
-      "recordType": "indexed-publication",
-      "doi": "10.1177/14713012261498931",
-      "pmid": "42973085",
-      "publicationTypes": [
-        "Journal Article"
-      ],
-      "abstractAvailable": true,
-      "note": "公開索引の書誌・文献種別です。抄録・本文の結論と妥当性は未照合です。",
-      "firstSeen": "2026-11-05T10:59:54+00:00",
       "lastSeen": "2026-11-30T13:48:10+00:00"
     },
     {
@@ -602,57 +1502,6 @@
       "lastSeen": "2026-11-30T13:48:10+00:00"
     },
     {
-      "id": "doi:10.1093/acprof:oso/9780199230143.003.0021",
-      "kind": "research-metadata",
-      "title": "Musical Expectancy and Thrills",
-      "url": "https://doi.org/10.1093/acprof:oso/9780199230143.003.0021",
-      "area": "音楽",
-      "topicIds": [
-        "music-emotion"
-      ],
-      "providers": [
-        "Crossref"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2010,
-      "authors": [
-        "David Huron",
-        "Elizabeth Hellmuth Margulis"
-      ],
-      "publication": "Handbook of Music and Emotion: Theory, Research, Applications",
-      "recordType": "book-chapter",
-      "doi": "10.1093/acprof:oso/9780199230143.003.0021",
-      "firstSeen": "2026-11-09T11:38:41+00:00",
-      "lastSeen": "2026-11-30T13:48:10+00:00"
-    },
-    {
-      "id": "doi:10.1080/87565640903526504",
-      "kind": "research-metadata",
-      "title": "Event-Related Potentials, Emotion, and Emotion Regulation: An Integrative Review",
-      "url": "https://doi.org/10.1080/87565640903526504",
-      "area": "音楽",
-      "topicIds": [
-        "music-emotion"
-      ],
-      "providers": [
-        "Crossref"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2010,
-      "authors": [
-        "Greg Hajcak",
-        "Annmarie MacNamara",
-        "Doreen M. Olvet"
-      ],
-      "publication": "Developmental Neuropsychology",
-      "recordType": "journal-article",
-      "doi": "10.1080/87565640903526504",
-      "firstSeen": "2026-11-09T11:38:41+00:00",
-      "lastSeen": "2026-11-30T13:48:10+00:00"
-    },
-    {
       "id": "doi:10.1038/s41578-023-00539-z",
       "kind": "research-metadata",
       "title": "Self-healing Roman concrete",
@@ -720,28 +1569,6 @@
       "recordType": "journal-article",
       "doi": "10.1037/pst0000534.supp",
       "firstSeen": "2026-11-04T10:07:48+00:00",
-      "lastSeen": "2026-11-30T13:48:10+00:00"
-    },
-    {
-      "id": "doi:10.1037/e504092014-032",
-      "kind": "research-metadata",
-      "title": "The process of conducting qualitative research as an adjunct to the development of therapeutic abilities in psychology, psychotherapy and counseling students",
-      "url": "https://doi.org/10.1037/e504092014-032",
-      "area": "心理・臨床",
-      "topicIds": [
-        "care"
-      ],
-      "providers": [
-        "Crossref"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2013,
-      "authors": [],
-      "publication": "PsycEXTRA Dataset",
-      "recordType": "dataset",
-      "doi": "10.1037/e504092014-032",
-      "firstSeen": "2026-11-05T10:59:54+00:00",
       "lastSeen": "2026-11-30T13:48:10+00:00"
     },
     {
@@ -815,81 +1642,6 @@
       "lastSeen": "2026-11-30T13:48:10+00:00"
     },
     {
-      "id": "doi:10.1017/9781009053839.006",
-      "kind": "research-metadata",
-      "title": "Transmission, Performance, and Reception: After c. 1900",
-      "url": "https://doi.org/10.1017/9781009053839.006",
-      "area": "音楽",
-      "topicIds": [
-        "bachcello"
-      ],
-      "providers": [
-        "Crossref"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2025,
-      "authors": [],
-      "publication": "Bach: The Cello Suites",
-      "recordType": "book-chapter",
-      "doi": "10.1017/9781009053839.006",
-      "firstSeen": "2026-11-09T11:38:41+00:00",
-      "lastSeen": "2026-11-30T13:48:10+00:00"
-    },
-    {
-      "id": "doi:10.1017/9781009053839.005",
-      "kind": "research-metadata",
-      "title": "Transmission, Performance, and Reception: 1720–c. 1900",
-      "url": "https://doi.org/10.1017/9781009053839.005",
-      "area": "音楽",
-      "topicIds": [
-        "bachcello"
-      ],
-      "providers": [
-        "Crossref"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2025,
-      "authors": [],
-      "publication": "Bach: The Cello Suites",
-      "recordType": "book-chapter",
-      "doi": "10.1017/9781009053839.005",
-      "firstSeen": "2026-11-09T11:38:41+00:00",
-      "lastSeen": "2026-11-30T13:48:10+00:00"
-    },
-    {
-      "id": "doi:10.1016/j.scog.2026.100462",
-      "kind": "research-metadata",
-      "title": "A remote and avatar-based approach for social cognitive impairments in psychotic disorders: A Canadian adaptation of RC2S.",
-      "url": "https://doi.org/10.1016/j.scog.2026.100462",
-      "area": "音楽",
-      "topicIds": [
-        "music-emotion"
-      ],
-      "providers": [
-        "Europe PMC"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2026,
-      "authors": [
-        "Thibaudeau E, Peyroux E, Franck N, Prost Z, Lepage M."
-      ],
-      "publication": "Schizophrenia research. Cognition",
-      "recordType": "indexed-publication",
-      "doi": "10.1016/j.scog.2026.100462",
-      "pmid": "42733491",
-      "publicationTypes": [
-        "research-article",
-        "Journal Article"
-      ],
-      "abstractAvailable": true,
-      "note": "公開索引の書誌・文献種別です。抄録・本文の結論と妥当性は未照合です。",
-      "firstSeen": "2026-11-30T13:48:10+00:00",
-      "lastSeen": "2026-11-30T13:48:10+00:00"
-    },
-    {
       "id": "doi:10.1016/j.newast.2009.09.001",
       "kind": "research-metadata",
       "title": "Exoplanet Transit Database. Reduction and processing of the photometric data of exoplanet transits",
@@ -941,82 +1693,6 @@
       "lastSeen": "2026-11-30T13:48:10+00:00"
     },
     {
-      "id": "doi:10.1007/springerreference_302560",
-      "kind": "research-metadata",
-      "title": "Neuropsychology of Emotion",
-      "url": "https://doi.org/10.1007/springerreference_302560",
-      "area": "音楽",
-      "topicIds": [
-        "music-emotion"
-      ],
-      "providers": [
-        "Crossref"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": null,
-      "authors": [],
-      "publication": "SpringerReference",
-      "recordType": "reference-entry",
-      "doi": "10.1007/springerreference_302560",
-      "firstSeen": "2026-11-09T11:38:41+00:00",
-      "lastSeen": "2026-11-30T13:48:10+00:00"
-    },
-    {
-      "id": "doi:10.1007/s10597-026-01720-8",
-      "kind": "research-metadata",
-      "title": "Understanding Psychotherapy Discontinuation Among Ethnically Minoritised Adults: A Systematic Review and Qualitative Synthesis.",
-      "url": "https://doi.org/10.1007/s10597-026-01720-8",
-      "area": "心理・臨床",
-      "topicIds": [
-        "care"
-      ],
-      "providers": [
-        "Europe PMC"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2026,
-      "authors": [
-        "Fakolade J, Kinderman P, Hassan S, Elahi A."
-      ],
-      "publication": "Community mental health journal",
-      "recordType": "indexed-publication",
-      "doi": "10.1007/s10597-026-01720-8",
-      "pmid": "42726438",
-      "publicationTypes": [
-        "Journal Article"
-      ],
-      "abstractAvailable": true,
-      "note": "公開索引の書誌・文献種別です。抄録・本文の結論と妥当性は未照合です。",
-      "firstSeen": "2026-11-05T10:59:54+00:00",
-      "lastSeen": "2026-11-30T13:48:10+00:00"
-    },
-    {
-      "id": "doi:10.1007/bf02393345",
-      "kind": "research-metadata",
-      "title": "Therapeutic preliminaries: Conversational context and process in psychotherapy",
-      "url": "https://doi.org/10.1007/bf02393345",
-      "area": "心理・臨床",
-      "topicIds": [
-        "care"
-      ],
-      "providers": [
-        "Crossref"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 1995,
-      "authors": [
-        "Mark Peyrot"
-      ],
-      "publication": "Qualitative Sociology",
-      "recordType": "journal-article",
-      "doi": "10.1007/bf02393345",
-      "firstSeen": "2026-11-05T10:59:54+00:00",
-      "lastSeen": "2026-11-30T13:48:10+00:00"
-    },
-    {
       "id": "doi:10.1002/jclp.70192",
       "kind": "research-metadata",
       "title": "Alliance Ruptures and Psychotherapy Outcomes: A Multilevel Meta-Analysis of Their Association.",
@@ -1049,82 +1725,6 @@
       "lastSeen": "2026-11-30T13:48:10+00:00"
     },
     {
-      "id": "doi:10.1002/9781444342369.ch8",
-      "kind": "research-metadata",
-      "title": "The Late Bronze Age Collapse and its Aftermath",
-      "url": "https://doi.org/10.1002/9781444342369.ch8",
-      "area": "神話・歴史",
-      "topicIds": [
-        "bronze-collapse"
-      ],
-      "providers": [
-        "Crossref"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2011,
-      "authors": [],
-      "publication": "The Mediterranean Context of Early Greek History",
-      "recordType": "other",
-      "doi": "10.1002/9781444342369.ch8",
-      "firstSeen": "2026-11-05T10:59:54+00:00",
-      "lastSeen": "2026-11-30T13:48:10+00:00"
-    },
-    {
-      "id": "anchor:zeus-titans",
-      "kind": "curated-reference-path",
-      "title": "Hesiod, Theogony (translated text)",
-      "url": "https://www.theoi.com/Text/HesiodTheogony.html",
-      "area": "原典・翻訳",
-      "topicIds": [
-        "zeus-titans"
-      ],
-      "providers": [
-        "事前登録リンク"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "note": "固定の参照先。今回の自動処理では本文も到達性も確認していません。",
-      "firstSeen": "2026-11-04T10:07:48+00:00",
-      "lastSeen": "2026-11-30T13:48:10+00:00"
-    },
-    {
-      "id": "anchor:odyssey-xenia",
-      "kind": "curated-reference-path",
-      "title": "Homer, Odyssey, Book VI (translated text)",
-      "url": "https://www.theoi.com/Text/HomerOdyssey6.html",
-      "area": "原典・翻訳",
-      "topicIds": [
-        "odyssey-xenia"
-      ],
-      "providers": [
-        "事前登録リンク"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "note": "固定の参照先。今回の自動処理では本文も到達性も確認していません。",
-      "firstSeen": "2026-11-04T10:07:48+00:00",
-      "lastSeen": "2026-11-30T13:48:10+00:00"
-    },
-    {
-      "id": "anchor:human-ages",
-      "kind": "curated-reference-path",
-      "title": "Hesiod, Works and Days (translated text)",
-      "url": "https://www.theoi.com/Text/HesiodWorksDays.html",
-      "area": "原典・翻訳",
-      "topicIds": [
-        "human-ages"
-      ],
-      "providers": [
-        "事前登録リンク"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "note": "固定の参照先。今回の自動処理では本文も到達性も確認していません。",
-      "firstSeen": "2026-11-04T10:13:01+00:00",
-      "lastSeen": "2026-11-30T13:48:10+00:00"
-    },
-    {
       "id": "openalex:W812715996",
       "kind": "research-metadata",
       "title": "The Eroica Symphony of Beethoven.",
@@ -1146,82 +1746,6 @@
       "recordType": "article",
       "doi": "",
       "firstSeen": "2026-11-16T11:27:49+00:00",
-      "lastSeen": "2026-11-26T12:41:17+00:00"
-    },
-    {
-      "id": "mb-work:bae1d18e-2c26-42f0-9e19-fe1a7e5d622a",
-      "kind": "music-work-metadata",
-      "title": "Symphony no. 5",
-      "url": "https://musicbrainz.org/work/bae1d18e-2c26-42f0-9e19-fe1a7e5d622a",
-      "area": "音楽作品データ",
-      "topicIds": [
-        "beethoven5"
-      ],
-      "providers": [
-        "MusicBrainz"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "recordType": "Symphony",
-      "note": "作品IDの候補です。特定の録音やApple Musicの再生先を保証しません。",
-      "firstSeen": "2026-11-04T10:07:48+00:00",
-      "lastSeen": "2026-11-26T12:41:17+00:00"
-    },
-    {
-      "id": "mb-work:adcdc472-8b19-4e6f-aa4e-be8c6aea5f8a",
-      "kind": "music-work-metadata",
-      "title": "Symphony no. 5",
-      "url": "https://musicbrainz.org/work/adcdc472-8b19-4e6f-aa4e-be8c6aea5f8a",
-      "area": "音楽作品データ",
-      "topicIds": [
-        "beethoven5"
-      ],
-      "providers": [
-        "MusicBrainz"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "recordType": "Symphony",
-      "note": "作品IDの候補です。特定の録音やApple Musicの再生先を保証しません。",
-      "firstSeen": "2026-11-04T10:07:48+00:00",
-      "lastSeen": "2026-11-26T12:41:17+00:00"
-    },
-    {
-      "id": "mb-work:487527b9-a525-33f4-b948-ea41b9a2672f",
-      "kind": "music-work-metadata",
-      "title": "Boléro",
-      "url": "https://musicbrainz.org/work/487527b9-a525-33f4-b948-ea41b9a2672f",
-      "area": "音楽作品データ",
-      "topicIds": [
-        "ravelbolero"
-      ],
-      "providers": [
-        "MusicBrainz"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "recordType": "Ballet",
-      "note": "作品IDの候補です。特定の録音やApple Musicの再生先を保証しません。",
-      "firstSeen": "2026-11-04T10:07:48+00:00",
-      "lastSeen": "2026-11-26T12:41:17+00:00"
-    },
-    {
-      "id": "mb-work:005f669d-00d1-4b64-b7ea-dca40e57c32f",
-      "kind": "music-work-metadata",
-      "title": "Ravel",
-      "url": "https://musicbrainz.org/work/005f669d-00d1-4b64-b7ea-dca40e57c32f",
-      "area": "音楽作品データ",
-      "topicIds": [
-        "ravelbolero"
-      ],
-      "providers": [
-        "MusicBrainz"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "recordType": "",
-      "note": "作品IDの候補です。特定の録音やApple Musicの再生先を保証しません。",
-      "firstSeen": "2026-11-04T10:07:48+00:00",
       "lastSeen": "2026-11-26T12:41:17+00:00"
     },
     {
@@ -1359,32 +1883,6 @@
       "lastSeen": "2026-11-26T12:41:17+00:00"
     },
     {
-      "id": "doi:10.3390/nu14071527",
-      "kind": "research-metadata",
-      "title": "Fermented Foods, Health and the Gut Microbiome",
-      "url": "https://doi.org/10.3390/nu14071527",
-      "area": "科学・社会",
-      "topicIds": [
-        "microbiome"
-      ],
-      "providers": [
-        "OpenAlex"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2022,
-      "authors": [
-        "Natasha Leeuwendaal",
-        "Catherine Stanton",
-        "Paul William O’Toole"
-      ],
-      "publication": "Nutrients",
-      "recordType": "review",
-      "doi": "10.3390/nu14071527",
-      "firstSeen": "2026-11-04T10:07:48+00:00",
-      "lastSeen": "2026-11-26T12:41:17+00:00"
-    },
-    {
       "id": "doi:10.3389/fnbeh.2011.00024",
       "kind": "research-metadata",
       "title": "Does Reconsolidation Occur in Humans?",
@@ -1458,56 +1956,6 @@
       "lastSeen": "2026-11-26T12:41:17+00:00"
     },
     {
-      "id": "doi:10.1484/j.jua.5.137197",
-      "kind": "research-metadata",
-      "title": "Placing Space, Shaping Cities, and Making History in the Ancient Classical World",
-      "url": "https://doi.org/10.1484/j.jua.5.137197",
-      "area": "科学・社会",
-      "topicIds": [
-        "city"
-      ],
-      "providers": [
-        "Crossref"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2024,
-      "authors": [
-        "Rubina Raja",
-        "Søren Sindbæk"
-      ],
-      "publication": "Journal of Urban Archaeology",
-      "recordType": "journal-article",
-      "doi": "10.1484/j.jua.5.137197",
-      "firstSeen": "2026-11-04T10:07:48+00:00",
-      "lastSeen": "2026-11-26T12:41:17+00:00"
-    },
-    {
-      "id": "doi:10.1484/j.jua.5.131730",
-      "kind": "research-metadata",
-      "title": "Embattled Cities: The Urban Reinvention of History – Editorial",
-      "url": "https://doi.org/10.1484/j.jua.5.131730",
-      "area": "科学・社会",
-      "topicIds": [
-        "city"
-      ],
-      "providers": [
-        "Crossref"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2022,
-      "authors": [
-        "Rubina Raja",
-        "Søren M. Sindbæk"
-      ],
-      "publication": "Journal of Urban Archaeology",
-      "recordType": "journal-article",
-      "doi": "10.1484/j.jua.5.131730",
-      "firstSeen": "2026-11-04T10:07:48+00:00",
-      "lastSeen": "2026-11-26T12:41:17+00:00"
-    },
-    {
       "id": "doi:10.1378/chest.62.6.683",
       "kind": "research-metadata",
       "title": "The “Bolero” by Ravel",
@@ -1527,52 +1975,6 @@
       "recordType": "journal-article",
       "doi": "10.1378/chest.62.6.683",
       "firstSeen": "2026-11-05T10:59:54+00:00",
-      "lastSeen": "2026-11-26T12:41:17+00:00"
-    },
-    {
-      "id": "doi:10.1201/b18279-8",
-      "kind": "research-metadata",
-      "title": "Diet, Microbiome, and Human Health",
-      "url": "https://doi.org/10.1201/b18279-8",
-      "area": "科学・社会",
-      "topicIds": [
-        "microbiome"
-      ],
-      "providers": [
-        "Crossref"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2015,
-      "authors": [],
-      "publication": "Health Benefits of Fermented Foods and Beverages",
-      "recordType": "book-chapter",
-      "doi": "10.1201/b18279-8",
-      "firstSeen": "2026-11-04T10:07:48+00:00",
-      "lastSeen": "2026-11-26T12:41:17+00:00"
-    },
-    {
-      "id": "doi:10.1186/s42779-026-00328-3",
-      "kind": "research-metadata",
-      "title": "Traditional fermented foods, indigenous knowledge systems, and gut microbiome health among tribal communities of Tripura, India: an integrative review",
-      "url": "https://doi.org/10.1186/s42779-026-00328-3",
-      "area": "科学・社会",
-      "topicIds": [
-        "microbiome"
-      ],
-      "providers": [
-        "Crossref"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2026,
-      "authors": [
-        "Manabendra Debnath"
-      ],
-      "publication": "Journal of Ethnic Foods",
-      "recordType": "journal-article",
-      "doi": "10.1186/s42779-026-00328-3",
-      "firstSeen": "2026-11-04T10:07:48+00:00",
       "lastSeen": "2026-11-26T12:41:17+00:00"
     },
     {
@@ -1643,30 +2045,6 @@
       "recordType": "book-chapter",
       "doi": "10.1093/oso/9780195063776.003.0003",
       "firstSeen": "2026-11-05T10:59:54+00:00",
-      "lastSeen": "2026-11-26T12:41:17+00:00"
-    },
-    {
-      "id": "doi:10.1093/oso/9780190498900.003.0013",
-      "kind": "research-metadata",
-      "title": "Spatial Representation of Vienna’s Street-Level Environment",
-      "url": "https://doi.org/10.1093/oso/9780190498900.003.0013",
-      "area": "科学・社会",
-      "topicIds": [
-        "city"
-      ],
-      "providers": [
-        "Crossref"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2020,
-      "authors": [
-        "Angelika Psenner"
-      ],
-      "publication": "Digital Cities",
-      "recordType": "book-chapter",
-      "doi": "10.1093/oso/9780190498900.003.0013",
-      "firstSeen": "2026-11-04T10:07:48+00:00",
       "lastSeen": "2026-11-26T12:41:17+00:00"
     },
     {
@@ -1833,58 +2211,6 @@
       "lastSeen": "2026-11-26T12:41:17+00:00"
     },
     {
-      "id": "doi:10.1016/j.micpath.2025.107718",
-      "kind": "research-metadata",
-      "title": "Comprehensive review of food Archaeome: Exploring the understudied microbiome and health benefits of fermented foods",
-      "url": "https://doi.org/10.1016/j.micpath.2025.107718",
-      "area": "科学・社会",
-      "topicIds": [
-        "microbiome"
-      ],
-      "providers": [
-        "OpenAlex"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2025,
-      "authors": [
-        "Ramalakshmi Alaguthevar",
-        "Amol Vishwas Pawale",
-        "Balakrishnan Murugesan"
-      ],
-      "publication": "Microbial Pathogenesis",
-      "recordType": "review",
-      "doi": "10.1016/j.micpath.2025.107718",
-      "firstSeen": "2026-11-04T10:07:48+00:00",
-      "lastSeen": "2026-11-26T12:41:17+00:00"
-    },
-    {
-      "id": "doi:10.1016/b978-0-323-98341-9.00018-9",
-      "kind": "research-metadata",
-      "title": "Fermented foods and gut microbiome: a focus on African Indigenous fermented foods",
-      "url": "https://doi.org/10.1016/b978-0-323-98341-9.00018-9",
-      "area": "科学・社会",
-      "topicIds": [
-        "microbiome"
-      ],
-      "providers": [
-        "Crossref"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2023,
-      "authors": [
-        "Beatrice Mofoluwaso Fasogbon",
-        "Oluwaseun Hannah Ademuyiwa",
-        "Oluwafemi Ayodeji Adebo"
-      ],
-      "publication": "Indigenous Fermented Foods for the Tropics",
-      "recordType": "book-chapter",
-      "doi": "10.1016/b978-0-323-98341-9.00018-9",
-      "firstSeen": "2026-11-04T10:07:48+00:00",
-      "lastSeen": "2026-11-26T12:41:17+00:00"
-    },
-    {
       "id": "doi:10.1016/b978-0-12-386892-3.00012-3",
       "kind": "research-metadata",
       "title": "Disrupting Consolidation and Reconsolidation of Human Emotional Memory with Propranolol",
@@ -1959,30 +2285,6 @@
       "lastSeen": "2026-11-26T12:41:17+00:00"
     },
     {
-      "id": "openalex:W2949233698",
-      "kind": "research-metadata",
-      "title": "Therapeutic Processes in Equine Assisted Psychotherapy: An exploratory qualitative study",
-      "url": "https://openalex.org/W2949233698",
-      "area": "心理・臨床",
-      "topicIds": [
-        "care"
-      ],
-      "providers": [
-        "OpenAlex"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2017,
-      "authors": [
-        "Anna Nina Lee"
-      ],
-      "publication": "eScholarship (California Digital Library)",
-      "recordType": "dissertation",
-      "doi": "",
-      "firstSeen": "2026-11-05T10:59:54+00:00",
-      "lastSeen": "2026-11-23T12:52:55+00:00"
-    },
-    {
       "id": "doi:10.5406/j.ctvpj7j1r.17",
       "kind": "research-metadata",
       "title": "Twelve-Step Equal Temperament",
@@ -2024,106 +2326,6 @@
       "recordType": "dataset",
       "doi": "10.3840/003269",
       "firstSeen": "2026-11-04T10:07:48+00:00",
-      "lastSeen": "2026-11-23T12:52:55+00:00"
-    },
-    {
-      "id": "doi:10.3764/aja.120.1.0099",
-      "kind": "research-metadata",
-      "title": "Crisis in Context: The End of the Late Bronze Age in the Eastern Mediterranean",
-      "url": "https://doi.org/10.3764/aja.120.1.0099",
-      "area": "神話・歴史",
-      "topicIds": [
-        "bronze-collapse"
-      ],
-      "providers": [
-        "OpenAlex"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2015,
-      "authors": [
-        "A. Bernard Knapp",
-        "Sturt W. Manning"
-      ],
-      "publication": "American Journal of Archaeology",
-      "recordType": "article",
-      "doi": "10.3764/aja.120.1.0099",
-      "firstSeen": "2026-11-23T12:52:55+00:00",
-      "lastSeen": "2026-11-23T12:52:55+00:00"
-    },
-    {
-      "id": "doi:10.3389/fpsyg.2026.1914910",
-      "kind": "research-metadata",
-      "title": "From \"usefulness\" to \"dependence\": the dynamic evolution mechanism of generative AI use behaviors.",
-      "url": "https://doi.org/10.3389/fpsyg.2026.1914910",
-      "area": "心理・臨床",
-      "topicIds": [
-        "habit-formation"
-      ],
-      "providers": [
-        "Europe PMC"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2026,
-      "authors": [
-        "Zhang R."
-      ],
-      "publication": "Frontiers in psychology",
-      "recordType": "indexed-publication",
-      "doi": "10.3389/fpsyg.2026.1914910",
-      "pmid": "43047594",
-      "publicationTypes": [
-        "research-article",
-        "Journal Article"
-      ],
-      "abstractAvailable": true,
-      "note": "公開索引の書誌・文献種別です。抄録・本文の結論と妥当性は未照合です。",
-      "firstSeen": "2026-11-23T12:52:55+00:00",
-      "lastSeen": "2026-11-23T12:52:55+00:00"
-    },
-    {
-      "id": "doi:10.3138/9781442653382-005",
-      "kind": "research-metadata",
-      "title": "3. Oral Formulaic Composition and Texts",
-      "url": "https://doi.org/10.3138/9781442653382-005",
-      "area": "神話・歴史",
-      "topicIds": [
-        "oral-epic"
-      ],
-      "providers": [
-        "Crossref"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 1967,
-      "authors": [],
-      "publication": "Oral Formulaic Language in the Biblical Psalms",
-      "recordType": "book-chapter",
-      "doi": "10.3138/9781442653382-005",
-      "firstSeen": "2026-11-05T10:59:54+00:00",
-      "lastSeen": "2026-11-23T12:52:55+00:00"
-    },
-    {
-      "id": "doi:10.3138/9781442653382-003",
-      "kind": "research-metadata",
-      "title": "1. Oral Formulaic Composition",
-      "url": "https://doi.org/10.3138/9781442653382-003",
-      "area": "神話・歴史",
-      "topicIds": [
-        "oral-epic"
-      ],
-      "providers": [
-        "Crossref"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 1967,
-      "authors": [],
-      "publication": "Oral Formulaic Language in the Biblical Psalms",
-      "recordType": "book-chapter",
-      "doi": "10.3138/9781442653382-003",
-      "firstSeen": "2026-11-05T10:59:54+00:00",
       "lastSeen": "2026-11-23T12:52:55+00:00"
     },
     {
@@ -2175,70 +2377,6 @@
       "lastSeen": "2026-11-23T12:52:55+00:00"
     },
     {
-      "id": "doi:10.2196/98961",
-      "kind": "research-metadata",
-      "title": "From Prediction to Interaction: A Behavioral Informatics Framework for AI in Preventive Health.",
-      "url": "https://doi.org/10.2196/98961",
-      "area": "心理・臨床",
-      "topicIds": [
-        "habit-formation"
-      ],
-      "providers": [
-        "Europe PMC"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2026,
-      "authors": [
-        "Gavai A, Heringa J."
-      ],
-      "publication": "Journal of medical Internet research",
-      "recordType": "indexed-publication",
-      "doi": "10.2196/98961",
-      "pmid": "42950341",
-      "publicationTypes": [
-        "research-article",
-        "Journal Article"
-      ],
-      "abstractAvailable": true,
-      "note": "公開索引の書誌・文献種別です。抄録・本文の結論と妥当性は未照合です。",
-      "firstSeen": "2026-11-05T10:59:54+00:00",
-      "lastSeen": "2026-11-23T12:52:55+00:00"
-    },
-    {
-      "id": "doi:10.2196/82857",
-      "kind": "research-metadata",
-      "title": "Multicomponent Behavior Change Technique Intervention for Caregivers of People With Alzheimer Disease and Related Dementias: Protocol for a Single-Arm, Personalized Behavioral Trial to Disrupt Sedentary Time.",
-      "url": "https://doi.org/10.2196/82857",
-      "area": "心理・臨床",
-      "topicIds": [
-        "habit-formation"
-      ],
-      "providers": [
-        "Europe PMC"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2026,
-      "authors": [
-        "Miller D, Lambert S, Jordan L, Butler MJ, Sinvani L, Perrin A, Cheung YK, Cheung YK, Davidson KW, Goodwin AM."
-      ],
-      "publication": "JMIR research protocols",
-      "recordType": "indexed-publication",
-      "doi": "10.2196/82857",
-      "pmid": "42263197",
-      "publicationTypes": [
-        "Clinical Trial Protocol",
-        "research-article",
-        "Journal Article",
-        "Research Support, N.I.H., Extramural"
-      ],
-      "abstractAvailable": true,
-      "note": "公開索引の書誌・文献種別です。抄録・本文の結論と妥当性は未照合です。",
-      "firstSeen": "2026-11-05T10:59:54+00:00",
-      "lastSeen": "2026-11-23T12:52:55+00:00"
-    },
-    {
       "id": "doi:10.17758/uruae23.ua0524404",
       "kind": "research-metadata",
       "title": "Guido d-Arezzo-s Musical Notation and Their Significance in the Development of Musical Pedagogy through Interactive Digital Technologies in the Digital Age",
@@ -2286,132 +2424,6 @@
       "lastSeen": "2026-11-23T12:52:55+00:00"
     },
     {
-      "id": "doi:10.1515/9783110272017.73",
-      "kind": "research-metadata",
-      "title": "Oral Formulaic Theory and the Individual Poet",
-      "url": "https://doi.org/10.1515/9783110272017.73",
-      "area": "神話・歴史",
-      "topicIds": [
-        "oral-epic"
-      ],
-      "providers": [
-        "Crossref"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2012,
-      "authors": [
-        "Margalit Finkelberg"
-      ],
-      "publication": "Homeric Contexts",
-      "recordType": "book-chapter",
-      "doi": "10.1515/9783110272017.73",
-      "firstSeen": "2026-11-23T12:52:55+00:00",
-      "lastSeen": "2026-11-23T12:52:55+00:00"
-    },
-    {
-      "id": "doi:10.1371/journal.pone.0071004",
-      "kind": "research-metadata",
-      "title": "Environmental Roots of the Late Bronze Age Crisis",
-      "url": "https://doi.org/10.1371/journal.pone.0071004",
-      "area": "神話・歴史",
-      "topicIds": [
-        "bronze-collapse"
-      ],
-      "providers": [
-        "OpenAlex"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2013,
-      "authors": [
-        "David Kaniewski",
-        "Elise Van Campo",
-        "Joël Guiot"
-      ],
-      "publication": "PLoS ONE",
-      "recordType": "article",
-      "doi": "10.1371/journal.pone.0071004",
-      "firstSeen": "2026-11-23T12:52:55+00:00",
-      "lastSeen": "2026-11-23T12:52:55+00:00"
-    },
-    {
-      "id": "doi:10.1111/cp.12102",
-      "kind": "research-metadata",
-      "title": "The impact of technology on therapeutic alliance and engagement in psychotherapy: The therapist's perspective",
-      "url": "https://doi.org/10.1111/cp.12102",
-      "area": "心理・臨床",
-      "topicIds": [
-        "care"
-      ],
-      "providers": [
-        "OpenAlex"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2018,
-      "authors": [
-        "Penelope Richards",
-        "Susan Simpson",
-        "Tarun Joseph Bastiampillai"
-      ],
-      "publication": "Clinical Psychologist",
-      "recordType": "article",
-      "doi": "10.1111/cp.12102",
-      "firstSeen": "2026-11-05T10:59:54+00:00",
-      "lastSeen": "2026-11-23T12:52:55+00:00"
-    },
-    {
-      "id": "doi:10.1101/2021.07.29.454400",
-      "kind": "research-metadata",
-      "title": "Habit formation viewed as structural change in the behavioral network",
-      "url": "https://doi.org/10.1101/2021.07.29.454400",
-      "area": "心理・臨床",
-      "topicIds": [
-        "habit-formation"
-      ],
-      "providers": [
-        "Crossref"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2021,
-      "authors": [
-        "Kota Yamada",
-        "Koji Toda"
-      ],
-      "publication": "",
-      "recordType": "posted-content",
-      "doi": "10.1101/2021.07.29.454400",
-      "firstSeen": "2026-11-05T10:59:54+00:00",
-      "lastSeen": "2026-11-23T12:52:55+00:00"
-    },
-    {
-      "id": "doi:10.1093/obo/9780199828340-0232",
-      "kind": "research-metadata",
-      "title": "Habit Formation and Behavior Change",
-      "url": "https://doi.org/10.1093/obo/9780199828340-0232",
-      "area": "心理・臨床",
-      "topicIds": [
-        "habit-formation"
-      ],
-      "providers": [
-        "Crossref"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2019,
-      "authors": [
-        "Benjamin Gardner",
-        "Amanda L Rebar"
-      ],
-      "publication": "Oxford Bibliographies in Psychology",
-      "recordType": "reference-entry",
-      "doi": "10.1093/obo/9780199828340-0232",
-      "firstSeen": "2026-11-05T10:59:54+00:00",
-      "lastSeen": "2026-11-23T12:52:55+00:00"
-    },
-    {
       "id": "doi:10.1093/gmo/9781561592630.article.11968",
       "kind": "research-metadata",
       "title": "Guido of Arezzo",
@@ -2433,31 +2445,6 @@
       "recordType": "reference-entry",
       "doi": "10.1093/gmo/9781561592630.article.11968",
       "firstSeen": "2026-11-04T10:07:48+00:00",
-      "lastSeen": "2026-11-23T12:52:55+00:00"
-    },
-    {
-      "id": "doi:10.1093/acrefore/9780190236557.013.129",
-      "kind": "research-metadata",
-      "title": "Habit Formation and Behavior Change",
-      "url": "https://doi.org/10.1093/acrefore/9780190236557.013.129",
-      "area": "心理・臨床",
-      "topicIds": [
-        "habit-formation"
-      ],
-      "providers": [
-        "Crossref"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2019,
-      "authors": [
-        "Benjamin Gardner",
-        "Amanda L Rebar"
-      ],
-      "publication": "Oxford Research Encyclopedia of Psychology",
-      "recordType": "reference-entry",
-      "doi": "10.1093/acrefore/9780190236557.013.129",
-      "firstSeen": "2026-11-05T10:59:54+00:00",
       "lastSeen": "2026-11-23T12:52:55+00:00"
     },
     {
