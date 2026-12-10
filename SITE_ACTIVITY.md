@@ -23,3 +23,18 @@ views は {youtube:{views,asOf},tiktok:{views,asOf}}。非負の安全整数、�
 
 ## 活動実績同期の公開処理（2026-12-10）
 取得側は確認値を失わないよう `activity-sync-YYYYMMDD`（必要なら英小文字・数字の接尾辞）ブランチで `活動実績同期 YYYY-MM-DD` という題名のJSONのみ変更したPRを作る。GitHub Actionsの `Publish verified activity updates` が既存 `First Single Browser QA` の成功後（及び定期再検査時）に公開を処理する。所有者が作成した同一リポジトリのPR・main向け・対象JSONのみ・同一head SHAのQA成功・競合なしを必要条件とし、過去履歴と集計値/日付が後退しないことを固定コードで検査する。条件不足、失敗、減少、スキーマ変更時は自動マージしない。デザイン等のPRは対象外。取得データを再取得せず、PRを引き継ぐ。mainのJSONと公開JSONを照合し、未反映はGitHub Actionsログに記録する。トークンの追加や外部サービスへの課金は行わない。
+## 取得の自動化
+
+`Collect official site activity` を日本時間7:15・21:15に実行します。手動実行の既定値は取得と検証のみです。4経路を独立して照会し、取得元ごとの失敗理由・照会日時・最終成功日時を実行ログと `site-activity-source-status` に残します。移行前の3指標は公開JSONの取得日を初期値とします。日付は日本時間です。前回値を下回る数値、異常な応答、未公開動画は採用しません。
+
+- YouTube履歴は公式Data APIの公開済みアップロードをページングし、各動画の公開状態・チャンネル・公開日時を確認します。既存履歴の公開日時を保持します。チャンネル総再生数は別リクエストで取得します。
+- TikTokは接続済みWindsor.aiアカウントの動画単位の累計値を公式サイトのアカウントと照合し、TikTok公式のoEmbed応答で公開ページの利用可否を確認します。同じ動画の同値の重複は一度だけ加算します。確認済みだった動画が欠落した場合は前回値を維持します。Windsorのプランが取得期間を制限する場合も同じです。APIが通常返すキャッシュも利用するため、取得日は照会日です。
+- コメントはサイト専用Gmailの通知をApps Scriptで数えます。対象の通知のみを件名・差出人・Message-IDで照合し、件数だけをGitHubに返します。確認済みのテスト通知にはGmailで `activity-sync-exclude` ラベルを付けます。
+
+### 初回設定
+
+1. [GitHub Actions Secrets](https://github.com/Tsukam-oto/kosuke-tsukamoto-website/settings/secrets/actions) に、YouTube Data API v3のみに制限した `YOUTUBE_DATA_API_KEY`、現在のWindsor.aiアカウントの `WINDSOR_API_KEY` を登録します。Windsorが現行プランでAPI照会できることを実行ログで確認します。[Actions Variables](https://github.com/Tsukam-oto/kosuke-tsukamoto-website/settings/variables/actions) の `WINDSOR_TIKTOK_ACCOUNT` には Windsor の Data Sources に表示される対象アカウントIDを設定します。
+2. サイト専用Gmailで新規Apps Scriptを作り、[`Code.gs`](.github/gmail-activity/Code.gs) と [`appsscript.json`](.github/gmail-activity/appsscript.json) を登録します。マニフェスト表示はプロジェクト設定から有効にできます。プロジェクトのスクリプトプロパティ `ACTIVITY_GMAIL_ACCOUNT` にサイト専用Gmailのアドレス、`ACTIVITY_GMAIL_KEY` にランダムな64桁の16進数（例として生成コマンドは `openssl rand -hex 32`）を保存します。「デプロイ」→「新しいデプロイ」→「ウェブアプリ」で実行者を「自分」、アクセスを「全員」に設定し、サイト専用Gmailで読み取り権限を承認します。アクセス制御は64桁の共有鍵で行い、件数以外のGmailデータを応答に含めません。GitHub Secrets にデプロイの `/exec` URLを `ACTIVITY_GMAIL_URL`、同じ共有鍵を `ACTIVITY_GMAIL_KEY` として登録します。
+3. [GitHub fine-grained PAT](https://github.com/settings/personal-access-tokens/new) を所有者アカウントで作成します。対象リポジトリをこのサイトだけに絞り、Contents と Pull requests を Read and write に設定してください。GitHub Secrets の `ACTIVITY_PR_TOKEN` に登録します。期限前は既存のシークレットを新しい値で更新します。このトークンでPRを開くと通常のPR CIが開始されます。
+4. [Collect official site activity](https://github.com/Tsukam-oto/kosuke-tsukamoto-website/actions/workflows/activity-sync.yml) を手動実行して4経路の成功を確認します。4経路が成功したら、従来のChatGPT定期タスク「公式サイト実績同期」を停止し、Actions Variables の `ACTIVITY_SYNC_ENABLED` を `true` にします。切替後は `publish` 付き手動実行と次回の定期実行で、PR・QA・自動マージと、公開JSONがmainの内容に一致することを確認します。
+5. 停止時は `ACTIVITY_SYNC_ENABLED` を `false` にします。すでに開いている同期PRは公開ワークフローの処理対象です。既存Cloudflare PagesのGit連携による本番デプロイを使い、公開ワークフローが内容を照合します。

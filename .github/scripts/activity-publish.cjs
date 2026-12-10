@@ -1,4 +1,6 @@
 "use strict";
+const {isDeepStrictEqual} = require("node:util");
+const {setTimeout: delay} = require("node:timers/promises");
 const PATH = "assets/site-activity.json";
 const BRANCH = /^activity-sync-\d{8}(?:-[a-z0-9-]+)?$/;
 function requireValid(ok, reason) { if (!ok) throw new Error(reason); }
@@ -60,6 +62,7 @@ async function publish({github,context,core}) {
     requireValid(data.type==="file"&&data.encoding==="base64","activity file unavailable");
     return JSON.parse(Buffer.from(data.content,"base64").toString("utf8"));
   }
+  let published = false;
   for(const row of open){
     if(!BRANCH.test(row.head.ref)||!row.title.startsWith("活動実績同期 "))continue;
     const number=row.number;
@@ -70,7 +73,10 @@ async function publish({github,context,core}) {
       if(files.length!==1||files[0].filename!==PATH||files[0].status!=="modified"){core.warning("PR #"+number+": not JSON-only");continue;}
       const {data:history}=await github.rest.actions.listWorkflowRuns({...params,workflow_id:"first-single-ui.yml",head_sha:pr.head.sha,event:"pull_request",per_page:10});
       const latest=history.workflow_runs[0];
-      if(!successfulRun(latest,pr,repo)){core.info("PR #"+number+": QA not successful yet");continue;}
+      if(!successfulRun(latest,pr,repo)){
+        core.info("PR #"+number+": QA "+(latest?.conclusion || latest?.status || "not found")+" for "+pr.head.sha);
+        continue;
+      }
       if(pr.mergeable!==true){core.warning("PR #"+number+": mergeability not confirmed");continue;}
       const {data:base}=await github.rest.git.getRef({...params,ref:"heads/main"});
       const previous=await read(base.object.sha),next=await read(pr.head.sha);
@@ -79,18 +85,32 @@ async function publish({github,context,core}) {
       if(stillBase.object.sha!==base.object.sha){core.warning("PR #"+number+": main advanced; retry later");continue;}
       const {data:merged}=await github.rest.pulls.merge({...params,pull_number:number,sha:pr.head.sha,merge_method:"squash"});
       requireValid(merged.merged===true,"merge rejected");
+      published = true;
       core.info("PR #"+number+": merged "+merged.sha);
     }catch(error){core.warning("PR #"+number+": "+(error.status?"GitHub HTTP "+error.status:error.message));}
   }
-  try{
-    const expected=await read("main");
-    validate(expected);
-    const response=await fetch("https://kosuke-tsukamoto-website.pages.dev/assets/site-activity.json",{cache:"no-store",signal:AbortSignal.timeout(10000)});
-    requireValid(response.ok,"production HTTP "+response.status);
-    const live=await response.json();
-    validate(live);
-    if(JSON.stringify(live)!==JSON.stringify(expected))core.warning("Production JSON has not caught up with main; check deployment.");
-    else core.info("Production activity JSON matches main.");
-  }catch(error){core.warning("Production check: "+error.message);}
+  const attempts = published ? 15 : 1;
+  let productionError;
+  for (let attempt = 0; attempt < attempts; attempt++) {
+    if (attempt > 0) await delay(8000);
+    try {
+      const {data:base} = await github.rest.git.getRef({...params,ref:"heads/main"});
+      const expected = await read(base.object.sha);
+      validate(expected);
+      const path = "https://kosuke-tsukamoto-website.pages.dev/assets/site-activity.json";
+      const response = await fetch(path + "?verify=" + base.object.sha, {
+        cache: "no-store", signal: AbortSignal.timeout(8000)
+      });
+      requireValid(response.ok, "production HTTP " + response.status);
+      const live = await response.json();
+      validate(live);
+      requireValid(isDeepStrictEqual(live, expected), "production JSON differs from main " + base.object.sha);
+      core.info("Production activity JSON matches main " + base.object.sha);
+      return;
+    } catch (error) {
+      productionError = error.status ? "GitHub HTTP " + error.status : error.message;
+    }
+  }
+  core.setFailed("Production check: " + productionError);
 }
 module.exports={validate,validateTransition,eligible,successfulRun,publish};
