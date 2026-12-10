@@ -20,6 +20,9 @@ on:
       - 'tests/pageview.mjs'
       - 'tests/first-single-ui.mjs'
       - '.github/workflows/first-single-ui.yml'
+      - '.github/workflows/activity-publish.yml'
+      - '.github/scripts/activity-publish.cjs'
+      - 'tests/activity-publish.cjs'
   workflow_dispatch:
 
 permissions:
@@ -34,6 +37,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Test activity publish safeguards
+        run: node --test tests/activity-publish.cjs
       - name: Test D1 migration and pageview integrity
         run: node tests/pageview.mjs
       - name: Install browsers for Chromium and Safari-engine checks
