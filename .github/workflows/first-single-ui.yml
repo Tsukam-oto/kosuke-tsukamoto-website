@@ -23,6 +23,11 @@ on:
       - '.github/workflows/activity-publish.yml'
       - '.github/scripts/activity-publish.cjs'
       - 'tests/activity-publish.cjs'
+      - '.github/workflows/activity-sync.yml'
+      - '.github/scripts/activity-sync.py'
+      - '.github/scripts/activity-open-pr.sh'
+      - '.github/gmail-activity/**'
+      - 'tests/activity-sync.py'
   workflow_dispatch:
 
 permissions:
@@ -38,7 +43,9 @@ jobs:
         with:
           node-version: '22'
       - name: Test activity publish safeguards
-        run: node --test tests/activity-publish.cjs
+        run: |
+          node --test tests/activity-publish.cjs
+          PYTHONDONTWRITEBYTECODE=1 python3 tests/activity-sync.py
       - name: Test D1 migration and pageview integrity
         run: node tests/pageview.mjs
       - name: Install browsers for Chromium and Safari-engine checks

@@ -1,0 +1,280 @@
+"""Collect verified public activity, keeping source failures independent."""
+
+import argparse
+import copy
+import hashlib
+import json
+import os
+import re
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from urllib.error import HTTPError, URLError
+from urllib.parse import urlencode, urlsplit
+from urllib.request import Request, urlopen
+
+CHANNEL = "UC3mLzMQottVyAoX3goOAouA"
+TIKTOK_HANDLE = "tsukam.oto.kos"
+TIKTOK_FROM = "2026-01-01"
+MAX_ROWS = 5000
+MAX_COUNT = 2**53 - 1
+MAX_BYTES = 4_000_000
+UTC = timezone.utc
+JST = timezone(timedelta(hours=9))
+DATA = Path("assets/site-activity.json")
+FIELDS = "video_id,video_views_count,video_create_datetime,video_share_url"
+
+
+class SourceError(Exception):
+    """A diagnostic safe to print without a raw API response or URL."""
+
+
+def need(condition, message):
+    if not condition:
+        raise SourceError(message)
+
+
+def setting(name):
+    value = os.environ.get(name)
+    need(value, "missing configuration: " + name)
+    return value
+
+
+def get_json(endpoint, params=None, body=None):
+    url = endpoint + ("?" + urlencode(params) if params else "")
+    headers = {"Accept": "application/json", "User-Agent": "kosuke-site-activity-sync/1"}
+    if body is not None:
+        headers["Content-Type"] = "application/json"
+    request = Request(url, data=json.dumps(body).encode() if body is not None else None, headers=headers)
+    try:
+        with urlopen(request, timeout=25) as response:
+            raw = response.read(MAX_BYTES + 1)
+    except HTTPError as error:
+        descriptions = {400: "invalid request or API key", 401: "authentication failed",
+                        403: "access denied or quota exceeded", 429: "rate limit"}
+        raise SourceError(f"HTTP {error.code}: {descriptions.get(error.code, 'provider error')}") from None
+    except (TimeoutError, URLError, OSError):
+        raise SourceError("network or API response timeout") from None
+    need(len(raw) <= MAX_BYTES, "response exceeded the size limit")
+    try:
+        payload = json.loads(raw)
+    except (ValueError, UnicodeError):
+        raise SourceError("provider returned a non-JSON response") from None
+    need(isinstance(payload, dict), "unexpected API response shape")
+    return payload
+
+
+def count(value):
+    if isinstance(value, str) and re.fullmatch(r"[0-9]{1,16}", value):
+        value = int(value)
+    if type(value) is float and value.is_integer():
+        value = int(value)
+    need(type(value) is int and 0 <= value <= MAX_COUNT, "invalid or unsafe integer")
+    return value
+
+
+def timestamp(value, default_zone=None):
+    if isinstance(value, str) and "T" in value:
+        parsed = datetime.fromisoformat(value)
+        if parsed.tzinfo is not None or default_zone is not None:
+            return parsed.replace(tzinfo=parsed.tzinfo or default_zone).astimezone(UTC)
+    raise SourceError("missing publication time or timezone")
+
+
+def youtube(resource, **params):
+    result = get_json("https://www.googleapis.com/youtube/v3/" + resource, {
+        **params, "key": setting("YOUTUBE_DATA_API_KEY")
+    })
+    need(isinstance(result.get("items"), list), "YouTube response has no items array")
+    return result
+
+
+def youtube_channel(part, fields):
+    items = youtube("channels", part=part, fields=fields, id=CHANNEL)["items"]
+    need(len(items) == 1 and items[0].get("id") == CHANNEL, "YouTube channel mismatch")
+    return items[0]
+
+
+def youtube_views(_now):
+    channel = youtube_channel("statistics", "items(id,statistics(viewCount))")
+    return count(channel["statistics"]["viewCount"])
+
+
+def uploaded_ids(playlist):
+    ids, tokens = [], set()
+    token = None
+    while True:
+        params = {"pageToken": token} if token else {}
+        page = youtube("playlistItems", part="contentDetails", playlistId=playlist, maxResults=50,
+                       fields="nextPageToken,items(contentDetails(videoId))", **params)
+        for item in page["items"]:
+            video = item["contentDetails"]["videoId"]
+            need(re.fullmatch(r"[A-Za-z0-9_-]{11}", video), "invalid YouTube upload ID")
+            ids.append(video)
+        token = page.get("nextPageToken")
+        need(len(ids) <= MAX_ROWS and len(tokens) < 100, "YouTube pagination exceeded the limit")
+        if not token:
+            return list(dict.fromkeys(ids))
+        need(token not in tokens, "YouTube repeated a page token")
+        tokens.add(token)
+
+
+def youtube_history(now):
+    channel = youtube_channel("contentDetails", "items(id,contentDetails(relatedPlaylists(uploads)))")
+    playlist = channel["contentDetails"]["relatedPlaylists"]["uploads"]
+    ids = uploaded_ids(playlist)
+    found = {}
+    for offset in range(0, len(ids), 50):
+        batch = ids[offset:offset + 50]
+        items = youtube("videos", part="snippet,status", id=",".join(batch),
+                        fields="items(id,snippet(channelId,title,publishedAt,liveBroadcastContent),"
+                               "status(privacyStatus,uploadStatus,publishAt))")["items"]
+        for item in items:
+            video = item["id"]
+            snippet, status = item["snippet"], item["status"]
+            need(video in batch and snippet["channelId"] == CHANNEL, "unexpected YouTube video/channel")
+            if status["privacyStatus"] != "public" or status["uploadStatus"] != "processed":
+                continue
+            if snippet["liveBroadcastContent"] != "none":
+                continue
+            when = timestamp(snippet["publishedAt"])
+            if when > now or status.get("publishAt") and timestamp(status["publishAt"]) > now:
+                continue
+            title = re.sub(r"(?<!\S)#[^\s#]+", "", snippet["title"]).strip()
+            need(0 < len(title.encode("utf-16-le")) // 2 <= 220, "invalid YouTube title")
+            found[video] = {"id": video, "title": title, "publishedAt": when.isoformat()}
+    need(found, "YouTube returned no verified public videos")
+    return list(found.values())
+
+
+def tiktok_rows(payload, now):
+    status = payload.get("status")
+    if status in ("pending", "running", "queued"):
+        raise SourceError("Windsor query is still processing")
+    need(not payload.get("error") and status in (None, "done", "success"),
+         "Windsor rejected the request or the connected account is unavailable")
+    rows = payload.get("data")
+    need(isinstance(rows, list) and 0 < len(rows) < MAX_ROWS, "TikTok returned no rows or reached the row limit")
+    reported = payload.get("total_rows")
+    need((reported is None or count(reported) == len(rows)) and not any(
+        payload.get(key) for key in ("next_page", "next_page_token", "next_cursor", "has_more", "truncated")
+    ), "incomplete TikTok dataset")
+    videos = {}
+    for row in rows:
+        video = row["video_id"]
+        link = urlsplit(row["video_share_url"])
+        need(isinstance(video, str) and re.fullmatch(r"[0-9]{15,25}", video)
+             and link.scheme == "https" and link.netloc == "www.tiktok.com"
+             and link.path == f"/@{TIKTOK_HANDLE}/video/{video}", "TikTok account or video URL mismatch")
+        posted = timestamp(row["video_create_datetime"], UTC)
+        need(datetime.fromisoformat(TIKTOK_FROM).replace(tzinfo=UTC) <= posted <= now,
+             "TikTok video is outside the verified publication period")
+        views = count(row["video_views_count"])
+        need(video not in videos or videos[video] == views, "conflicting counts for the same TikTok video")
+        videos[video] = views
+    return videos
+
+
+def tiktok_views(now):
+    payload = get_json("https://connectors.windsor.ai/tiktok_organic", {
+        "api_key": setting("WINDSOR_API_KEY"),
+        "select_accounts": setting("WINDSOR_TIKTOK_ACCOUNT"),
+        "fields": FIELDS, "date_from": TIKTOK_FROM, "date_to": now.astimezone(JST).date().isoformat(),
+        "_max_rows": MAX_ROWS,
+    })
+    return tiktok_rows(payload, now)
+
+
+def comment_count(_now):
+    endpoint = setting("ACTIVITY_GMAIL_URL")
+    shared_key = setting("ACTIVITY_GMAIL_KEY")
+    need(re.fullmatch(r"https://script\.google\.com/macros/s/[A-Za-z0-9_-]+/exec", endpoint),
+         "Gmail collector URL must be the published Apps Script /exec endpoint")
+    need(re.fullmatch(r"[a-fA-F0-9]{64}", shared_key), "Gmail collector key must be 64 hex characters")
+    payload = get_json(endpoint, body={"key": shared_key})
+    errors = {
+        "denied": "Gmail collector rejected the shared key",
+        "account": "Gmail collector is deployed from the wrong account or account setting is missing",
+        "gmail": "Gmail API authorization or retrieval failed",
+    }
+    code = payload.get("error")
+    need(set(payload) == {"received"}, errors.get(code, "unexpected Gmail collector response"))
+    return count(payload["received"])
+
+
+def summarize(previous, lookups, prior_status, now):
+    proposed = copy.deepcopy(previous)
+    day = now.astimezone(JST).date().isoformat()
+    when = now.isoformat(timespec="seconds")
+    status = {}
+    baselines = {
+        "youtube_history": None,
+        "youtube_views": previous["views"]["youtube"]["asOf"],
+        "tiktok_views": previous["views"]["tiktok"]["asOf"],
+        "formspree_comments": previous["voice"]["asOf"],
+    }
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        futures = {name: pool.submit(lookup, now) for name, lookup in lookups.items()}
+        for name, future in futures.items():
+            previous_source = prior_status.get(name, {})
+            last_success = previous_source.get("lastSuccess") or baselines[name]
+            last_coverage = {"videoFingerprints": previous_source["videoFingerprints"]} if (
+                name == "tiktok_views" and "videoFingerprints" in previous_source
+            ) else {}
+            try:
+                value = future.result()
+                coverage = {}
+                if name == "tiktok_views":
+                    fingerprints = {hashlib.sha256(video.encode()).hexdigest() for video in value}
+                    known = set(last_coverage.get("videoFingerprints", []))
+                    need(len(fingerprints) >= 5 and known <= fingerprints,
+                         "TikTok coverage declined: previously verified videos are absent")
+                    coverage["videoFingerprints"] = sorted(fingerprints)
+                    value = count(sum(value.values()))
+                if name == "youtube_history":
+                    saved = {row["id"]: row for row in previous["youtube"]}
+                    for row in value:
+                        old = saved.get(row["id"])
+                        saved[row["id"]] = {**row, "publishedAt": old["publishedAt"]} if old else row
+                    proposed["youtube"] = sorted(saved.values(),
+                                                  key=lambda row: timestamp(row["publishedAt"]), reverse=True)
+                else:
+                    metric = "received" if name == "formspree_comments" else "views"
+                    source = {"youtube_views": "youtube", "tiktok_views": "tiktok"}.get(name)
+                    row = proposed["views"][source] if source else proposed["voice"]
+                    need(value >= row[metric] and day >= row["asOf"], "rollback: provider total or date decreased")
+                    if source:
+                        other_source = "tiktok" if source == "youtube" else "youtube"
+                        count(value + proposed["views"][other_source]["views"])
+                    row.update({metric: value, "asOf": day})
+                status[name] = {"checkedAt": when, "lastSuccess": when, "result": "ok", **coverage}
+            except SourceError as error:
+                status[name] = {"checkedAt": when, "lastSuccess": last_success, "result": "failed",
+                                "reason": str(error), **last_coverage}
+            except (KeyError, IndexError, TypeError, ValueError):
+                status[name] = {"checkedAt": when, "lastSuccess": last_success, "result": "failed",
+                                "reason": "unexpected response field or format", **last_coverage}
+    return proposed, status
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--status", type=Path, required=True)
+    parser.add_argument("--previous-status", type=Path, required=True)
+    args = parser.parse_args()
+    old = json.loads(DATA.read_text(encoding="utf-8"))
+    prior_status = json.loads(args.previous_status.read_text()) if args.previous_status.is_file() else {}
+    new, status = summarize(old, {"youtube_history": youtube_history, "youtube_views": youtube_views,
+                                  "tiktok_views": tiktok_views, "formspree_comments": comment_count},
+                             prior_status, datetime.now(UTC))
+    args.status.parent.mkdir(parents=True, exist_ok=True)
+    args.status.write_text(json.dumps(status, indent=2) + "\n", encoding="utf-8")
+    for name, result in status.items():
+        fields = {key: value for key, value in result.items() if key != "videoFingerprints"}
+        print(name, json.dumps(fields))
+    if old != new:
+        DATA.write_text(json.dumps(new, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
