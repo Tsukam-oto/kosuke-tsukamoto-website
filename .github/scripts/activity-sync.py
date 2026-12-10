@@ -175,6 +175,16 @@ def tiktok_rows(payload, now):
     return videos
 
 
+def verify_public_tiktok(video):
+    url = f"https://www.tiktok.com/@{TIKTOK_HANDLE}/video/{video}"
+    try:
+        embed = get_json("https://www.tiktok.com/oembed", {"url": url})
+    except SourceError as error:
+        raise SourceError(f"TikTok public availability check: {error}") from None
+    need(embed.get("provider_name") == "TikTok" and embed.get("type") == "video"
+         and embed.get("embed_product_id") == video, "TikTok public availability could not be verified")
+
+
 def tiktok_views(now):
     payload = get_json("https://connectors.windsor.ai/tiktok_organic", {
         "api_key": setting("WINDSOR_API_KEY"),
@@ -182,7 +192,12 @@ def tiktok_views(now):
         "fields": FIELDS, "date_from": TIKTOK_FROM, "date_to": now.astimezone(JST).date().isoformat(),
         "_max_rows": MAX_ROWS,
     })
-    return tiktok_rows(payload, now)
+    videos = tiktok_rows(payload, now)
+    need(len(videos) <= 200, "TikTok public availability verification exceeded the per-run limit")
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        for _ in pool.map(verify_public_tiktok, videos):
+            pass
+    return videos
 
 
 def comment_count(_now):
