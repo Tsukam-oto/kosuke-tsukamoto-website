@@ -1,0 +1,33 @@
+name: Publish verified activity updates
+on:
+  workflow_run:
+    workflows: ["First Single Browser QA"]
+    types: [completed]
+    branches: ["activity-sync-*"]
+  schedule:
+    - cron: '45 0,6,12,18 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: read
+
+concurrency:
+  group: publish-verified-activity
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const publisher = require(process.env.GITHUB_WORKSPACE + '/.github/scripts/activity-publish.cjs');
+            await publisher.publish({github, context, core});

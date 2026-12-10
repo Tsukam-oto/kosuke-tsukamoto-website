@@ -1,0 +1,96 @@
+"use strict";
+const PATH = "assets/site-activity.json";
+const BRANCH = /^activity-sync-\d{8}(?:-[a-z0-9-]+)?$/;
+function requireValid(ok, reason) { if (!ok) throw new Error(reason); }
+function keys(value, expected) {
+  return value && typeof value === "object" && !Array.isArray(value) &&
+    Object.keys(value).sort().join(",") === expected.split(",").sort().join(",");
+}
+function validDate(day, today) {
+  if (typeof day !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(day) || day > today) return false;
+  const t = Date.parse(day+"T00:00:00Z");
+  return Number.isFinite(t) && new Date(t).toISOString().slice(0,10) === day;
+}
+function validate(data, now=Date.now()) {
+  const today = new Date(now + 9*3600000).toISOString().slice(0,10);
+  const nonnegative = n=>Number.isSafeInteger(n)&&n>=0;
+  requireValid(keys(data,"schema,youtube,voice,views") && data.schema===1 && Array.isArray(data.youtube),"schema");
+  const ids = new Set();
+  for (const row of data.youtube) {
+    requireValid(keys(row,"id,title,publishedAt") && typeof row.id==="string" && /^[A-Za-z0-9_-]{11}$/.test(row.id) && !ids.has(row.id),"video id");
+    requireValid(typeof row.title==="string" && row.title.trim().length>0 && row.title.length<=220,"video title");
+    requireValid(typeof row.publishedAt==="string" && /^\d{4}-\d{2}-\d{2}T/.test(row.publishedAt) && Number.isFinite(Date.parse(row.publishedAt)) && Date.parse(row.publishedAt)<=now,"publication date");
+    ids.add(row.id);
+  }
+  requireValid(keys(data.voice,"received,asOf,basis") && nonnegative(data.voice.received) && validDate(data.voice.asOf,today) && data.voice.basis==="verified-mail-notifications","voice count");
+  requireValid(keys(data.views,"youtube,tiktok"),"views schema");
+  for(const source of ["youtube","tiktok"]) {
+    const row=data.views[source];
+    requireValid(keys(row,"views,asOf") && nonnegative(row.views) && validDate(row.asOf,today),"views count or date");
+  }
+  requireValid(Number.isSafeInteger(data.views.youtube.views+data.views.tiktok.views),"sum");
+}
+function validateTransition(previous,next,now=Date.now()) {
+  validate(previous,now);validate(next,now);
+  const ids = new Map(next.youtube.map(row=>[row.id,row]));
+  for(const old of previous.youtube) requireValid(ids.get(old.id)?.publishedAt===old.publishedAt,"historical video removed or publication date changed");
+  requireValid(next.voice.received>=previous.voice.received && next.voice.asOf>=previous.voice.asOf,"voice rollback");
+  for(const source of ["youtube","tiktok"]) {
+    requireValid(next.views[source].views>=previous.views[source].views && next.views[source].asOf>=previous.views[source].asOf,"views rollback");
+  }
+}
+function eligible(pr,repo) {
+  return !pr.draft && pr.state==="open" && pr.base.ref==="main" &&
+    pr.user?.id===repo.owner.id &&
+    pr.head.repo?.full_name.toLowerCase()===repo.full_name.toLowerCase() &&
+    BRANCH.test(pr.head.ref) && pr.title.startsWith("活動実績同期 ") &&
+    pr.changed_files===1;
+}
+function successfulRun(run,pr,repo) {
+  return run && run.head_sha===pr.head.sha && run.head_repository?.full_name.toLowerCase()===repo.full_name.toLowerCase() &&
+    run.event==="pull_request" && run.name==="First Single Browser QA" &&
+    run.status==="completed" && run.conclusion==="success";
+}
+async function publish({github,context,core}) {
+  const params=context.repo;
+  const {data:repo}=await github.rest.repos.get(params);
+  const open=await github.paginate(github.rest.pulls.list,{...params,state:"open",base:"main",per_page:100});
+  async function read(ref){
+    const {data}=await github.rest.repos.getContent({...params,path:PATH,ref});
+    requireValid(data.type==="file"&&data.encoding==="base64","activity file unavailable");
+    return JSON.parse(Buffer.from(data.content,"base64").toString("utf8"));
+  }
+  for(const row of open){
+    if(!BRANCH.test(row.head.ref)||!row.title.startsWith("活動実績同期 "))continue;
+    const number=row.number;
+    try{
+      const {data:pr}=await github.rest.pulls.get({...params,pull_number:number});
+      if(!eligible(pr,repo)){core.warning("PR #"+number+": outside activity-only contract");continue;}
+      const {data:files}=await github.rest.pulls.listFiles({...params,pull_number:number,per_page:100});
+      if(files.length!==1||files[0].filename!==PATH||files[0].status!=="modified"){core.warning("PR #"+number+": not JSON-only");continue;}
+      const {data:history}=await github.rest.actions.listWorkflowRuns({...params,workflow_id:"first-single-ui.yml",head_sha:pr.head.sha,event:"pull_request",per_page:10});
+      const latest=history.workflow_runs[0];
+      if(!successfulRun(latest,pr,repo)){core.info("PR #"+number+": QA not successful yet");continue;}
+      if(pr.mergeable!==true){core.warning("PR #"+number+": mergeability not confirmed");continue;}
+      const {data:base}=await github.rest.git.getRef({...params,ref:"heads/main"});
+      const previous=await read(base.object.sha),next=await read(pr.head.sha);
+      validateTransition(previous,next);
+      const {data:stillBase}=await github.rest.git.getRef({...params,ref:"heads/main"});
+      if(stillBase.object.sha!==base.object.sha){core.warning("PR #"+number+": main advanced; retry later");continue;}
+      const {data:merged}=await github.rest.pulls.merge({...params,pull_number:number,sha:pr.head.sha,merge_method:"squash"});
+      requireValid(merged.merged===true,"merge rejected");
+      core.info("PR #"+number+": merged "+merged.sha);
+    }catch(error){core.warning("PR #"+number+": "+(error.status?"GitHub HTTP "+error.status:error.message));}
+  }
+  try{
+    const expected=await read("main");
+    validate(expected);
+    const response=await fetch("https://kosuke-tsukamoto-website.pages.dev/assets/site-activity.json",{cache:"no-store",signal:AbortSignal.timeout(10000)});
+    requireValid(response.ok,"production HTTP "+response.status);
+    const live=await response.json();
+    validate(live);
+    if(JSON.stringify(live)!==JSON.stringify(expected))core.warning("Production JSON has not caught up with main; check deployment.");
+    else core.info("Production activity JSON matches main.");
+  }catch(error){core.warning("Production check: "+error.message);}
+}
+module.exports={validate,validateTransition,eligible,successfulRun,publish};
