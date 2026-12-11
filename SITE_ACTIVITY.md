@@ -22,7 +22,7 @@ views は {youtube:{views,asOf},tiktok:{views,asOf}}。非負の安全整数、�
 - 2026-12-09: 公開フッターは「活動の記録」として控えめに表示。計測・JSONの仕様は変更しない。数値の内訳と取得時点は補足に残す。
 
 ## 活動実績同期の公開処理（2026-12-10）
-取得側は確認値を失わないよう `activity-sync-YYYYMMDD`（必要なら英小文字・数字の接尾辞）ブランチで `活動実績同期 YYYY-MM-DD` という題名のJSONのみ変更したPRを作る。GitHub Actionsの `Publish verified activity updates` が既存 `First Single Browser QA` の成功後（及び定期再検査時）に公開を処理する。所有者が作成した同一リポジトリのPR・main向け・対象JSONのみ・同一head SHAのQA成功・競合なしを必要条件とし、過去履歴と集計値/日付が後退しないことを固定コードで検査する。条件不足、失敗、減少、スキーマ変更時は自動マージしない。デザイン等のPRは対象外。取得データを再取得せず、PRを引き継ぐ。mainのJSONと公開JSONを照合し、未反映はGitHub Actionsログに記録する。トークンの追加や外部サービスへの課金は行わない。
+取得側は確認値を失わないよう `activity-sync-YYYYMMDD`（必要なら英小文字・数字の接尾辞）ブランチで `活動実績同期 YYYY-MM-DD` という題名のJSONのみ変更したPRを作る。GitHub Actionsの `Publish verified activity updates` が既存 `First Single Browser QA` の成功後（及び定期再検査時）に公開を処理する。所有者または設定済みGitHub Appのbotが作成した同一リポジトリのPR・main向け・対象JSONのみ・同一head SHAのQA成功・競合なしを必要条件とし、過去履歴と集計値/日付が後退しないことを固定コードで検査する。条件不足、失敗、減少、スキーマ変更時は自動マージしない。デザイン等のPRは対象外。取得データを再取得せず、PRを引き継ぐ。mainのJSONと公開JSONを照合し、未反映はGitHub Actionsログに記録する。
 ## 取得の自動化
 
 `Collect official site activity` を日本時間7:15・21:15に実行します。手動実行の既定値は取得と検証のみです。4経路を独立して照会し、取得元ごとの失敗理由・照会日時・最終成功日時を実行ログと `site-activity-source-status` に残します。移行前の3指標は公開JSONの取得日を初期値とします。日付は日本時間です。前回値を下回る数値、異常な応答、未公開動画は採用しません。
@@ -35,6 +35,15 @@ views は {youtube:{views,asOf},tiktok:{views,asOf}}。非負の安全整数、�
 
 1. [GitHub Actions Secrets](https://github.com/Tsukam-oto/kosuke-tsukamoto-website/settings/secrets/actions) に、YouTube Data API v3のみに制限した `YOUTUBE_DATA_API_KEY`、現在のWindsor.aiアカウントの `WINDSOR_API_KEY` を登録します。Windsorが現行プランでAPI照会できることを実行ログで確認します。[Actions Variables](https://github.com/Tsukam-oto/kosuke-tsukamoto-website/settings/variables/actions) の `WINDSOR_TIKTOK_ACCOUNT` には Windsor の Data Sources に表示される対象アカウントIDを設定します。
 2. サイト専用Gmailで新規Apps Scriptを作り、[`Code.gs`](.github/gmail-activity/Code.gs) と [`appsscript.json`](.github/gmail-activity/appsscript.json) を登録します。マニフェスト表示はプロジェクト設定から有効にできます。プロジェクトのスクリプトプロパティ `ACTIVITY_GMAIL_ACCOUNT` にサイト専用Gmailのアドレス、`ACTIVITY_GMAIL_KEY` にランダムな64桁の16進数（例として生成コマンドは `openssl rand -hex 32`）を保存します。「デプロイ」→「新しいデプロイ」→「ウェブアプリ」で実行者を「自分」、アクセスを「全員」に設定し、サイト専用Gmailで読み取り権限を承認します。アクセス制御は64桁の共有鍵で行い、件数以外のGmailデータを応答に含めません。GitHub Secrets にデプロイの `/exec` URLを `ACTIVITY_GMAIL_URL`、同じ共有鍵を `ACTIVITY_GMAIL_KEY` として登録します。
-3. [GitHub fine-grained PAT](https://github.com/settings/personal-access-tokens/new) を所有者アカウントで作成します。対象リポジトリをこのサイトだけに絞り、Contents と Pull requests を Read and write に設定してください。GitHub Secrets の `ACTIVITY_PR_TOKEN` に登録します。期限前は既存のシークレットを新しい値で更新します。このトークンでPRを開くと通常のPR CIが開始されます。
-4. [Collect official site activity](https://github.com/Tsukam-oto/kosuke-tsukamoto-website/actions/workflows/activity-sync.yml) を手動実行して4経路の成功を確認します。4経路が成功したら、従来のChatGPT定期タスク「公式サイト実績同期」を停止し、Actions Variables の `ACTIVITY_SYNC_ENABLED` を `true` にします。切替後は `publish` 付き手動実行と次回の定期実行で、PR・QA・自動マージと、公開JSONがmainの内容に一致することを確認します。
+3. 所有者アカウントで非公開のGitHub Appを作成し、このサイトのリポジトリだけにインストールします。Repository permissionsは Contents と Pull requests の Read & write、既定の Metadata の Read-only です。Webhookは無効にします。Actions Variables に AppのClient IDを `ACTIVITY_PR_APP_CLIENT_ID`、正確なbotログイン（スラッグに `[bot]` を付けたもの）を `ACTIVITY_PR_APP_BOT` として登録します。Appの秘密鍵は Actions Secrets の `ACTIVITY_PR_APP_PRIVATE_KEY` に保存します。
+4. [Collect official site activity](https://github.com/Tsukam-oto/kosuke-tsukamoto-website/actions/workflows/activity-sync.yml) を手動実行します。移行中は `test_app` でAppの発行と対象リポジトリを確認し、`publish` も選んだ実行で実データのPR・CI・自動マージ・Cloudflare反映を確認します。成功後に `ACTIVITY_PR_AUTH=app` を設定し、定期実行を確認してから旧PATを廃止します。移行中は旧PATを保持します。
 5. 停止時は `ACTIVITY_SYNC_ENABLED` を `false` にします。すでに開いている同期PRは公開ワークフローの処理対象です。既存Cloudflare PagesのGit連携による本番デプロイを使い、公開ワークフローが内容を照合します。
+
+
+### 失敗通知と認証の有効期限
+
+GitHub Actionsは各公開実行でGitHub Appのインストールトークンを発行します。有効期間は最大1時間で、通常はジョブ終了時に失効します。Appの秘密鍵自体にはGitHub上の固定有効期限はありません。漏えい時や運用上の鍵交換時に、秘密鍵を追加発行してActions Secretsへ反映し、疎通確認後に旧鍵を失効させます。
+
+YouTubeは公開情報だけを照会する、YouTube Data API v3 に制限した標準APIキーです。OAuthトークンの定期更新は不要です。Google Cloud側でキーの削除・無効化や割り当て変更が起きた場合は再設定します。Windsor.aiのAPIキーはアカウントが保持する既存キーです。Windsorが管理するTikTok側の承認には失効・取り消し・再承認があり得ます。Apps Scriptはデプロイ所有者としてGmailの読み取りを実行します。GitHubにはGmailのOAuthトークンを置かず、Apps Scriptの承認が取り消された場合は所有者が再承認します。WindsorキーとApps Script共有鍵には、このサイト側で定期期限を設けていません。いずれも定期的な資格情報の再発行を前提にしない構成です。
+
+取得、GitHub Appのトークン発行、公開結果の確認に失敗すると、Actionsのログに診断を記録します。通知ワークフローは所有者に割り当てたIssueを処理ごとに1件開き、進行中は重複を作らず、定期実行の成功で閉じます。公開Issueに載せるのは一般的な状況とGitHub Actionsへのリンクのみです。Issueの通知設定はGitHubアカウントに従います。

@@ -27,7 +27,9 @@ jobs:
           ref: main
           persist-credentials: false
       - uses: actions/github-script@v7
+        env:
+          ACTIVITY_PR_APP_BOT: ${{ vars.ACTIVITY_PR_APP_BOT }}
         with:
           script: |
             const publisher = require(process.env.GITHUB_WORKSPACE + '/.github/scripts/activity-publish.cjs');
-            await publisher.publish({github, context, core});
+            await publisher.publish({github, context, core, appBot: process.env.ACTIVITY_PR_APP_BOT});

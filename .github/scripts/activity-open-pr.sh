@@ -7,15 +7,26 @@ if git diff --quiet -- "$path"; then
   exit 0
 fi
 
-: "${GH_TOKEN:?Missing Actions secret ACTIVITY_PR_TOKEN}"
-owner="${GITHUB_REPOSITORY%%/*}"
-if [[ "$(gh api user --jq .login)" != "$owner" ]]; then
-  echo "::error::ACTIVITY_PR_TOKEN must belong to the repository owner."
-  exit 1
-fi
+case "$PR_AUTH" in
+  app)
+    export GH_TOKEN="${APP_PR_TOKEN:?GitHub App installation token unavailable}"
+    ;;
+  pat)
+    export GH_TOKEN="${LEGACY_PR_TOKEN:?Missing Actions secret ACTIVITY_PR_TOKEN}"
+    if [[ "$(gh api user --jq .login)" != "${GITHUB_REPOSITORY%%/*}" ]]; then
+      echo "::error::ACTIVITY_PR_TOKEN must belong to the repository owner."
+      exit 1
+    fi
+    ;;
+  *)
+    echo "::error::Unknown activity publication authentication mode."
+    exit 1
+    ;;
+esac
+unset APP_PR_TOKEN LEGACY_PR_TOKEN
 
-existing="$(gh pr list --repo "$GITHUB_REPOSITORY" --base main --state open --limit 100 \
-  --json number,headRefName,title --jq '.[] | select((.headRefName | startswith("activity-sync-")) and (.title | startswith("活動実績同期 "))) | .number')"
+existing="$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&base=main&per_page=100" \
+  --jq '.[] | select((.head.ref | startswith("activity-sync-")) and (.title | startswith("活動実績同期 "))) | .number')"
 if [[ -n "$existing" ]]; then
   echo "::notice::An activity PR is already open (#$existing). The existing publisher will process it."
   exit 0
@@ -36,6 +47,6 @@ blob="$(git rev-parse "HEAD:$path")"
 base64 -w0 "$path" | jq -Rs --arg branch "$branch" --arg sha "$blob" \
   '{message:"Sync verified site activity", branch:$branch, sha:$sha, content:.}' |
   gh api "repos/$GITHUB_REPOSITORY/contents/$path" --method PUT --input - --silent
-gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$branch" \
-  --title "活動実績同期 $day" \
-  --body "GitHub Actionsで確認した公開実績を反映します。変更は公開JSONのみです。取得結果は実行ログとシークレットを含まないステータスに記録しています。"
+gh api "repos/$GITHUB_REPOSITORY/pulls" --method POST --jq .html_url \
+  -f base=main -f head="$branch" -f title="活動実績同期 $day" \
+  -f body="GitHub Actionsで確認した公開実績を反映します。変更は公開JSONのみです。取得結果は実行ログとシークレットを含まないステータスに記録しています。"

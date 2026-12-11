@@ -8,6 +8,10 @@ on:
         description: Open a data-only PR when verified data change
         type: boolean
         default: false
+      test_app:
+        description: Use the GitHub App for this run before switching the schedule
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -67,10 +71,38 @@ jobs:
           const before = JSON.parse(execFileSync('git', ['show', 'HEAD:' + path], {encoding: 'utf8'}));
           validateTransition(before, JSON.parse(readFileSync(path, 'utf8')));
           NODE
+      - name: Issue a short-lived repository token
+        if: inputs.test_app || (vars.ACTIVITY_PR_AUTH == 'app' && vars.ACTIVITY_SYNC_ENABLED == 'true' && (github.event_name == 'schedule' || inputs.publish))
+        id: app-token
+        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        with:
+          client-id: ${{ vars.ACTIVITY_PR_APP_CLIENT_ID }}
+          private-key: ${{ secrets.ACTIVITY_PR_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: ${{ github.event.repository.name }}
+          permission-contents: write
+          permission-pull-requests: write
+      - name: Verify the App identity and repository scope
+        if: steps.app-token.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          APP_SLUG: ${{ steps.app-token.outputs.app-slug }}
+          EXPECTED_APP_BOT: ${{ vars.ACTIVITY_PR_APP_BOT }}
+        run: |
+          [[ -n "$APP_SLUG" && "${APP_SLUG}[bot]" == "$EXPECTED_APP_BOT" ]] || {
+            echo "::error::GitHub App identity does not match ACTIVITY_PR_APP_BOT."
+            exit 1
+          }
+          [[ "$(gh api installation/repositories | jq --arg repo "$GITHUB_REPOSITORY" '.total_count == 1 and (.repositories[0].full_name == $repo)')" == true ]] || {
+            echo "::error::GitHub App installation token scope does not match this repository."
+            exit 1
+          }
       - name: Create a data-only PR and trigger existing PR CI
         if: vars.ACTIVITY_SYNC_ENABLED == 'true' && (github.event_name == 'schedule' || inputs.publish)
         env:
-          GH_TOKEN: ${{ secrets.ACTIVITY_PR_TOKEN }}
+          PR_AUTH: ${{ (inputs.test_app || vars.ACTIVITY_PR_AUTH == 'app') && 'app' || 'pat' }}
+          APP_PR_TOKEN: ${{ steps.app-token.outputs.token }}
+          LEGACY_PR_TOKEN: ${{ secrets.ACTIVITY_PR_TOKEN }}
         run: bash .github/scripts/activity-open-pr.sh
       - name: Report incomplete sources
         if: always()

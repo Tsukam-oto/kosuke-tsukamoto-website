@@ -24,6 +24,7 @@ on:
       - '.github/scripts/activity-publish.cjs'
       - 'tests/activity-publish.cjs'
       - '.github/workflows/activity-sync.yml'
+      - '.github/workflows/activity-notify.yml'
       - '.github/scripts/activity-sync.py'
       - '.github/scripts/activity-open-pr.sh'
       - '.github/gmail-activity/**'
