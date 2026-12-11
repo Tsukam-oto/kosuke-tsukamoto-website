@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 import re
+import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -40,9 +41,11 @@ def setting(name):
     return value
 
 
-def get_json(endpoint, params=None, body=None):
+def get_json(endpoint, params=None, body=None, revalidate=False):
     url = endpoint + ("?" + urlencode(params) if params else "")
     headers = {"Accept": "application/json", "User-Agent": "kosuke-site-activity-sync/1"}
+    if revalidate:
+        headers["Cache-Control"] = "no-cache"
     if body is not None:
         headers["Content-Type"] = "application/json"
     request = Request(url, data=json.dumps(body).encode() if body is not None else None, headers=headers)
@@ -84,7 +87,7 @@ def timestamp(value, default_zone=None):
 def youtube(resource, **params):
     result = get_json("https://www.googleapis.com/youtube/v3/" + resource, {
         **params, "key": setting("YOUTUBE_DATA_API_KEY")
-    })
+    }, revalidate=True)
     need(isinstance(result.get("items"), list), "YouTube response has no items array")
     return result
 
@@ -98,6 +101,77 @@ def youtube_channel(part, fields):
 def youtube_views(_now):
     channel = youtube_channel("statistics", "items(id,statistics(viewCount))")
     return count(channel["statistics"]["viewCount"])
+
+
+def youtube_video_evidence(history, known_ids):
+    ids = {row["id"] for row in history}
+    channel = youtube_channel("statistics", "items(id,statistics(videoCount))")
+    reported = count(channel["statistics"]["videoCount"])
+    if not known_ids <= ids or len(ids) != reported:
+        return {"publicVideos": len(ids), "channelPublicVideos": reported, "complete": False}
+    totals = {}
+    ordered = sorted(ids)
+    for offset in range(0, len(ordered), 50):
+        batch = ordered[offset:offset + 50]
+        response = youtube("videos", part="snippet,status,statistics", id=",".join(batch),
+                           fields="items(id,snippet(channelId),status(privacyStatus),statistics(viewCount))")
+        for item in response["items"]:
+            video = item["id"]
+            need(video in batch and video not in totals and item["snippet"]["channelId"] == CHANNEL
+                 and item["status"]["privacyStatus"] == "public", "YouTube public video inventory changed")
+            totals[video] = count(item["statistics"]["viewCount"])
+    if set(totals) != ids:
+        return {"publicVideos": len(totals), "channelPublicVideos": reported, "complete": False}
+    return {"publicVideos": len(ids), "channelPublicVideos": reported, "complete": True,
+            "sum": count(sum(totals.values())), "viewsByVideo": totals}
+
+
+def reconcile_youtube_views(value, lookup, history, previous, prior, now):
+    published = previous["views"]["youtube"]["views"]
+    reads = [value]
+    evidence = {}
+    for delay in (4, 8):
+        time.sleep(delay)
+        try:
+            reads.append(count(lookup(now)))
+        except (SourceError, KeyError, IndexError, TypeError, ValueError) as error:
+            evidence["retryIssue"] = str(error) if isinstance(error, SourceError) else "unexpected response field or format"
+    if len(reads) == 3 and all(new >= published for new in reads[1:]):
+        return min(reads[1:]), {"channelReads": reads, "assessment": "recovered_after_retry"}
+
+    # This comparison is evidence of a public tally revision only. Channel and
+    # per-video totals need not share the same coverage or update timing.
+    try:
+        if history is not None:
+            evidence.update(youtube_video_evidence(history.result(), {row["id"] for row in previous["youtube"]}))
+    except (SourceError, KeyError, IndexError, TypeError, ValueError) as error:
+        evidence["inventoryIssue"] = str(error) if isinstance(error, SourceError) else "unexpected response field or format"
+
+    previous_episode = prior.get("lowerEpisode", {})
+    when = now.isoformat(timespec="seconds")
+    same_baseline = previous_episode.get("published") == published
+    first = previous_episode.get("firstSeen") if same_baseline else None
+    first = first or when
+    persisted = now - timestamp(first) >= timedelta(hours=8)
+    unanimous = len(reads) == 3 and len(set(reads)) == 1
+    corroborated = unanimous and evidence.get("complete") and evidence.get("sum") == reads[0]
+    corroborated_since = None
+    if corroborated:
+        steady = same_baseline and previous_episode.get("corroboratedTotal") == reads[0]
+        corroborated_since = previous_episode.get("corroboratedSince") if steady else None
+        corroborated_since = corroborated_since or when
+    if corroborated_since and now - timestamp(corroborated_since) >= timedelta(hours=8):
+        assessment = "corroborated_public_recount"
+    elif persisted:
+        assessment = "persistent_unexplained_lower_count"
+    elif unanimous:
+        assessment = "lower_count_under_review"
+    else:
+        assessment = "inconsistent_reads_under_review"
+    episode = {"published": published, "firstSeen": first, "corroboratedSince": corroborated_since,
+               "corroboratedTotal": reads[0] if corroborated else None}
+    return None, {"channelReads": reads, "videoEvidence": evidence, "assessment": assessment,
+                  "lowerEpisode": episode, "notify": persisted}
 
 
 def uploaded_ids(playlist):
@@ -239,6 +313,16 @@ def summarize(previous, lookups, prior_status, now):
             try:
                 value = future.result()
                 coverage = {}
+                if name == "youtube_views" and value < previous["views"]["youtube"]["views"]:
+                    value, coverage = reconcile_youtube_views(value, lookups[name], futures.get("youtube_history"),
+                                                               previous, previous_source, now)
+                    if value is None:
+                        notify = coverage["notify"]
+                        status[name] = {"checkedAt": when, "lastSuccess": last_success,
+                                        "result": "failed" if notify else "held",
+                                        "reason": "YouTube returned a lower channel total; published value retained",
+                                        **coverage}
+                        continue
                 if name == "tiktok_views":
                     fingerprints = {hashlib.sha256(video.encode()).hexdigest() for video in value}
                     known = set(last_coverage.get("videoFingerprints", []))
