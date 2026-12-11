@@ -1,5 +1,4 @@
 "use strict";
-const {isDeepStrictEqual} = require("node:util");
 const {setTimeout: delay} = require("node:timers/promises");
 const PATH = "assets/site-activity.json";
 const BRANCH = /^activity-sync-\d{8}(?:-[a-z0-9-]+)?$/;
@@ -59,11 +58,12 @@ async function publish({github,context,core,appBot}) {
   const params=context.repo;
   const {data:repo}=await github.rest.repos.get(params);
   const open=await github.paginate(github.rest.pulls.list,{...params,state:"open",base:"main",per_page:100});
-  async function read(ref){
+  async function readText(ref){
     const {data}=await github.rest.repos.getContent({...params,path:PATH,ref});
     requireValid(data.type==="file"&&data.encoding==="base64","activity file unavailable");
-    return JSON.parse(Buffer.from(data.content,"base64").toString("utf8"));
+    return Buffer.from(data.content,"base64").toString("utf8");
   }
+  const read = async ref => JSON.parse(await readText(ref));
   let published = false;
   for(const row of open){
     if(!BRANCH.test(row.head.ref)||!row.title.startsWith("活動実績同期 "))continue;
@@ -101,16 +101,16 @@ async function publish({github,context,core,appBot}) {
     if (attempt > 0) await delay(8000);
     try {
       const {data:base} = await github.rest.git.getRef({...params,ref:"heads/main"});
-      const expected = await read(base.object.sha);
-      validate(expected);
+      const expected = await readText(base.object.sha);
+      validate(JSON.parse(expected));
       const path = "https://kosuke-tsukamoto-website.pages.dev/assets/site-activity.json";
       const response = await fetch(path + "?verify=" + base.object.sha, {
         cache: "no-store", signal: AbortSignal.timeout(8000)
       });
       requireValid(response.ok, "production HTTP " + response.status);
-      const live = await response.json();
-      validate(live);
-      requireValid(isDeepStrictEqual(live, expected), "production JSON differs from main " + base.object.sha);
+      const live = await response.text();
+      validate(JSON.parse(live));
+      requireValid(live === expected, "production JSON differs from main " + base.object.sha);
       core.info("Production activity JSON matches main " + base.object.sha);
       return;
     } catch (error) {

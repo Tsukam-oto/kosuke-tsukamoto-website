@@ -102,6 +102,7 @@ jobs:
         env:
           PR_AUTH: ${{ (inputs.test_app || vars.ACTIVITY_PR_AUTH == 'app') && 'app' || 'pat' }}
           APP_PR_TOKEN: ${{ steps.app-token.outputs.token }}
+          VERIFY_APP_PUBLICATION: ${{ github.event_name == 'workflow_dispatch' && inputs.test_app && inputs.publish }}
           LEGACY_PR_TOKEN: ${{ secrets.ACTIVITY_PR_TOKEN }}
         run: bash .github/scripts/activity-open-pr.sh
       - name: Report incomplete sources
