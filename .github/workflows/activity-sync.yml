@@ -110,6 +110,8 @@ jobs:
               sys.exit("Collection stopped before it could record source diagnostics.")
           status = json.loads(path.read_text())
           for name, result in status.items():
+              if result["result"] == "held":
+                  print(f"::notice title={name}::{result['reason']}; last success: {result['lastSuccess']}")
               if result["result"] == "failed":
                   print(f"::error title={name}::{result['reason']}; last success: {result['lastSuccess']}")
           sys.exit(any(result["result"] == "failed" for result in status.values()))

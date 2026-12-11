@@ -3,7 +3,7 @@
 import importlib.util
 import json
 import unittest
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from unittest.mock import patch
 
@@ -57,6 +57,70 @@ class ActivityTest(unittest.TestCase):
             self.assertEqual(sync.youtube_history(NOW), [
                 {"id": "YqVxMTh4jkU", "title": "公開動画", "publishedAt": "2026-12-10T12:00:00+00:00"},
             ])
+
+    def test_first_drop_is_held_and_other_sources_update(self):
+        original = json.loads((root / sync.DATA).read_text())
+        original["views"]["youtube"]["asOf"] = "2026-12-10"
+        baseline = original["views"]["youtube"]["views"]
+        with patch.object(sync.time, "sleep"), patch.object(sync, "youtube_video_evidence", return_value={"complete": False}):
+            updated, status = sync.summarize(original, {
+                "youtube_views": lambda _: baseline - 1,
+                "youtube_history": lambda _: original["youtube"],
+                "formspree_comments": lambda _: original["voice"]["received"] + 1,
+            }, {}, NOW)
+        self.assertEqual(updated["views"]["youtube"], original["views"]["youtube"])
+        self.assertEqual(updated["voice"]["received"], original["voice"]["received"] + 1)
+        self.assertEqual(status["youtube_views"]["result"], "held")
+        self.assertEqual(status["youtube_views"]["channelReads"], [baseline - 1] * 3)
+
+    def test_retries_accept_only_a_verified_recovery(self):
+        original = json.loads((root / sync.DATA).read_text())
+        baseline = original["views"]["youtube"]["views"]
+        for reads, expected in [([baseline - 1, baseline + 2, baseline + 4], baseline + 2),
+                                ([baseline - 1, baseline + 2, baseline - 2], baseline)]:
+            with patch.object(sync.time, "sleep"), patch.object(sync, "youtube_views", side_effect=reads) as lookup:
+                updated, _ = sync.summarize(original, {"youtube_views": lookup}, {}, NOW)
+            self.assertEqual(updated["views"]["youtube"]["views"], expected)
+            self.assertEqual(lookup.call_count, 3)
+
+    def test_notification_waits_for_persistence_and_classifies_corroboration(self):
+        original = json.loads((root / sync.DATA).read_text())
+        baseline = original["views"]["youtube"]["views"]
+        lookups = {"youtube_views": lambda _: baseline - 7, "youtube_history": lambda _: original["youtube"]}
+        with patch.object(sync.time, "sleep"), patch.object(sync, "youtube_video_evidence",
+                return_value={"complete": True, "sum": baseline - 7}):
+            _, first = sync.summarize(original, lookups, {}, NOW)
+            _, short = sync.summarize(original, lookups, first, NOW + timedelta(minutes=20))
+            updated, long = sync.summarize(original, lookups, short, NOW + timedelta(hours=10))
+        self.assertEqual(short["youtube_views"]["result"], "held")
+        self.assertEqual(long["youtube_views"]["result"], "failed")
+        self.assertEqual(long["youtube_views"]["assessment"], "corroborated_public_recount")
+        self.assertEqual(updated["views"]["youtube"], original["views"]["youtube"])
+
+    def test_new_public_upload_on_second_page_is_discovered(self):
+        original = json.loads((root / sync.DATA).read_text())
+        existing = original["youtube"][0]
+        newest = "newPublic01"
+
+        def api(resource, **params):
+            if resource == "playlistItems":
+                if not params.get("pageToken"):
+                    return {"nextPageToken": "second", "items": [{"contentDetails": {"videoId": existing["id"]}}]}
+                return {"items": [{"contentDetails": {"videoId": newest}}]}
+            return {"items": [
+                {"id": row["id"], "snippet": {"channelId": sync.CHANNEL, "title": row["title"],
+                 "publishedAt": row["publishedAt"], "liveBroadcastContent": "none"},
+                 "status": {"privacyStatus": "public", "uploadStatus": "processed"}}
+                for row in [existing, {"id": newest, "title": "新しい公開動画",
+                                      "publishedAt": "2026-12-10T23:45:00+00:00"}]
+            ]}
+
+        with patch.object(sync, "youtube_channel", return_value={
+            "contentDetails": {"relatedPlaylists": {"uploads": "test"}}
+        }), patch.object(sync, "youtube", side_effect=api):
+            updated, _ = sync.summarize(original, {"youtube_history": sync.youtube_history}, {}, NOW)
+        self.assertEqual(updated["youtube"][0]["id"], newest)
+        self.assertEqual(len(updated["youtube"]), len(original["youtube"]) + 1)
 
     def test_tiktok_rejects_partial_or_conflicting_rows(self):
         video = "7710628494539181320"

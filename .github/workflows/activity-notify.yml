@@ -7,6 +7,7 @@ on:
 
 permissions:
   issues: write
+  actions: read
 
 concurrency:
   group: activity-alert-${{ github.event.workflow_run.workflow_id }}
@@ -18,12 +19,28 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 3
     steps:
+      - name: Read the source statuses before closing an incident
+        if: github.event.workflow_run.name == 'Collect official site activity' && github.event.workflow_run.conclusion == 'success'
+        uses: actions/download-artifact@v4
+        with:
+          name: site-activity-source-status
+          path: ${{ runner.temp }}/activity-recovery
+          github-token: ${{ github.token }}
+          run-id: ${{ github.event.workflow_run.id }}
       - uses: actions/github-script@v7
         with:
           script: |
             const run = context.payload.workflow_run;
             const params = context.repo;
-            const title = run.name === 'Collect official site activity'
+            const collecting = run.name === 'Collect official site activity';
+            if (collecting && run.conclusion === 'success') {
+              const {readFileSync} = require('node:fs');
+              const {join} = require('node:path');
+              const status = JSON.parse(readFileSync(join(process.env.RUNNER_TEMP, 'activity-recovery', 'status.json'), 'utf8'));
+              if (!['youtube_history', 'youtube_views', 'tiktok_views', 'formspree_comments']
+                .every(source => status[source]?.result === 'ok')) return;
+            }
+            const title = collecting
               ? '公式サイト｜活動実績の取得・同期に失敗'
               : '公式サイト｜活動実績の公開確認に失敗';
             const marker = '<!-- official-site-activity-alert -->';
