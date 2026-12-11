@@ -3,8 +3,19 @@ set -euo pipefail
 
 path=assets/site-activity.json
 if git diff --quiet -- "$path"; then
-  echo "No verified activity change."
-  exit 0
+  if [[ "${VERIFY_APP_PUBLICATION:-false}" != true ]]; then
+    echo "No verified activity change."
+    exit 0
+  fi
+  jq -e 'all(.[]; .result == "ok")' "$RUNNER_TEMP/activity-current/status.json" >/dev/null
+  formatted="$RUNNER_TEMP/activity-publication-proof.json"
+  jq --indent 4 . "$path" > "$formatted"
+  if cmp -s "$path" "$formatted"; then
+    jq --indent 2 . "$path" > "$formatted"
+  fi
+  diff -q <(jq -cS . "$path") <(jq -cS . "$formatted")
+  mv "$formatted" "$path"
+  echo "Testing App publication with JSON formatting only."
 fi
 
 case "$PR_AUTH" in
