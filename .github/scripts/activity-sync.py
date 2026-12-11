@@ -41,9 +41,11 @@ def setting(name):
     return value
 
 
-def get_json(endpoint, params=None, body=None):
+def get_json(endpoint, params=None, body=None, revalidate=False):
     url = endpoint + ("?" + urlencode(params) if params else "")
     headers = {"Accept": "application/json", "User-Agent": "kosuke-site-activity-sync/1"}
+    if revalidate:
+        headers["Cache-Control"] = "no-cache"
     if body is not None:
         headers["Content-Type"] = "application/json"
     request = Request(url, data=json.dumps(body).encode() if body is not None else None, headers=headers)
@@ -85,7 +87,7 @@ def timestamp(value, default_zone=None):
 def youtube(resource, **params):
     result = get_json("https://www.googleapis.com/youtube/v3/" + resource, {
         **params, "key": setting("YOUTUBE_DATA_API_KEY")
-    })
+    }, revalidate=True)
     need(isinstance(result.get("items"), list), "YouTube response has no items array")
     return result
 
@@ -153,7 +155,12 @@ def reconcile_youtube_views(value, lookup, history, previous, prior, now):
     persisted = now - timestamp(first) >= timedelta(hours=8)
     unanimous = len(reads) == 3 and len(set(reads)) == 1
     corroborated = unanimous and evidence.get("complete") and evidence.get("sum") == reads[0]
-    if persisted and corroborated and previous_episode.get("corroboratedTotal") == reads[0]:
+    corroborated_since = None
+    if corroborated:
+        steady = same_baseline and previous_episode.get("corroboratedTotal") == reads[0]
+        corroborated_since = previous_episode.get("corroboratedSince") if steady else None
+        corroborated_since = corroborated_since or when
+    if corroborated_since and now - timestamp(corroborated_since) >= timedelta(hours=8):
         assessment = "corroborated_public_recount"
     elif persisted:
         assessment = "persistent_unexplained_lower_count"
@@ -161,7 +168,7 @@ def reconcile_youtube_views(value, lookup, history, previous, prior, now):
         assessment = "lower_count_under_review"
     else:
         assessment = "inconsistent_reads_under_review"
-    episode = {"published": published, "firstSeen": first,
+    episode = {"published": published, "firstSeen": first, "corroboratedSince": corroborated_since,
                "corroboratedTotal": reads[0] if corroborated else None}
     return None, {"channelReads": reads, "videoEvidence": evidence, "assessment": assessment,
                   "lowerEpisode": episode, "notify": persisted}
