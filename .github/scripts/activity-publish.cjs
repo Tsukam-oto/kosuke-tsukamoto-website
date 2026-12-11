@@ -41,9 +41,11 @@ function validateTransition(previous,next,now=Date.now()) {
     requireValid(next.views[source].views>=previous.views[source].views && next.views[source].asOf>=previous.views[source].asOf,"views rollback");
   }
 }
-function eligible(pr,repo) {
+function eligible(pr,repo,appBot) {
+  const owner = pr.user?.id === repo.owner.id;
+  const app = Boolean(appBot) && pr.user?.type === "Bot" && pr.user.login === appBot;
   return !pr.draft && pr.state==="open" && pr.base.ref==="main" &&
-    pr.user?.id===repo.owner.id &&
+    (owner || app) &&
     pr.head.repo?.full_name.toLowerCase()===repo.full_name.toLowerCase() &&
     BRANCH.test(pr.head.ref) && pr.title.startsWith("活動実績同期 ") &&
     pr.changed_files===1;
@@ -53,7 +55,7 @@ function successfulRun(run,pr,repo) {
     run.event==="pull_request" && run.name==="First Single Browser QA" &&
     run.status==="completed" && run.conclusion==="success";
 }
-async function publish({github,context,core}) {
+async function publish({github,context,core,appBot}) {
   const params=context.repo;
   const {data:repo}=await github.rest.repos.get(params);
   const open=await github.paginate(github.rest.pulls.list,{...params,state:"open",base:"main",per_page:100});
@@ -68,7 +70,7 @@ async function publish({github,context,core}) {
     const number=row.number;
     try{
       const {data:pr}=await github.rest.pulls.get({...params,pull_number:number});
-      if(!eligible(pr,repo)){core.warning("PR #"+number+": outside activity-only contract");continue;}
+      if(!eligible(pr,repo,appBot)){core.warning("PR #"+number+": outside activity-only contract");continue;}
       const {data:files}=await github.rest.pulls.listFiles({...params,pull_number:number,per_page:100});
       if(files.length!==1||files[0].filename!==PATH||files[0].status!=="modified"){core.warning("PR #"+number+": not JSON-only");continue;}
       const {data:history}=await github.rest.actions.listWorkflowRuns({...params,workflow_id:"first-single-ui.yml",head_sha:pr.head.sha,event:"pull_request",per_page:10});
@@ -87,7 +89,11 @@ async function publish({github,context,core}) {
       requireValid(merged.merged===true,"merge rejected");
       published = true;
       core.info("PR #"+number+": merged "+merged.sha);
-    }catch(error){core.warning("PR #"+number+": "+(error.status?"GitHub HTTP "+error.status:error.message));}
+    }catch(error){
+      const message = "PR #"+number+": "+(error.status?"GitHub HTTP "+error.status:error.message);
+      if ([401, 403].includes(error.status)) core.setFailed(message);
+      else core.warning(message);
+    }
   }
   const attempts = published ? 15 : 1;
   let productionError;
