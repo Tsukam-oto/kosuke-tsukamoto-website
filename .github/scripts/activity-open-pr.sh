@@ -3,38 +3,11 @@ set -euo pipefail
 
 path=assets/site-activity.json
 if git diff --quiet -- "$path"; then
-  if [[ "${VERIFY_APP_PUBLICATION:-false}" != true ]]; then
-    echo "No verified activity change."
-    exit 0
-  fi
-  jq -e 'all(.[]; .result == "ok")' "$RUNNER_TEMP/activity-current/status.json" >/dev/null
-  formatted="$RUNNER_TEMP/activity-publication-proof.json"
-  jq --indent 4 . "$path" > "$formatted"
-  if cmp -s "$path" "$formatted"; then
-    jq --indent 2 . "$path" > "$formatted"
-  fi
-  diff -q <(jq -cS . "$path") <(jq -cS . "$formatted")
-  mv "$formatted" "$path"
-  echo "Testing App publication with JSON formatting only."
+  echo "No verified activity change."
+  exit 0
 fi
 
-case "$PR_AUTH" in
-  app)
-    export GH_TOKEN="${APP_PR_TOKEN:?GitHub App installation token unavailable}"
-    ;;
-  pat)
-    export GH_TOKEN="${LEGACY_PR_TOKEN:?Missing Actions secret ACTIVITY_PR_TOKEN}"
-    if [[ "$(gh api user --jq .login)" != "${GITHUB_REPOSITORY%%/*}" ]]; then
-      echo "::error::ACTIVITY_PR_TOKEN must belong to the repository owner."
-      exit 1
-    fi
-    ;;
-  *)
-    echo "::error::Unknown activity publication authentication mode."
-    exit 1
-    ;;
-esac
-unset APP_PR_TOKEN LEGACY_PR_TOKEN
+: "${GH_TOKEN:?GitHub App installation token unavailable}"
 
 existing="$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&base=main&per_page=100" \
   --jq '.[] | select((.head.ref | startswith("activity-sync-")) and (.title | startswith("活動実績同期 "))) | .number')"

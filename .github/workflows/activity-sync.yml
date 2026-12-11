@@ -8,10 +8,6 @@ on:
         description: Open a data-only PR when verified data change
         type: boolean
         default: false
-      test_app:
-        description: Use the GitHub App for this run before switching the schedule
-        type: boolean
-        default: false
 
 permissions:
   contents: read
@@ -72,7 +68,7 @@ jobs:
           validateTransition(before, JSON.parse(readFileSync(path, 'utf8')));
           NODE
       - name: Issue a short-lived repository token
-        if: inputs.test_app || (vars.ACTIVITY_PR_AUTH == 'app' && vars.ACTIVITY_SYNC_ENABLED == 'true' && (github.event_name == 'schedule' || inputs.publish))
+        if: vars.ACTIVITY_SYNC_ENABLED == 'true'
         id: app-token
         uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
         with:
@@ -100,10 +96,7 @@ jobs:
       - name: Create a data-only PR and trigger existing PR CI
         if: vars.ACTIVITY_SYNC_ENABLED == 'true' && (github.event_name == 'schedule' || inputs.publish)
         env:
-          PR_AUTH: ${{ (inputs.test_app || vars.ACTIVITY_PR_AUTH == 'app') && 'app' || 'pat' }}
-          APP_PR_TOKEN: ${{ steps.app-token.outputs.token }}
-          VERIFY_APP_PUBLICATION: ${{ github.event_name == 'workflow_dispatch' && inputs.test_app && inputs.publish }}
-          LEGACY_PR_TOKEN: ${{ secrets.ACTIVITY_PR_TOKEN }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
         run: bash .github/scripts/activity-open-pr.sh
       - name: Report incomplete sources
         if: always()
