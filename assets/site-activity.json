@@ -2,6 +2,11 @@
   "schema": 1,
   "youtube": [
     {
+      "id": "J3HpMBqQKaY",
+      "title": "束元康介「あなたと」｜PIANO SESSION 25分【勉強・作業用BGM】",
+      "publishedAt": "2026-12-12T09:00:26+00:00"
+    },
+    {
       "id": "AV__8hNVWFE",
       "title": "束元康介「これからも」｜Lyric Clip 02",
       "publishedAt": "2026-12-11T09:00:16+00:00"
@@ -39,17 +44,17 @@
   ],
   "voice": {
     "received": 13,
-    "asOf": "2026-12-12",
+    "asOf": "2026-12-13",
     "basis": "verified-mail-notifications"
   },
   "views": {
     "youtube": {
-      "views": 1565,
-      "asOf": "2026-12-12"
+      "views": 1753,
+      "asOf": "2026-12-13"
     },
     "tiktok": {
-      "views": 3751,
-      "asOf": "2026-12-12"
+      "views": 4023,
+      "asOf": "2026-12-13"
     }
   }
 }
