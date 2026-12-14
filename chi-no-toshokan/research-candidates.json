@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastRunAt": "2026-12-10T18:21:15+00:00",
+  "lastRunAt": "2026-12-14T19:25:21+00:00",
   "editorialPolicy": "これは検索APIから得た候補資料と書誌情報です。本文・研究結果・原典の該当箇所は未照合です。記事の根拠として承認していません。",
   "automation": {
     "frequency": "週2回（GitHub Actions）",
@@ -8,42 +8,56 @@
   },
   "runSummary": {
     "topicsSearched": [
-      "care",
-      "habit-formation",
-      "bronze-collapse",
-      "oral-epic",
-      "microbiome",
-      "city",
-      "bachcello",
-      "music-emotion"
+      "memory",
+      "adler",
+      "ancient-writing",
+      "odyssey-xenia",
+      "roman-concrete",
+      "exoplanets",
+      "notation",
+      "temperament"
     ],
-    "providerCallsSucceeded": 18,
-    "errors": []
+    "providerCallsSucceeded": 15,
+    "errors": [
+      {
+        "source": "MusicBrainz",
+        "topicId": "beethoven5",
+        "errorType": "HTTPError",
+        "httpStatus": 503
+      },
+      {
+        "source": "MusicBrainz",
+        "topicId": "ravelbolero",
+        "errorType": "HTTPError",
+        "httpStatus": 503
+      }
+    ]
   },
   "items": [
     {
-      "id": "openalex:W2949233698",
+      "id": "openalex:W7233684160",
       "kind": "research-metadata",
-      "title": "Therapeutic Processes in Equine Assisted Psychotherapy: An exploratory qualitative study",
-      "url": "https://openalex.org/W2949233698",
-      "area": "心理・臨床",
+      "title": "Developing and Characterizing Self-Healing Concrete for Bridge Decks",
+      "url": "https://openalex.org/W7233684160",
+      "area": "科学・社会",
       "topicIds": [
-        "care"
+        "roman-concrete"
       ],
       "providers": [
         "OpenAlex"
       ],
       "reviewStatus": "未照合",
       "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2017,
+      "year": 2025,
       "authors": [
-        "Anna Nina Lee"
+        "Srishti Banerji",
+        "Massoumeh Nazari"
       ],
-      "publication": "eScholarship (California Digital Library)",
-      "recordType": "dissertation",
+      "publication": "ROSA P",
+      "recordType": "report",
       "doi": "",
-      "firstSeen": "2026-11-05T10:59:54+00:00",
-      "lastSeen": "2026-12-10T18:21:15+00:00"
+      "firstSeen": "2026-11-23T12:52:55+00:00",
+      "lastSeen": "2026-12-14T19:25:21+00:00"
     },
     {
       "id": "met:247308",
@@ -67,6 +81,959 @@
       "imageRights": "Met Open Access / CC0",
       "note": "画像の公開範囲は公式APIのisPublicDomainフラグを確認して判断しました。",
       "firstSeen": "2026-11-04T10:07:48+00:00",
+      "lastSeen": "2026-12-14T19:25:21+00:00"
+    },
+    {
+      "id": "doi:10.5703/1288284317973",
+      "kind": "research-metadata",
+      "title": "Activation of self-healing in pozzolanic natural hydraulic lime-based self-compacting concrete under cyclic compression",
+      "url": "https://doi.org/10.5703/1288284317973",
+      "area": "科学・社会",
+      "topicIds": [
+        "roman-concrete"
+      ],
+      "providers": [
+        "Crossref"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": null,
+      "authors": [
+        "Ángel De La Rosa",
+        "Gonzalo Ruiz"
+      ],
+      "publication": "Proceedings of the C3 Symposium 2025",
+      "recordType": "proceedings-article",
+      "doi": "10.5703/1288284317973",
+      "firstSeen": "2026-11-04T10:13:01+00:00",
+      "lastSeen": "2026-12-14T19:25:21+00:00"
+    },
+    {
+      "id": "doi:10.5406/j.ctvpj7j1r.17",
+      "kind": "research-metadata",
+      "title": "Twelve-Step Equal Temperament",
+      "url": "https://doi.org/10.5406/j.ctvpj7j1r.17",
+      "area": "音楽",
+      "topicIds": [
+        "temperament"
+      ],
+      "providers": [
+        "Crossref"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2019,
+      "authors": [],
+      "publication": "The Arithmetic of Listening",
+      "recordType": "book-chapter",
+      "doi": "10.5406/j.ctvpj7j1r.17",
+      "firstSeen": "2026-11-04T10:07:48+00:00",
+      "lastSeen": "2026-12-14T19:25:21+00:00"
+    },
+    {
+      "id": "doi:10.47743/saa-2013-19-9",
+      "kind": "research-metadata",
+      "title": "Greeks, Phoenicians and the alphabet",
+      "url": "https://doi.org/10.47743/saa-2013-19-9",
+      "area": "神話・歴史",
+      "topicIds": [
+        "ancient-writing"
+      ],
+      "providers": [
+        "OpenAlex"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2013,
+      "authors": [
+        "Iulia PETRARIU"
+      ],
+      "publication": "STUDIA ANTIQUA ET ARCHAEOLOGICA",
+      "recordType": "article",
+      "doi": "10.47743/saa-2013-19-9",
+      "firstSeen": "2026-11-09T11:38:41+00:00",
+      "lastSeen": "2026-12-14T19:25:21+00:00"
+    },
+    {
+      "id": "doi:10.4324/9781315820262-8",
+      "kind": "research-metadata",
+      "title": "Adlerian family counselling and family psychotherapy",
+      "url": "https://doi.org/10.4324/9781315820262-8",
+      "area": "心理・臨床",
+      "topicIds": [
+        "adler"
+      ],
+      "providers": [
+        "Crossref"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2014,
+      "authors": [],
+      "publication": "Adlerian Psychotherapy",
+      "recordType": "book-chapter",
+      "doi": "10.4324/9781315820262-8",
+      "firstSeen": "2026-11-04T10:07:48+00:00",
+      "lastSeen": "2026-12-14T19:25:21+00:00"
+    },
+    {
+      "id": "doi:10.4324/9781315820262-7",
+      "kind": "research-metadata",
+      "title": "Adlerian counselling and psychotherapy today",
+      "url": "https://doi.org/10.4324/9781315820262-7",
+      "area": "心理・臨床",
+      "topicIds": [
+        "adler"
+      ],
+      "providers": [
+        "Crossref"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2014,
+      "authors": [],
+      "publication": "Adlerian Psychotherapy",
+      "recordType": "book-chapter",
+      "doi": "10.4324/9781315820262-7",
+      "firstSeen": "2026-11-04T10:07:48+00:00",
+      "lastSeen": "2026-12-14T19:25:21+00:00"
+    },
+    {
+      "id": "doi:10.4324/9781315820262-6",
+      "kind": "research-metadata",
+      "title": "Classical Adlerian Psychology",
+      "url": "https://doi.org/10.4324/9781315820262-6",
+      "area": "心理・臨床",
+      "topicIds": [
+        "adler"
+      ],
+      "providers": [
+        "Crossref"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2014,
+      "authors": [],
+      "publication": "Adlerian Psychotherapy",
+      "recordType": "book-chapter",
+      "doi": "10.4324/9781315820262-6",
+      "firstSeen": "2026-11-04T10:07:48+00:00",
+      "lastSeen": "2026-12-14T19:25:21+00:00"
+    },
+    {
+      "id": "doi:10.3840/003269",
+      "kind": "research-metadata",
+      "title": "Pythagorean, Meantone, and Equal Temperament Musical Scales",
+      "url": "https://doi.org/10.3840/003269",
+      "area": "音楽",
+      "topicIds": [
+        "temperament"
+      ],
+      "providers": [
+        "Crossref"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2008,
+      "authors": [],
+      "publication": "Wolfram Demonstrations Project",
+      "recordType": "dataset",
+      "doi": "10.3840/003269",
+      "firstSeen": "2026-11-04T10:07:48+00:00",
+      "lastSeen": "2026-12-14T19:25:21+00:00"
+    },
+    {
+      "id": "doi:10.3389/fphar.2026.1944369",
+      "kind": "research-metadata",
+      "title": "GABA&lt;sub&gt;B&lt;/sub&gt; receptor modulation during drug-memory reconsolidation: current evidence and translational priorities for relapse prevention.",
+      "url": "https://doi.org/10.3389/fphar.2026.1944369",
+      "area": "心理・臨床",
+      "topicIds": [
+        "memory"
+      ],
+      "providers": [
+        "Europe PMC"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2026,
+      "authors": [
+        "Sun K, Deng L, Li T, Huang W, Lin W."
+      ],
+      "publication": "Frontiers in pharmacology",
+      "recordType": "indexed-publication",
+      "doi": "10.3389/fphar.2026.1944369",
+      "pmid": "42846061",
+      "publicationTypes": [
+        "review-article",
+        "Review",
+        "Journal Article"
+      ],
+      "abstractAvailable": true,
+      "note": "公開索引の書誌・文献種別です。抄録・本文の結論と妥当性は未照合です。",
+      "firstSeen": "2026-12-14T19:25:21+00:00",
+      "lastSeen": "2026-12-14T19:25:21+00:00"
+    },
+    {
+      "id": "doi:10.32872/cpe.12515",
+      "kind": "research-metadata",
+      "title": "The History of Clinical Psychology in Greece: A Brief Review - Legal Deficiencies, Practical Dimensions and Challenges for the Future.",
+      "url": "https://doi.org/10.32872/cpe.12515",
+      "area": "心理・臨床",
+      "topicIds": [
+        "adler"
+      ],
+      "providers": [
+        "Europe PMC"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2024,
+      "authors": [
+        "Flora K."
+      ],
+      "publication": "Clinical psychology in Europe",
+      "recordType": "indexed-publication",
+      "doi": "10.32872/cpe.12515",
+      "pmid": "40177607",
+      "publicationTypes": [
+        "other",
+        "Journal Article"
+      ],
+      "abstractAvailable": true,
+      "note": "公開索引の書誌・文献種別です。抄録・本文の結論と妥当性は未照合です。",
+      "firstSeen": "2026-11-04T10:34:34+00:00",
+      "lastSeen": "2026-12-14T19:25:21+00:00"
+    },
+    {
+      "id": "doi:10.30958/ajt.12-4-1",
+      "kind": "research-metadata",
+      "title": "Resonant Connections: The Stroke Rods of Badia Tedalda and the Musical Legacy of Guido d’Arezzo",
+      "url": "https://doi.org/10.30958/ajt.12-4-1",
+      "area": "音楽",
+      "topicIds": [
+        "notation"
+      ],
+      "providers": [
+        "OpenAlex"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2026,
+      "authors": [
+        "Mark Konewko"
+      ],
+      "publication": "Athens Journal of Tourism",
+      "recordType": "article",
+      "doi": "10.30958/ajt.12-4-1",
+      "firstSeen": "2026-11-04T10:07:48+00:00",
+      "lastSeen": "2026-12-14T19:25:21+00:00"
+    },
+    {
+      "id": "doi:10.2307/3356776",
+      "kind": "research-metadata",
+      "title": "Easy Rule for Tuning Organs and Harmoniums in Equal Temperament",
+      "url": "https://doi.org/10.2307/3356776",
+      "area": "音楽",
+      "topicIds": [
+        "temperament"
+      ],
+      "providers": [
+        "Crossref"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 1879,
+      "authors": [
+        "Alexander J. Ellis"
+      ],
+      "publication": "The Musical Times and Singing Class Circular",
+      "recordType": "journal-article",
+      "doi": "10.2307/3356776",
+      "firstSeen": "2026-11-04T10:07:48+00:00",
+      "lastSeen": "2026-12-14T19:25:21+00:00"
+    },
+    {
+      "id": "doi:10.17758/uruae23.ua0524404",
+      "kind": "research-metadata",
+      "title": "Guido d-Arezzo-s Musical Notation and Their Significance in the Development of Musical Pedagogy through Interactive Digital Technologies in the Digital Age",
+      "url": "https://doi.org/10.17758/uruae23.ua0524404",
+      "area": "音楽",
+      "topicIds": [
+        "notation"
+      ],
+      "providers": [
+        "Crossref"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2024,
+      "authors": [],
+      "publication": "International Conference Proceedings IASET-24, WCBES-24, IABW2M-24, IEMSSH-24 &amp; IMESH-24 May 13-15, 2024 Istanbul (Turkiye)",
+      "recordType": "proceedings-article",
+      "doi": "10.17758/uruae23.ua0524404",
+      "firstSeen": "2026-11-04T10:07:48+00:00",
+      "lastSeen": "2026-12-14T19:25:21+00:00"
+    },
+    {
+      "id": "doi:10.1680/macr.2007.59.2.97",
+      "kind": "research-metadata",
+      "title": "Development of high-volume low-lime and high-lime fly-ash-incorporated self-consolidating concrete",
+      "url": "https://doi.org/10.1680/macr.2007.59.2.97",
+      "area": "科学・社会",
+      "topicIds": [
+        "roman-concrete"
+      ],
+      "providers": [
+        "Crossref"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2007,
+      "authors": [
+        "M. Şahmaran",
+        "Ö. Yaman",
+        "M. Tokyay"
+      ],
+      "publication": "Magazine of Concrete Research",
+      "recordType": "journal-article",
+      "doi": "10.1680/macr.2007.59.2.97",
+      "firstSeen": "2026-11-04T10:13:01+00:00",
+      "lastSeen": "2026-12-14T19:25:21+00:00"
+    },
+    {
+      "id": "doi:10.15385/jmo.2012.3.1.4",
+      "kind": "research-metadata",
+      "title": "Guido of Arezzo and His Influence on Music Learning",
+      "url": "https://doi.org/10.15385/jmo.2012.3.1.4",
+      "area": "音楽",
+      "topicIds": [
+        "notation"
+      ],
+      "providers": [
+        "Crossref",
+        "OpenAlex"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2012,
+      "authors": [
+        "Anna Reisenweaver"
+      ],
+      "publication": "Musical Offerings",
+      "recordType": "article",
+      "doi": "10.15385/jmo.2012.3.1.4",
+      "firstSeen": "2026-11-04T10:07:48+00:00",
+      "lastSeen": "2026-12-14T19:25:21+00:00"
+    },
+    {
+      "id": "doi:10.1515/9780520380547",
+      "kind": "research-metadata",
+      "title": "Societies in Transition in Early Greece: An Archaeological History",
+      "url": "https://doi.org/10.1515/9780520380547",
+      "area": "神話・歴史",
+      "topicIds": [
+        "ancient-writing"
+      ],
+      "providers": [
+        "OpenAlex"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2021,
+      "authors": [
+        "Alex R. Knodell"
+      ],
+      "publication": "University of California Press eBooks",
+      "recordType": "book",
+      "doi": "10.1515/9780520380547",
+      "firstSeen": "2026-11-26T12:41:17+00:00",
+      "lastSeen": "2026-12-14T19:25:21+00:00"
+    },
+    {
+      "id": "doi:10.11648/j.history.20251301.16",
+      "kind": "research-metadata",
+      "title": "Alphabet: From Linear B to the Greek 27-Letter Alphanumeric System and the Phoenician Abjad",
+      "url": "https://doi.org/10.11648/j.history.20251301.16",
+      "area": "神話・歴史",
+      "topicIds": [
+        "ancient-writing"
+      ],
+      "providers": [
+        "Crossref"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2025,
+      "authors": [
+        "Pliakos Ap"
+      ],
+      "publication": "History Research",
+      "recordType": "journal-article",
+      "doi": "10.11648/j.history.20251301.16",
+      "firstSeen": "2026-11-09T11:38:41+00:00",
+      "lastSeen": "2026-12-14T19:25:21+00:00"
+    },
+    {
+      "id": "doi:10.1126/sciadv.add1602",
+      "kind": "research-metadata",
+      "title": "Hot mixing: Mechanistic insights into the durability of ancient Roman concrete",
+      "url": "https://doi.org/10.1126/sciadv.add1602",
+      "area": "科学・社会",
+      "topicIds": [
+        "roman-concrete"
+      ],
+      "providers": [
+        "OpenAlex"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2023,
+      "authors": [
+        "Linda M. Seymour",
+        "Janille Maria Maragh",
+        "Paolo Sabatini"
+      ],
+      "publication": "Science Advances",
+      "recordType": "article",
+      "doi": "10.1126/sciadv.add1602",
+      "firstSeen": "2026-11-04T10:13:01+00:00",
+      "lastSeen": "2026-12-14T19:25:21+00:00"
+    },
+    {
+      "id": "doi:10.1097/md.0000000000041315",
+      "kind": "research-metadata",
+      "title": "Effectiveness of psychotherapy for Hwa-Byung: A systematic review of interventional studies.",
+      "url": "https://doi.org/10.1097/md.0000000000041315",
+      "area": "心理・臨床",
+      "topicIds": [
+        "adler"
+      ],
+      "providers": [
+        "Europe PMC"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2025,
+      "authors": [
+        "Kwon CY, Lee B."
+      ],
+      "publication": "Medicine",
+      "recordType": "indexed-publication",
+      "doi": "10.1097/md.0000000000041315",
+      "pmid": "39928831",
+      "publicationTypes": [
+        "research-article",
+        "Systematic Review",
+        "Journal Article"
+      ],
+      "abstractAvailable": true,
+      "note": "公開索引の書誌・文献種別です。抄録・本文の結論と妥当性は未照合です。",
+      "firstSeen": "2026-11-04T10:34:34+00:00",
+      "lastSeen": "2026-12-14T19:25:21+00:00"
+    },
+    {
+      "id": "doi:10.1093/oso/9780198844914.002.0008",
+      "kind": "research-metadata",
+      "title": "The Greek alphabet",
+      "url": "https://doi.org/10.1093/oso/9780198844914.002.0008",
+      "area": "神話・歴史",
+      "topicIds": [
+        "ancient-writing"
+      ],
+      "providers": [
+        "Crossref"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2022,
+      "authors": [],
+      "publication": "The Oxford Linear Algebra for Scientists",
+      "recordType": "other",
+      "doi": "10.1093/oso/9780198844914.002.0008",
+      "firstSeen": "2026-11-09T11:38:41+00:00",
+      "lastSeen": "2026-12-14T19:25:21+00:00"
+    },
+    {
+      "id": "doi:10.1093/oseo/instance.00280596",
+      "kind": "research-metadata",
+      "title": "Odyssey",
+      "url": "https://doi.org/10.1093/oseo/instance.00280596",
+      "area": "神話・歴史",
+      "topicIds": [
+        "odyssey-xenia"
+      ],
+      "providers": [
+        "Crossref"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 1980,
+      "authors": [
+        "Homer"
+      ],
+      "publication": "Oxford World's Classics: Homer: The Odyssey",
+      "recordType": "book-chapter",
+      "doi": "10.1093/oseo/instance.00280596",
+      "firstSeen": "2026-11-04T10:07:48+00:00",
+      "lastSeen": "2026-12-14T19:25:21+00:00"
+    },
+    {
+      "id": "doi:10.1093/oseo/instance.00280567",
+      "kind": "research-metadata",
+      "title": "Odyssey",
+      "url": "https://doi.org/10.1093/oseo/instance.00280567",
+      "area": "神話・歴史",
+      "topicIds": [
+        "odyssey-xenia"
+      ],
+      "providers": [
+        "Crossref"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2018,
+      "authors": [
+        "Homer"
+      ],
+      "publication": "Oxford World's Classics: Homer: The Odyssey",
+      "recordType": "book-chapter",
+      "doi": "10.1093/oseo/instance.00280567",
+      "firstSeen": "2026-11-04T10:07:48+00:00",
+      "lastSeen": "2026-12-14T19:25:21+00:00"
+    },
+    {
+      "id": "doi:10.1093/oseo/instance.00280463",
+      "kind": "research-metadata",
+      "title": "Odyssey",
+      "url": "https://doi.org/10.1093/oseo/instance.00280463",
+      "area": "神話・歴史",
+      "topicIds": [
+        "odyssey-xenia"
+      ],
+      "providers": [
+        "Crossref"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2018,
+      "authors": [
+        "Homer"
+      ],
+      "publication": "Homer: Odyssey, Book 1",
+      "recordType": "book-chapter",
+      "doi": "10.1093/oseo/instance.00280463",
+      "firstSeen": "2026-11-04T10:07:48+00:00",
+      "lastSeen": "2026-12-14T19:25:21+00:00"
+    },
+    {
+      "id": "doi:10.1093/gmo/9781561592630.article.11968",
+      "kind": "research-metadata",
+      "title": "Guido of Arezzo",
+      "url": "https://doi.org/10.1093/gmo/9781561592630.article.11968",
+      "area": "音楽",
+      "topicIds": [
+        "notation"
+      ],
+      "providers": [
+        "Crossref"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2001,
+      "authors": [
+        "Claude V. Palisca"
+      ],
+      "publication": "Oxford Music Online",
+      "recordType": "reference-entry",
+      "doi": "10.1093/gmo/9781561592630.article.11968",
+      "firstSeen": "2026-11-04T10:07:48+00:00",
+      "lastSeen": "2026-12-14T19:25:21+00:00"
+    },
+    {
+      "id": "doi:10.1038/s41578-023-00539-z",
+      "kind": "research-metadata",
+      "title": "Self-healing Roman concrete",
+      "url": "https://doi.org/10.1038/s41578-023-00539-z",
+      "area": "科学・社会",
+      "topicIds": [
+        "roman-concrete"
+      ],
+      "providers": [
+        "Crossref"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2023,
+      "authors": [
+        "Charlotte Allard"
+      ],
+      "publication": "Nature Reviews Materials",
+      "recordType": "journal-article",
+      "doi": "10.1038/s41578-023-00539-z",
+      "firstSeen": "2026-11-04T10:13:01+00:00",
+      "lastSeen": "2026-12-14T19:25:21+00:00"
+    },
+    {
+      "id": "doi:10.1038/s41550-020-01210-1",
+      "kind": "research-metadata",
+      "title": "Earth as a transit exoplanet",
+      "url": "https://doi.org/10.1038/s41550-020-01210-1",
+      "area": "科学・社会",
+      "topicIds": [
+        "exoplanets"
+      ],
+      "providers": [
+        "Crossref"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2020,
+      "authors": [
+        "May Chiao"
+      ],
+      "publication": "Nature Astronomy",
+      "recordType": "journal-article",
+      "doi": "10.1038/s41550-020-01210-1",
+      "firstSeen": "2026-11-04T10:13:01+00:00",
+      "lastSeen": "2026-12-14T19:25:21+00:00"
+    },
+    {
+      "id": "doi:10.1017/cbo9780511552700.006",
+      "kind": "research-metadata",
+      "title": "Argument from the history of writing: How writing worked before the Greek alphabet",
+      "url": "https://doi.org/10.1017/cbo9780511552700.006",
+      "area": "神話・歴史",
+      "topicIds": [
+        "ancient-writing"
+      ],
+      "providers": [
+        "Crossref"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 1991,
+      "authors": [],
+      "publication": "Homer and the Origin of the Greek Alphabet",
+      "recordType": "book-chapter",
+      "doi": "10.1017/cbo9780511552700.006",
+      "firstSeen": "2026-11-09T11:38:41+00:00",
+      "lastSeen": "2026-12-14T19:25:21+00:00"
+    },
+    {
+      "id": "doi:10.1016/j.ynstr.2019.100194",
+      "kind": "research-metadata",
+      "title": "Pharmacological interventions during the process of reconsolidation of aversive memories: A systematic review",
+      "url": "https://doi.org/10.1016/j.ynstr.2019.100194",
+      "area": "心理・臨床",
+      "topicIds": [
+        "memory"
+      ],
+      "providers": [
+        "OpenAlex"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2019,
+      "authors": [
+        "Lívia Maria Bolsoni",
+        "Antônio Waldo Zuardi"
+      ],
+      "publication": "Neurobiology of Stress",
+      "recordType": "review",
+      "doi": "10.1016/j.ynstr.2019.100194",
+      "firstSeen": "2026-11-09T11:38:41+00:00",
+      "lastSeen": "2026-12-14T19:25:21+00:00"
+    },
+    {
+      "id": "doi:10.1016/j.tics.2017.04.006",
+      "kind": "research-metadata",
+      "title": "An Update on Memory Reconsolidation Updating",
+      "url": "https://doi.org/10.1016/j.tics.2017.04.006",
+      "area": "心理・臨床",
+      "topicIds": [
+        "memory"
+      ],
+      "providers": [
+        "OpenAlex"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2017,
+      "authors": [
+        "Jonathan L. C. Lee",
+        "Karim Nader",
+        "Daniela Schiller"
+      ],
+      "publication": "Trends in Cognitive Sciences",
+      "recordType": "review",
+      "doi": "10.1016/j.tics.2017.04.006",
+      "firstSeen": "2026-12-14T19:25:21+00:00",
+      "lastSeen": "2026-12-14T19:25:21+00:00"
+    },
+    {
+      "id": "doi:10.1016/j.newast.2009.09.001",
+      "kind": "research-metadata",
+      "title": "Exoplanet Transit Database. Reduction and processing of the photometric data of exoplanet transits",
+      "url": "https://doi.org/10.1016/j.newast.2009.09.001",
+      "area": "科学・社会",
+      "topicIds": [
+        "exoplanets"
+      ],
+      "providers": [
+        "Crossref"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2010,
+      "authors": [
+        "Stanislav Poddaný",
+        "Luboš Brát",
+        "Ondřej Pejcha"
+      ],
+      "publication": "New Astronomy",
+      "recordType": "journal-article",
+      "doi": "10.1016/j.newast.2009.09.001",
+      "firstSeen": "2026-11-04T10:13:01+00:00",
+      "lastSeen": "2026-12-14T19:25:21+00:00"
+    },
+    {
+      "id": "doi:10.1016/j.neurom.2026.05.016",
+      "kind": "research-metadata",
+      "title": "Rewriting Reactivated Memories? A Systematic Review of Transcranial Magnetic Stimulation and Memory Reactivation and Reconsolidation Paradigms.",
+      "url": "https://doi.org/10.1016/j.neurom.2026.05.016",
+      "area": "心理・臨床",
+      "topicIds": [
+        "memory"
+      ],
+      "providers": [
+        "Europe PMC"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2026,
+      "authors": [
+        "Virto-Farfan H, Tafet GE."
+      ],
+      "publication": "Neuromodulation : journal of the International Neuromodulation Society",
+      "recordType": "indexed-publication",
+      "doi": "10.1016/j.neurom.2026.05.016",
+      "pmid": "42536010",
+      "publicationTypes": [
+        "Review",
+        "Journal Article"
+      ],
+      "abstractAvailable": true,
+      "note": "公開索引の書誌・文献種別です。抄録・本文の結論と妥当性は未照合です。",
+      "firstSeen": "2026-11-16T11:27:49+00:00",
+      "lastSeen": "2026-12-14T19:25:21+00:00"
+    },
+    {
+      "id": "doi:10.1016/j.ascom.2024.100816",
+      "kind": "research-metadata",
+      "title": "Synthetic light curves of exoplanet transit using nanosatellite data",
+      "url": "https://doi.org/10.1016/j.ascom.2024.100816",
+      "area": "科学・社会",
+      "topicIds": [
+        "exoplanets"
+      ],
+      "providers": [
+        "Crossref"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2024,
+      "authors": [
+        "A. Fuentes",
+        "M. Solar"
+      ],
+      "publication": "Astronomy and Computing",
+      "recordType": "journal-article",
+      "doi": "10.1016/j.ascom.2024.100816",
+      "firstSeen": "2026-11-04T10:13:01+00:00",
+      "lastSeen": "2026-12-14T19:25:21+00:00"
+    },
+    {
+      "id": "doi:10.1016/b978-0-12-386892-3.00012-3",
+      "kind": "research-metadata",
+      "title": "Disrupting Consolidation and Reconsolidation of Human Emotional Memory with Propranolol",
+      "url": "https://doi.org/10.1016/b978-0-12-386892-3.00012-3",
+      "area": "心理・臨床",
+      "topicIds": [
+        "memory"
+      ],
+      "providers": [
+        "Crossref"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2013,
+      "authors": [
+        "Michelle H. Lonergan",
+        "Alain Brunet",
+        "Lening A. Olivera-Figueroa"
+      ],
+      "publication": "Memory Reconsolidation",
+      "recordType": "book-chapter",
+      "doi": "10.1016/b978-0-12-386892-3.00012-3",
+      "firstSeen": "2026-11-09T11:38:41+00:00",
+      "lastSeen": "2026-12-14T19:25:21+00:00"
+    },
+    {
+      "id": "doi:10.1016/b978-0-12-386892-3.00006-8",
+      "kind": "research-metadata",
+      "title": "Memory Reconsolidation Versus Extinction",
+      "url": "https://doi.org/10.1016/b978-0-12-386892-3.00006-8",
+      "area": "心理・臨床",
+      "topicIds": [
+        "memory"
+      ],
+      "providers": [
+        "Crossref"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2013,
+      "authors": [
+        "Satoshi Kida"
+      ],
+      "publication": "Memory Reconsolidation",
+      "recordType": "book-chapter",
+      "doi": "10.1016/b978-0-12-386892-3.00006-8",
+      "firstSeen": "2026-11-09T11:38:41+00:00",
+      "lastSeen": "2026-12-14T19:25:21+00:00"
+    },
+    {
+      "id": "doi:10.1016/b978-0-12-386892-3.00001-9",
+      "kind": "research-metadata",
+      "title": "The Discovery of Memory Reconsolidation",
+      "url": "https://doi.org/10.1016/b978-0-12-386892-3.00001-9",
+      "area": "心理・臨床",
+      "topicIds": [
+        "memory"
+      ],
+      "providers": [
+        "Crossref"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2013,
+      "authors": [
+        "Karim Nader"
+      ],
+      "publication": "Memory Reconsolidation",
+      "recordType": "book-chapter",
+      "doi": "10.1016/b978-0-12-386892-3.00001-9",
+      "firstSeen": "2026-11-09T11:38:41+00:00",
+      "lastSeen": "2026-12-14T19:25:21+00:00"
+    },
+    {
+      "id": "doi:10.1002/brb3.71465",
+      "kind": "research-metadata",
+      "title": "Current Mental Health Treatment Practices for Functional Neurological Disorders (FND): A Provider Survey.",
+      "url": "https://doi.org/10.1002/brb3.71465",
+      "area": "心理・臨床",
+      "topicIds": [
+        "adler"
+      ],
+      "providers": [
+        "Europe PMC"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2026,
+      "authors": [
+        "Werry AE, Messerly J."
+      ],
+      "publication": "Brain and behavior",
+      "recordType": "indexed-publication",
+      "doi": "10.1002/brb3.71465",
+      "pmid": "42317147",
+      "publicationTypes": [
+        "research-article",
+        "Journal Article"
+      ],
+      "abstractAvailable": true,
+      "note": "公開索引の書誌・文献種別です。抄録・本文の結論と妥当性は未照合です。",
+      "firstSeen": "2026-11-04T10:34:34+00:00",
+      "lastSeen": "2026-12-14T19:25:21+00:00"
+    },
+    {
+      "id": "anchor:zeus-titans",
+      "kind": "curated-reference-path",
+      "title": "Hesiod, Theogony (translated text)",
+      "url": "https://www.theoi.com/Text/HesiodTheogony.html",
+      "area": "原典・翻訳",
+      "topicIds": [
+        "zeus-titans"
+      ],
+      "providers": [
+        "事前登録リンク"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "note": "固定の参照先。今回の自動処理では本文も到達性も確認していません。",
+      "firstSeen": "2026-11-04T10:07:48+00:00",
+      "lastSeen": "2026-12-14T19:25:21+00:00"
+    },
+    {
+      "id": "anchor:odyssey-xenia",
+      "kind": "curated-reference-path",
+      "title": "Homer, Odyssey, Book VI (translated text)",
+      "url": "https://www.theoi.com/Text/HomerOdyssey6.html",
+      "area": "原典・翻訳",
+      "topicIds": [
+        "odyssey-xenia"
+      ],
+      "providers": [
+        "事前登録リンク"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "note": "固定の参照先。今回の自動処理では本文も到達性も確認していません。",
+      "firstSeen": "2026-11-04T10:07:48+00:00",
+      "lastSeen": "2026-12-14T19:25:21+00:00"
+    },
+    {
+      "id": "anchor:human-ages",
+      "kind": "curated-reference-path",
+      "title": "Hesiod, Works and Days (translated text)",
+      "url": "https://www.theoi.com/Text/HesiodWorksDays.html",
+      "area": "原典・翻訳",
+      "topicIds": [
+        "human-ages"
+      ],
+      "providers": [
+        "事前登録リンク"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "note": "固定の参照先。今回の自動処理では本文も到達性も確認していません。",
+      "firstSeen": "2026-11-04T10:13:01+00:00",
+      "lastSeen": "2026-12-14T19:25:21+00:00"
+    },
+    {
+      "id": "openalex:W2949233698",
+      "kind": "research-metadata",
+      "title": "Therapeutic Processes in Equine Assisted Psychotherapy: An exploratory qualitative study",
+      "url": "https://openalex.org/W2949233698",
+      "area": "心理・臨床",
+      "topicIds": [
+        "care"
+      ],
+      "providers": [
+        "OpenAlex"
+      ],
+      "reviewStatus": "未照合",
+      "evidenceStatus": "書誌・作品情報のみ",
+      "year": 2017,
+      "authors": [
+        "Anna Nina Lee"
+      ],
+      "publication": "eScholarship (California Digital Library)",
+      "recordType": "dissertation",
+      "doi": "",
+      "firstSeen": "2026-11-05T10:59:54+00:00",
       "lastSeen": "2026-12-10T18:21:15+00:00"
     },
     {
@@ -1172,60 +2139,6 @@
       "lastSeen": "2026-12-10T18:21:15+00:00"
     },
     {
-      "id": "anchor:zeus-titans",
-      "kind": "curated-reference-path",
-      "title": "Hesiod, Theogony (translated text)",
-      "url": "https://www.theoi.com/Text/HesiodTheogony.html",
-      "area": "原典・翻訳",
-      "topicIds": [
-        "zeus-titans"
-      ],
-      "providers": [
-        "事前登録リンク"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "note": "固定の参照先。今回の自動処理では本文も到達性も確認していません。",
-      "firstSeen": "2026-11-04T10:07:48+00:00",
-      "lastSeen": "2026-12-10T18:21:15+00:00"
-    },
-    {
-      "id": "anchor:odyssey-xenia",
-      "kind": "curated-reference-path",
-      "title": "Homer, Odyssey, Book VI (translated text)",
-      "url": "https://www.theoi.com/Text/HomerOdyssey6.html",
-      "area": "原典・翻訳",
-      "topicIds": [
-        "odyssey-xenia"
-      ],
-      "providers": [
-        "事前登録リンク"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "note": "固定の参照先。今回の自動処理では本文も到達性も確認していません。",
-      "firstSeen": "2026-11-04T10:07:48+00:00",
-      "lastSeen": "2026-12-10T18:21:15+00:00"
-    },
-    {
-      "id": "anchor:human-ages",
-      "kind": "curated-reference-path",
-      "title": "Hesiod, Works and Days (translated text)",
-      "url": "https://www.theoi.com/Text/HesiodWorksDays.html",
-      "area": "原典・翻訳",
-      "topicIds": [
-        "human-ages"
-      ],
-      "providers": [
-        "事前登録リンク"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "note": "固定の参照先。今回の自動処理では本文も到達性も確認していません。",
-      "firstSeen": "2026-11-04T10:13:01+00:00",
-      "lastSeen": "2026-12-10T18:21:15+00:00"
-    },
-    {
       "id": "openalex:W830314902",
       "kind": "research-metadata",
       "title": "Hesiod's 'Theogony'",
@@ -1250,31 +2163,6 @@
       "lastSeen": "2026-11-30T13:48:10+00:00"
     },
     {
-      "id": "openalex:W7233684160",
-      "kind": "research-metadata",
-      "title": "Developing and Characterizing Self-Healing Concrete for Bridge Decks",
-      "url": "https://openalex.org/W7233684160",
-      "area": "科学・社会",
-      "topicIds": [
-        "roman-concrete"
-      ],
-      "providers": [
-        "OpenAlex"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2025,
-      "authors": [
-        "Srishti Banerji",
-        "Massoumeh Nazari"
-      ],
-      "publication": "ROSA P",
-      "recordType": "article",
-      "doi": "",
-      "firstSeen": "2026-11-23T12:52:55+00:00",
-      "lastSeen": "2026-11-30T13:48:10+00:00"
-    },
-    {
       "id": "openalex:W1500023703",
       "kind": "research-metadata",
       "title": "The Ascension of Zeus and the Composition of Hesiod’s Theogony",
@@ -1296,57 +2184,6 @@
       "recordType": "article",
       "doi": "",
       "firstSeen": "2026-11-30T13:48:10+00:00",
-      "lastSeen": "2026-11-30T13:48:10+00:00"
-    },
-    {
-      "id": "doi:10.5703/1288284317973",
-      "kind": "research-metadata",
-      "title": "Activation of self-healing in pozzolanic natural hydraulic lime-based self-compacting concrete under cyclic compression",
-      "url": "https://doi.org/10.5703/1288284317973",
-      "area": "科学・社会",
-      "topicIds": [
-        "roman-concrete"
-      ],
-      "providers": [
-        "Crossref"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": null,
-      "authors": [
-        "Ángel De La Rosa",
-        "Gonzalo Ruiz"
-      ],
-      "publication": "Proceedings of the C3 Symposium 2025",
-      "recordType": "proceedings-article",
-      "doi": "10.5703/1288284317973",
-      "firstSeen": "2026-11-04T10:13:01+00:00",
-      "lastSeen": "2026-11-30T13:48:10+00:00"
-    },
-    {
-      "id": "doi:10.1680/macr.2007.59.2.97",
-      "kind": "research-metadata",
-      "title": "Development of high-volume low-lime and high-lime fly-ash-incorporated self-consolidating concrete",
-      "url": "https://doi.org/10.1680/macr.2007.59.2.97",
-      "area": "科学・社会",
-      "topicIds": [
-        "roman-concrete"
-      ],
-      "providers": [
-        "Crossref"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2007,
-      "authors": [
-        "M. Şahmaran",
-        "Ö. Yaman",
-        "M. Tokyay"
-      ],
-      "publication": "Magazine of Concrete Research",
-      "recordType": "journal-article",
-      "doi": "10.1680/macr.2007.59.2.97",
-      "firstSeen": "2026-11-04T10:13:01+00:00",
       "lastSeen": "2026-11-30T13:48:10+00:00"
     },
     {
@@ -1430,32 +2267,6 @@
       "lastSeen": "2026-11-30T13:48:10+00:00"
     },
     {
-      "id": "doi:10.1126/sciadv.add1602",
-      "kind": "research-metadata",
-      "title": "Hot mixing: Mechanistic insights into the durability of ancient Roman concrete",
-      "url": "https://doi.org/10.1126/sciadv.add1602",
-      "area": "科学・社会",
-      "topicIds": [
-        "roman-concrete"
-      ],
-      "providers": [
-        "OpenAlex"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2023,
-      "authors": [
-        "Linda M. Seymour",
-        "Janille Maria Maragh",
-        "Paolo Sabatini"
-      ],
-      "publication": "Science Advances",
-      "recordType": "article",
-      "doi": "10.1126/sciadv.add1602",
-      "firstSeen": "2026-11-04T10:13:01+00:00",
-      "lastSeen": "2026-11-30T13:48:10+00:00"
-    },
-    {
       "id": "doi:10.1093/oseo/instance.00296190",
       "kind": "research-metadata",
       "title": "Theogony",
@@ -1499,54 +2310,6 @@
       "recordType": "edited-book",
       "doi": "10.1093/actrade/9780199538317.book.1",
       "firstSeen": "2026-11-04T10:07:48+00:00",
-      "lastSeen": "2026-11-30T13:48:10+00:00"
-    },
-    {
-      "id": "doi:10.1038/s41578-023-00539-z",
-      "kind": "research-metadata",
-      "title": "Self-healing Roman concrete",
-      "url": "https://doi.org/10.1038/s41578-023-00539-z",
-      "area": "科学・社会",
-      "topicIds": [
-        "roman-concrete"
-      ],
-      "providers": [
-        "Crossref"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2023,
-      "authors": [
-        "Charlotte Allard"
-      ],
-      "publication": "Nature Reviews Materials",
-      "recordType": "journal-article",
-      "doi": "10.1038/s41578-023-00539-z",
-      "firstSeen": "2026-11-04T10:13:01+00:00",
-      "lastSeen": "2026-11-30T13:48:10+00:00"
-    },
-    {
-      "id": "doi:10.1038/s41550-020-01210-1",
-      "kind": "research-metadata",
-      "title": "Earth as a transit exoplanet",
-      "url": "https://doi.org/10.1038/s41550-020-01210-1",
-      "area": "科学・社会",
-      "topicIds": [
-        "exoplanets"
-      ],
-      "providers": [
-        "Crossref"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2020,
-      "authors": [
-        "May Chiao"
-      ],
-      "publication": "Nature Astronomy",
-      "recordType": "journal-article",
-      "doi": "10.1038/s41550-020-01210-1",
-      "firstSeen": "2026-11-04T10:13:01+00:00",
       "lastSeen": "2026-11-30T13:48:10+00:00"
     },
     {
@@ -1639,57 +2402,6 @@
       "recordType": "review",
       "doi": "10.1037/a0021175",
       "firstSeen": "2026-11-12T11:20:01+00:00",
-      "lastSeen": "2026-11-30T13:48:10+00:00"
-    },
-    {
-      "id": "doi:10.1016/j.newast.2009.09.001",
-      "kind": "research-metadata",
-      "title": "Exoplanet Transit Database. Reduction and processing of the photometric data of exoplanet transits",
-      "url": "https://doi.org/10.1016/j.newast.2009.09.001",
-      "area": "科学・社会",
-      "topicIds": [
-        "exoplanets"
-      ],
-      "providers": [
-        "Crossref"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2010,
-      "authors": [
-        "Stanislav Poddaný",
-        "Luboš Brát",
-        "Ondřej Pejcha"
-      ],
-      "publication": "New Astronomy",
-      "recordType": "journal-article",
-      "doi": "10.1016/j.newast.2009.09.001",
-      "firstSeen": "2026-11-04T10:13:01+00:00",
-      "lastSeen": "2026-11-30T13:48:10+00:00"
-    },
-    {
-      "id": "doi:10.1016/j.ascom.2024.100816",
-      "kind": "research-metadata",
-      "title": "Synthetic light curves of exoplanet transit using nanosatellite data",
-      "url": "https://doi.org/10.1016/j.ascom.2024.100816",
-      "area": "科学・社会",
-      "topicIds": [
-        "exoplanets"
-      ],
-      "providers": [
-        "Crossref"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2024,
-      "authors": [
-        "A. Fuentes",
-        "M. Solar"
-      ],
-      "publication": "Astronomy and Computing",
-      "recordType": "journal-article",
-      "doi": "10.1016/j.ascom.2024.100816",
-      "firstSeen": "2026-11-04T10:13:01+00:00",
       "lastSeen": "2026-11-30T13:48:10+00:00"
     },
     {
@@ -1793,96 +2505,6 @@
       "lastSeen": "2026-11-26T12:41:17+00:00"
     },
     {
-      "id": "doi:10.47743/saa-2013-19-9",
-      "kind": "research-metadata",
-      "title": "Greeks, Phoenicians and the alphabet",
-      "url": "https://doi.org/10.47743/saa-2013-19-9",
-      "area": "神話・歴史",
-      "topicIds": [
-        "ancient-writing"
-      ],
-      "providers": [
-        "OpenAlex"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2013,
-      "authors": [
-        "Iulia PETRARIU"
-      ],
-      "publication": "STUDIA ANTIQUA ET ARCHAEOLOGICA",
-      "recordType": "article",
-      "doi": "10.47743/saa-2013-19-9",
-      "firstSeen": "2026-11-09T11:38:41+00:00",
-      "lastSeen": "2026-11-26T12:41:17+00:00"
-    },
-    {
-      "id": "doi:10.4324/9781315820262-8",
-      "kind": "research-metadata",
-      "title": "Adlerian family counselling and family psychotherapy",
-      "url": "https://doi.org/10.4324/9781315820262-8",
-      "area": "心理・臨床",
-      "topicIds": [
-        "adler"
-      ],
-      "providers": [
-        "Crossref"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2014,
-      "authors": [],
-      "publication": "Adlerian Psychotherapy",
-      "recordType": "book-chapter",
-      "doi": "10.4324/9781315820262-8",
-      "firstSeen": "2026-11-04T10:07:48+00:00",
-      "lastSeen": "2026-11-26T12:41:17+00:00"
-    },
-    {
-      "id": "doi:10.4324/9781315820262-7",
-      "kind": "research-metadata",
-      "title": "Adlerian counselling and psychotherapy today",
-      "url": "https://doi.org/10.4324/9781315820262-7",
-      "area": "心理・臨床",
-      "topicIds": [
-        "adler"
-      ],
-      "providers": [
-        "Crossref"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2014,
-      "authors": [],
-      "publication": "Adlerian Psychotherapy",
-      "recordType": "book-chapter",
-      "doi": "10.4324/9781315820262-7",
-      "firstSeen": "2026-11-04T10:07:48+00:00",
-      "lastSeen": "2026-11-26T12:41:17+00:00"
-    },
-    {
-      "id": "doi:10.4324/9781315820262-6",
-      "kind": "research-metadata",
-      "title": "Classical Adlerian Psychology",
-      "url": "https://doi.org/10.4324/9781315820262-6",
-      "area": "心理・臨床",
-      "topicIds": [
-        "adler"
-      ],
-      "providers": [
-        "Crossref"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2014,
-      "authors": [],
-      "publication": "Adlerian Psychotherapy",
-      "recordType": "book-chapter",
-      "doi": "10.4324/9781315820262-6",
-      "firstSeen": "2026-11-04T10:07:48+00:00",
-      "lastSeen": "2026-11-26T12:41:17+00:00"
-    },
-    {
       "id": "doi:10.3389/fnbeh.2011.00024",
       "kind": "research-metadata",
       "title": "Does Reconsolidation Occur in Humans?",
@@ -1932,30 +2554,6 @@
       "lastSeen": "2026-11-26T12:41:17+00:00"
     },
     {
-      "id": "doi:10.1515/9780520380547",
-      "kind": "research-metadata",
-      "title": "Societies in Transition in Early Greece: An Archaeological History",
-      "url": "https://doi.org/10.1515/9780520380547",
-      "area": "神話・歴史",
-      "topicIds": [
-        "ancient-writing"
-      ],
-      "providers": [
-        "OpenAlex"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2021,
-      "authors": [
-        "Alex R. Knodell"
-      ],
-      "publication": "University of California Press eBooks",
-      "recordType": "book",
-      "doi": "10.1515/9780520380547",
-      "firstSeen": "2026-11-26T12:41:17+00:00",
-      "lastSeen": "2026-11-26T12:41:17+00:00"
-    },
-    {
       "id": "doi:10.1378/chest.62.6.683",
       "kind": "research-metadata",
       "title": "The “Bolero” by Ravel",
@@ -1975,52 +2573,6 @@
       "recordType": "journal-article",
       "doi": "10.1378/chest.62.6.683",
       "firstSeen": "2026-11-05T10:59:54+00:00",
-      "lastSeen": "2026-11-26T12:41:17+00:00"
-    },
-    {
-      "id": "doi:10.11648/j.history.20251301.16",
-      "kind": "research-metadata",
-      "title": "Alphabet: From Linear B to the Greek 27-Letter Alphanumeric System and the Phoenician Abjad",
-      "url": "https://doi.org/10.11648/j.history.20251301.16",
-      "area": "神話・歴史",
-      "topicIds": [
-        "ancient-writing"
-      ],
-      "providers": [
-        "Crossref"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2025,
-      "authors": [
-        "Pliakos Ap"
-      ],
-      "publication": "History Research",
-      "recordType": "journal-article",
-      "doi": "10.11648/j.history.20251301.16",
-      "firstSeen": "2026-11-09T11:38:41+00:00",
-      "lastSeen": "2026-11-26T12:41:17+00:00"
-    },
-    {
-      "id": "doi:10.1093/oso/9780198844914.002.0008",
-      "kind": "research-metadata",
-      "title": "The Greek alphabet",
-      "url": "https://doi.org/10.1093/oso/9780198844914.002.0008",
-      "area": "神話・歴史",
-      "topicIds": [
-        "ancient-writing"
-      ],
-      "providers": [
-        "Crossref"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2022,
-      "authors": [],
-      "publication": "The Oxford Linear Algebra for Scientists",
-      "recordType": "other",
-      "doi": "10.1093/oso/9780198844914.002.0008",
-      "firstSeen": "2026-11-09T11:38:41+00:00",
       "lastSeen": "2026-11-26T12:41:17+00:00"
     },
     {
@@ -2048,78 +2600,6 @@
       "lastSeen": "2026-11-26T12:41:17+00:00"
     },
     {
-      "id": "doi:10.1093/oseo/instance.00280596",
-      "kind": "research-metadata",
-      "title": "Odyssey",
-      "url": "https://doi.org/10.1093/oseo/instance.00280596",
-      "area": "神話・歴史",
-      "topicIds": [
-        "odyssey-xenia"
-      ],
-      "providers": [
-        "Crossref"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 1980,
-      "authors": [
-        "Homer"
-      ],
-      "publication": "Oxford World's Classics: Homer: The Odyssey",
-      "recordType": "book-chapter",
-      "doi": "10.1093/oseo/instance.00280596",
-      "firstSeen": "2026-11-04T10:07:48+00:00",
-      "lastSeen": "2026-11-26T12:41:17+00:00"
-    },
-    {
-      "id": "doi:10.1093/oseo/instance.00280567",
-      "kind": "research-metadata",
-      "title": "Odyssey",
-      "url": "https://doi.org/10.1093/oseo/instance.00280567",
-      "area": "神話・歴史",
-      "topicIds": [
-        "odyssey-xenia"
-      ],
-      "providers": [
-        "Crossref"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2018,
-      "authors": [
-        "Homer"
-      ],
-      "publication": "Oxford World's Classics: Homer: The Odyssey",
-      "recordType": "book-chapter",
-      "doi": "10.1093/oseo/instance.00280567",
-      "firstSeen": "2026-11-04T10:07:48+00:00",
-      "lastSeen": "2026-11-26T12:41:17+00:00"
-    },
-    {
-      "id": "doi:10.1093/oseo/instance.00280463",
-      "kind": "research-metadata",
-      "title": "Odyssey",
-      "url": "https://doi.org/10.1093/oseo/instance.00280463",
-      "area": "神話・歴史",
-      "topicIds": [
-        "odyssey-xenia"
-      ],
-      "providers": [
-        "Crossref"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2018,
-      "authors": [
-        "Homer"
-      ],
-      "publication": "Homer: Odyssey, Book 1",
-      "recordType": "book-chapter",
-      "doi": "10.1093/oseo/instance.00280463",
-      "firstSeen": "2026-11-04T10:07:48+00:00",
-      "lastSeen": "2026-11-26T12:41:17+00:00"
-    },
-    {
       "id": "doi:10.1017/cbo9781139235976.004",
       "kind": "research-metadata",
       "title": "Haydn, orchestration, and re-orchestration",
@@ -2139,28 +2619,6 @@
       "recordType": "book-chapter",
       "doi": "10.1017/cbo9781139235976.004",
       "firstSeen": "2026-11-05T10:59:54+00:00",
-      "lastSeen": "2026-11-26T12:41:17+00:00"
-    },
-    {
-      "id": "doi:10.1017/cbo9780511552700.006",
-      "kind": "research-metadata",
-      "title": "Argument from the history of writing: How writing worked before the Greek alphabet",
-      "url": "https://doi.org/10.1017/cbo9780511552700.006",
-      "area": "神話・歴史",
-      "topicIds": [
-        "ancient-writing"
-      ],
-      "providers": [
-        "Crossref"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 1991,
-      "authors": [],
-      "publication": "Homer and the Origin of the Greek Alphabet",
-      "recordType": "book-chapter",
-      "doi": "10.1017/cbo9780511552700.006",
-      "firstSeen": "2026-11-09T11:38:41+00:00",
       "lastSeen": "2026-11-26T12:41:17+00:00"
     },
     {
@@ -2184,268 +2642,6 @@
       "doi": "10.1017/9781805432036.007",
       "firstSeen": "2026-11-05T10:59:54+00:00",
       "lastSeen": "2026-11-26T12:41:17+00:00"
-    },
-    {
-      "id": "doi:10.1016/j.ynstr.2019.100194",
-      "kind": "research-metadata",
-      "title": "Pharmacological interventions during the process of reconsolidation of aversive memories: A systematic review",
-      "url": "https://doi.org/10.1016/j.ynstr.2019.100194",
-      "area": "心理・臨床",
-      "topicIds": [
-        "memory"
-      ],
-      "providers": [
-        "OpenAlex"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2019,
-      "authors": [
-        "Lívia Maria Bolsoni",
-        "Antônio Waldo Zuardi"
-      ],
-      "publication": "Neurobiology of Stress",
-      "recordType": "review",
-      "doi": "10.1016/j.ynstr.2019.100194",
-      "firstSeen": "2026-11-09T11:38:41+00:00",
-      "lastSeen": "2026-11-26T12:41:17+00:00"
-    },
-    {
-      "id": "doi:10.1016/b978-0-12-386892-3.00012-3",
-      "kind": "research-metadata",
-      "title": "Disrupting Consolidation and Reconsolidation of Human Emotional Memory with Propranolol",
-      "url": "https://doi.org/10.1016/b978-0-12-386892-3.00012-3",
-      "area": "心理・臨床",
-      "topicIds": [
-        "memory"
-      ],
-      "providers": [
-        "Crossref"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2013,
-      "authors": [
-        "Michelle H. Lonergan",
-        "Alain Brunet",
-        "Lening A. Olivera-Figueroa"
-      ],
-      "publication": "Memory Reconsolidation",
-      "recordType": "book-chapter",
-      "doi": "10.1016/b978-0-12-386892-3.00012-3",
-      "firstSeen": "2026-11-09T11:38:41+00:00",
-      "lastSeen": "2026-11-26T12:41:17+00:00"
-    },
-    {
-      "id": "doi:10.1016/b978-0-12-386892-3.00006-8",
-      "kind": "research-metadata",
-      "title": "Memory Reconsolidation Versus Extinction",
-      "url": "https://doi.org/10.1016/b978-0-12-386892-3.00006-8",
-      "area": "心理・臨床",
-      "topicIds": [
-        "memory"
-      ],
-      "providers": [
-        "Crossref"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2013,
-      "authors": [
-        "Satoshi Kida"
-      ],
-      "publication": "Memory Reconsolidation",
-      "recordType": "book-chapter",
-      "doi": "10.1016/b978-0-12-386892-3.00006-8",
-      "firstSeen": "2026-11-09T11:38:41+00:00",
-      "lastSeen": "2026-11-26T12:41:17+00:00"
-    },
-    {
-      "id": "doi:10.1016/b978-0-12-386892-3.00001-9",
-      "kind": "research-metadata",
-      "title": "The Discovery of Memory Reconsolidation",
-      "url": "https://doi.org/10.1016/b978-0-12-386892-3.00001-9",
-      "area": "心理・臨床",
-      "topicIds": [
-        "memory"
-      ],
-      "providers": [
-        "Crossref"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2013,
-      "authors": [
-        "Karim Nader"
-      ],
-      "publication": "Memory Reconsolidation",
-      "recordType": "book-chapter",
-      "doi": "10.1016/b978-0-12-386892-3.00001-9",
-      "firstSeen": "2026-11-09T11:38:41+00:00",
-      "lastSeen": "2026-11-26T12:41:17+00:00"
-    },
-    {
-      "id": "doi:10.5406/j.ctvpj7j1r.17",
-      "kind": "research-metadata",
-      "title": "Twelve-Step Equal Temperament",
-      "url": "https://doi.org/10.5406/j.ctvpj7j1r.17",
-      "area": "音楽",
-      "topicIds": [
-        "temperament"
-      ],
-      "providers": [
-        "Crossref"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2019,
-      "authors": [],
-      "publication": "The Arithmetic of Listening",
-      "recordType": "book-chapter",
-      "doi": "10.5406/j.ctvpj7j1r.17",
-      "firstSeen": "2026-11-04T10:07:48+00:00",
-      "lastSeen": "2026-11-23T12:52:55+00:00"
-    },
-    {
-      "id": "doi:10.3840/003269",
-      "kind": "research-metadata",
-      "title": "Pythagorean, Meantone, and Equal Temperament Musical Scales",
-      "url": "https://doi.org/10.3840/003269",
-      "area": "音楽",
-      "topicIds": [
-        "temperament"
-      ],
-      "providers": [
-        "Crossref"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2008,
-      "authors": [],
-      "publication": "Wolfram Demonstrations Project",
-      "recordType": "dataset",
-      "doi": "10.3840/003269",
-      "firstSeen": "2026-11-04T10:07:48+00:00",
-      "lastSeen": "2026-11-23T12:52:55+00:00"
-    },
-    {
-      "id": "doi:10.30958/ajt.12-4-1",
-      "kind": "research-metadata",
-      "title": "Resonant Connections: The Stroke Rods of Badia Tedalda and the Musical Legacy of Guido d’Arezzo",
-      "url": "https://doi.org/10.30958/ajt.12-4-1",
-      "area": "音楽",
-      "topicIds": [
-        "notation"
-      ],
-      "providers": [
-        "OpenAlex"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2026,
-      "authors": [
-        "Mark Konewko"
-      ],
-      "publication": "Athens Journal of Tourism",
-      "recordType": "article",
-      "doi": "10.30958/ajt.12-4-1",
-      "firstSeen": "2026-11-04T10:07:48+00:00",
-      "lastSeen": "2026-11-23T12:52:55+00:00"
-    },
-    {
-      "id": "doi:10.2307/3356776",
-      "kind": "research-metadata",
-      "title": "Easy Rule for Tuning Organs and Harmoniums in Equal Temperament",
-      "url": "https://doi.org/10.2307/3356776",
-      "area": "音楽",
-      "topicIds": [
-        "temperament"
-      ],
-      "providers": [
-        "Crossref"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 1879,
-      "authors": [
-        "Alexander J. Ellis"
-      ],
-      "publication": "The Musical Times and Singing Class Circular",
-      "recordType": "journal-article",
-      "doi": "10.2307/3356776",
-      "firstSeen": "2026-11-04T10:07:48+00:00",
-      "lastSeen": "2026-11-23T12:52:55+00:00"
-    },
-    {
-      "id": "doi:10.17758/uruae23.ua0524404",
-      "kind": "research-metadata",
-      "title": "Guido d-Arezzo-s Musical Notation and Their Significance in the Development of Musical Pedagogy through Interactive Digital Technologies in the Digital Age",
-      "url": "https://doi.org/10.17758/uruae23.ua0524404",
-      "area": "音楽",
-      "topicIds": [
-        "notation"
-      ],
-      "providers": [
-        "Crossref"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2024,
-      "authors": [],
-      "publication": "International Conference Proceedings IASET-24, WCBES-24, IABW2M-24, IEMSSH-24 &amp; IMESH-24 May 13-15, 2024 Istanbul (Turkiye)",
-      "recordType": "proceedings-article",
-      "doi": "10.17758/uruae23.ua0524404",
-      "firstSeen": "2026-11-04T10:07:48+00:00",
-      "lastSeen": "2026-11-23T12:52:55+00:00"
-    },
-    {
-      "id": "doi:10.15385/jmo.2012.3.1.4",
-      "kind": "research-metadata",
-      "title": "Guido of Arezzo and His Influence on Music Learning",
-      "url": "https://doi.org/10.15385/jmo.2012.3.1.4",
-      "area": "音楽",
-      "topicIds": [
-        "notation"
-      ],
-      "providers": [
-        "Crossref",
-        "OpenAlex"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2012,
-      "authors": [
-        "Anna Reisenweaver"
-      ],
-      "publication": "Musical Offerings",
-      "recordType": "article",
-      "doi": "10.15385/jmo.2012.3.1.4",
-      "firstSeen": "2026-11-04T10:07:48+00:00",
-      "lastSeen": "2026-11-23T12:52:55+00:00"
-    },
-    {
-      "id": "doi:10.1093/gmo/9781561592630.article.11968",
-      "kind": "research-metadata",
-      "title": "Guido of Arezzo",
-      "url": "https://doi.org/10.1093/gmo/9781561592630.article.11968",
-      "area": "音楽",
-      "topicIds": [
-        "notation"
-      ],
-      "providers": [
-        "Crossref"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2001,
-      "authors": [
-        "Claude V. Palisca"
-      ],
-      "publication": "Oxford Music Online",
-      "recordType": "reference-entry",
-      "doi": "10.1093/gmo/9781561592630.article.11968",
-      "firstSeen": "2026-11-04T10:07:48+00:00",
-      "lastSeen": "2026-11-23T12:52:55+00:00"
     },
     {
       "id": "openalex:W2966849946",
@@ -2679,37 +2875,6 @@
       "lastSeen": "2026-11-16T11:27:49+00:00"
     },
     {
-      "id": "doi:10.1016/j.neurom.2026.05.016",
-      "kind": "research-metadata",
-      "title": "Rewriting Reactivated Memories? A Systematic Review of Transcranial Magnetic Stimulation and Memory Reactivation and Reconsolidation Paradigms.",
-      "url": "https://doi.org/10.1016/j.neurom.2026.05.016",
-      "area": "心理・臨床",
-      "topicIds": [
-        "memory"
-      ],
-      "providers": [
-        "Europe PMC"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2026,
-      "authors": [
-        "Virto-Farfan H, Tafet GE."
-      ],
-      "publication": "Neuromodulation : journal of the International Neuromodulation Society",
-      "recordType": "indexed-publication",
-      "doi": "10.1016/j.neurom.2026.05.016",
-      "pmid": "42536010",
-      "publicationTypes": [
-        "Review",
-        "Journal Article"
-      ],
-      "abstractAvailable": true,
-      "note": "公開索引の書誌・文献種別です。抄録・本文の結論と妥当性は未照合です。",
-      "firstSeen": "2026-11-16T11:27:49+00:00",
-      "lastSeen": "2026-11-16T11:27:49+00:00"
-    },
-    {
       "id": "doi:10.1093/oxfordhb/9780190209032.013.43",
       "kind": "research-metadata",
       "title": "Deviant Origins: Hesiod’s Theogony and the Orphica",
@@ -2828,100 +2993,6 @@
       "doi": "10.2307/1087058",
       "firstSeen": "2026-11-05T10:59:54+00:00",
       "lastSeen": "2026-11-05T10:59:54+00:00"
-    },
-    {
-      "id": "doi:10.32872/cpe.12515",
-      "kind": "research-metadata",
-      "title": "The History of Clinical Psychology in Greece: A Brief Review - Legal Deficiencies, Practical Dimensions and Challenges for the Future.",
-      "url": "https://doi.org/10.32872/cpe.12515",
-      "area": "心理・臨床",
-      "topicIds": [
-        "adler"
-      ],
-      "providers": [
-        "Europe PMC"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2024,
-      "authors": [
-        "Flora K."
-      ],
-      "publication": "Clinical psychology in Europe",
-      "recordType": "indexed-publication",
-      "doi": "10.32872/cpe.12515",
-      "pmid": "40177607",
-      "publicationTypes": [
-        "other",
-        "Journal Article"
-      ],
-      "abstractAvailable": true,
-      "note": "公開索引の書誌・文献種別です。抄録・本文の結論と妥当性は未照合です。",
-      "firstSeen": "2026-11-04T10:34:34+00:00",
-      "lastSeen": "2026-11-04T10:44:48+00:00"
-    },
-    {
-      "id": "doi:10.1097/md.0000000000041315",
-      "kind": "research-metadata",
-      "title": "Effectiveness of psychotherapy for Hwa-Byung: A systematic review of interventional studies.",
-      "url": "https://doi.org/10.1097/md.0000000000041315",
-      "area": "心理・臨床",
-      "topicIds": [
-        "adler"
-      ],
-      "providers": [
-        "Europe PMC"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2025,
-      "authors": [
-        "Kwon CY, Lee B."
-      ],
-      "publication": "Medicine",
-      "recordType": "indexed-publication",
-      "doi": "10.1097/md.0000000000041315",
-      "pmid": "39928831",
-      "publicationTypes": [
-        "research-article",
-        "Systematic Review",
-        "Journal Article"
-      ],
-      "abstractAvailable": true,
-      "note": "公開索引の書誌・文献種別です。抄録・本文の結論と妥当性は未照合です。",
-      "firstSeen": "2026-11-04T10:34:34+00:00",
-      "lastSeen": "2026-11-04T10:44:48+00:00"
-    },
-    {
-      "id": "doi:10.1002/brb3.71465",
-      "kind": "research-metadata",
-      "title": "Current Mental Health Treatment Practices for Functional Neurological Disorders (FND): A Provider Survey.",
-      "url": "https://doi.org/10.1002/brb3.71465",
-      "area": "心理・臨床",
-      "topicIds": [
-        "adler"
-      ],
-      "providers": [
-        "Europe PMC"
-      ],
-      "reviewStatus": "未照合",
-      "evidenceStatus": "書誌・作品情報のみ",
-      "year": 2026,
-      "authors": [
-        "Werry AE, Messerly J."
-      ],
-      "publication": "Brain and behavior",
-      "recordType": "indexed-publication",
-      "doi": "10.1002/brb3.71465",
-      "pmid": "42317147",
-      "publicationTypes": [
-        "research-article",
-        "Journal Article"
-      ],
-      "abstractAvailable": true,
-      "note": "公開索引の書誌・文献種別です。抄録・本文の結論と妥当性は未照合です。",
-      "firstSeen": "2026-11-04T10:34:34+00:00",
-      "lastSeen": "2026-11-04T10:44:48+00:00"
     }
   ]
 }
