@@ -738,7 +738,7 @@ async function checkHomepage(browser,engine){
     const epHeight=await page.locator("#top > .home-feature-ep .home-feature-ep-link").evaluate(el=>el.getBoundingClientRect().height);
     assert.ok(epHeight>=44,engine+" at "+width+": EP link touch area");
     assert.equal(await page.locator("#top .home-feature-chevron").count(),0,"EP uses a readable text label instead of an arrow");
-    assert.deepEqual(await page.locator(".site-menu nav a").evaluateAll(nodes=>nodes.map(el=>el.getAttribute("href"))),["/releases/","/music-education/","/special-thanks/","/works/","/lyrics/","/#lyric-box","/voice-box/","/profile/","/contact/"],"primary destinations in shared menu");
+    assert.deepEqual(await page.locator(".site-menu nav a").evaluateAll(nodes=>nodes.map(el=>el.getAttribute("href"))),["/releases/","https://tsukanomarecords.pages.dev/","/music-education/","/special-thanks/","/works/","/lyrics/","/#lyric-box","/voice-box/","/profile/","/contact/"],"primary destinations in shared menu");
     assert.equal(await page.locator(".site-menu nav a[href=\"/releases/\"]").count(),1,"one release menu destination");
     assert.ok(await page.locator("#top .home-music-link").evaluate(el=>el.getBoundingClientRect().height)>=44,"LinkMAP touch area");
     for(const a of await page.locator("#top .site05-entrances a").all()){
