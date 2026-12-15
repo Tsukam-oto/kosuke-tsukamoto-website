@@ -67,3 +67,9 @@ document.addEventListener('DOMContentLoaded', () => {
     item.append(wrap);
   });
 });
+
+document.addEventListener('DOMContentLoaded',()=>{
+ const footer=document.querySelector('footer');if(!footer)return
+ const url='https://tsukanomarecords.pages.dev/'
+ if(!footer.querySelector('a[href="'+url+'"]')){const anchor=document.createElement('a');anchor.href=url;anchor.textContent='束の間 RECORDS ↗';anchor.style.cssText='display:inline-flex;align-items:center;min-height:44px;color:inherit';footer.append(anchor)}
+})

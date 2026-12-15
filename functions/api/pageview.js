@@ -1,5 +1,5 @@
 import { analyticsOrigin, pageviewPath } from "../../lib/pageview-routes.mjs";
-import { recordView, totalQuery } from "../../lib/pageview-store.mjs";
+import { japanDay, recordView, totalQuery } from "../../lib/pageview-store.mjs";
 
 const bot = /bot\b|crawler|spider|headless|lighthouse|preview|monitoring|slurp|curl|wget/i;
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
@@ -69,6 +69,14 @@ export async function onRequestPost({ env, request }) {
   }
 
   try {
+    if (event.kind !== undefined) {
+      if (!["stream", "booth", "site"].includes(event.kind)) return json({error:"invalid_event"},400);
+      await env.DB.batch([
+        env.DB.prepare("CREATE TABLE IF NOT EXISTS click_events(id TEXT PRIMARY KEY, day TEXT NOT NULL,path TEXT NOT NULL,kind TEXT NOT NULL)"),
+        env.DB.prepare("INSERT OR IGNORE INTO click_events VALUES(?,?,?,?)").bind(event.id,japanDay(now),path,event.kind)
+      ]);
+      return json({ok:true});
+    }
     const count = await recordView(env.DB, event.id, path, now, now + maxAge + 60_000);
     return json({ count });
   } catch (error) {
