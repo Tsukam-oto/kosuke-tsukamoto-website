@@ -10,7 +10,17 @@
       "; Path=/; Max-Age=" + (enabled ? "0" : "31536000") + "; SameSite=Lax; Secure";
   }
 
-  const count = document.getElementById("page-view-count");
+  let count = document.getElementById("page-view-count");
+  if (!count) {
+    const metric = document.createElement("small");
+    metric.style.cssText = "display:block;padding:1rem 5%;font:13px/1.6 sans-serif";
+    metric.textContent = "累計PV（ページ閲覧回数） ";
+    count = document.createElement("span");
+    count.textContent = "未取得";
+    metric.append(count);
+    (document.querySelector("footer") || document.body).append(metric);
+  }
+  count.title = "累計PV（ページ閲覧回数）";
   const updateCount = async (options = {}) => {
     try {
       const response = await fetch("/api/pageview", { cache: "no-store", ...options });
@@ -29,6 +39,17 @@
     if (count) updateCount();
     return;
   }
+
+  document.addEventListener("click", e => {
+    const link = e.target.closest?.("a[href]");
+    if (!link || !e.isTrusted || !/^https?:$/.test(link.protocol) || link.origin === location.origin) return;
+    const host = link.hostname;
+    const kind = host === "tsukanomarecords.booth.pm" ? "booth"
+      : ["tsukanomarecords.pages.dev","kosuke-tsukamoto-website.pages.dev"].includes(host) ? "site"
+      : ["link-map.jp","linkco.re","music.apple.com","open.spotify.com","music.youtube.com","music.amazon.co.jp"].includes(host) ? "stream" : null;
+    if (kind) fetch("/api/pageview",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({kind,id:crypto.randomUUID(),started:Date.now()})}).catch(()=>{});
+  }, true);
 
   function recordWhenVisible() {
     if (document.visibilityState !== "visible" || document.prerendering) return;

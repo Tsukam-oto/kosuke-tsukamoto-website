@@ -30,6 +30,14 @@ export async function onRequestGet({ request, env }) {
   const from = japanDay(now - (days - 1) * 86_400_000);
   const to = japanDay(now);
   try {
+    let clicks = [];
+    try {
+      const result = await env.DB.prepare("SELECT day,path,kind,COUNT(*) AS clicks FROM click_events WHERE day BETWEEN ? AND ? AND (? IS NULL OR path=?) GROUP BY day,path,kind ORDER BY day").bind(from,to,path||null,path||null);
+      const [rows] = await env.DB.batch([result]);
+      clicks = rows.results;
+    } catch(error) {
+      if (!isMissingTable(error,"click_events")) throw error;
+    }
     const trend = env.DB.prepare(path
       ? "SELECT day, views FROM pv_daily WHERE day BETWEEN ? AND ? AND path = ? ORDER BY day"
       : "SELECT day, SUM(views) AS views FROM pv_daily WHERE day BETWEEN ? AND ? GROUP BY day ORDER BY day");
@@ -47,6 +55,11 @@ export async function onRequestGet({ request, env }) {
     }
     return json({
       count, history: count - tracked.views, tracked, from, to,
+      clicks, monthly: timeline.results.reduce((months,row) => {
+        const key = row.day.slice(0,7);
+        months[key] = (months[key] || 0) + row.views;
+        return months;
+      }, {}),
       pages: pages.results, timeline: timeline.results
     });
   } catch (error) {

@@ -109,3 +109,11 @@ const filtered = await report({ env, request: new Request(reportUrl + "?days=90&
 assert.deepEqual((await filtered.json()).timeline, [{ day: japanDay(), views: 1 }]);
 assert.equal((await report({ env, request: new Request(reportUrl + "?days=999", { headers }) })).status, 400);
 console.log("PASS analytics routes, D1 migration, counter continuity, deduplication, bot/preview exclusion, and protected report");
+const send = (id,kind) => post(origin+"/",{},origin,JSON.stringify({id,kind,started:Date.now()}));
+for(let i=0;i<10;i++) await send(crypto.randomUUID());
+const clickId=crypto.randomUUID();
+for(let i=0;i<10;i++) assert.equal((await send(clickId,"stream")).status,200);
+const stats=await (await report({env,request:new Request(reportUrl,{headers})})).json();
+assert.equal(stats.count,3446);
+assert.equal(stats.clicks[0].clicks,1);
+assert.equal(stats.monthly[japanDay().slice(0,7)],11);
