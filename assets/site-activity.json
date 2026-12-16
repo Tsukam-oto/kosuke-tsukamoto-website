@@ -59,17 +59,17 @@
   ],
   "voice": {
     "received": 13,
-    "asOf": "2026-12-15",
+    "asOf": "2026-12-16",
     "basis": "verified-mail-notifications"
   },
   "views": {
     "youtube": {
-      "views": 2014,
-      "asOf": "2026-12-15"
+      "views": 2116,
+      "asOf": "2026-12-16"
     },
     "tiktok": {
-      "views": 4821,
-      "asOf": "2026-12-15"
+      "views": 4940,
+      "asOf": "2026-12-16"
     }
   }
 }
