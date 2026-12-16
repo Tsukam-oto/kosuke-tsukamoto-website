@@ -45,7 +45,22 @@
     if (!link || !e.isTrusted || !/^https?:$/.test(link.protocol) || link.origin === location.origin) return;
     const host = link.hostname;
     const kind = host === "tsukanomarecords.booth.pm" ? "booth"
-      : ["tsukanomarecords.pages.dev","kosuke-tsukamoto-website.pages.dev"].includes(host) ? "site"
+      : ["tsukanomarecords.pages.dev","kosuke-tsukamoto-website.pages.dev"].includes(host) ? ({
+        "/music/": "site_music",
+        "/releases/": "site_music",
+        "/scores/": "site_scores",
+        "/works/": "site_scores",
+        "/films/": "site_films",
+        "/lyric-clips/": "site_films",
+        "/education/": "site_education",
+        "/music-education/": "site_education",
+        "/music/first-ep/": "site_ep",
+        "/releases/2026-11-22/": "site_ep",
+        "/about/": "site_about",
+        "/profile/": "site_about",
+        "/contact/": "site_contact",
+        "/releases/2026-12-18-records/": "site_article"
+}[link.pathname] || "site")
       : ["link-map.jp","linkco.re","music.apple.com","open.spotify.com","music.youtube.com","music.amazon.co.jp"].includes(host) ? "stream" : null;
     if (kind) fetch("/api/pageview",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},
       body:JSON.stringify({kind,id:crypto.randomUUID(),started:Date.now()})}).catch(()=>{});
