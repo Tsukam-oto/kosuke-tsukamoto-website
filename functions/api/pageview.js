@@ -70,7 +70,7 @@ export async function onRequestPost({ env, request }) {
 
   try {
     if (event.kind !== undefined) {
-      if (!["stream", "booth", "site"].includes(event.kind)) return json({error:"invalid_event"},400);
+      if (!["stream", "booth", "site", "site_music", "site_scores", "site_films", "site_education", "site_ep", "site_about", "site_contact", "site_article"].includes(event.kind)) return json({error:"invalid_event"},400);
       await env.DB.batch([
         env.DB.prepare("CREATE TABLE IF NOT EXISTS click_events(id TEXT PRIMARY KEY, day TEXT NOT NULL,path TEXT NOT NULL,kind TEXT NOT NULL)"),
         env.DB.prepare("INSERT OR IGNORE INTO click_events VALUES(?,?,?,?)").bind(event.id,japanDay(now),path,event.kind)
