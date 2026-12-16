@@ -104,3 +104,5 @@
 .editor-rulebook a:hover{background:#dfebe0}
 .editor-rulebook .rulebook-status{grid-column:1/-1;padding:9px 12px;background:#fafbf7;border-left:3px solid #a9bdae;border-radius:4px;font-size:11px;margin:1px 0 0}
 @media(max-width:780px){.editor-rulebook{grid-template-columns:1fr;padding:14px 13px;gap:9px}.editor-rulebook>div:nth-child(2){display:grid;grid-template-columns:1fr 1fr;gap:7px}.editor-rulebook a{text-align:center;white-space:normal;font-size:11px}.editor-rulebook .rulebook-status{grid-column:auto}}
+
+.auth.error{overflow-wrap:anywhere}

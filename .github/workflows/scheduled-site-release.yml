@@ -1,11 +1,6 @@
 name: Scheduled site release gate
 
 on:
-  schedule:
-    # 2026-11-22 JST: 00:00, then safety retries if GitHub scheduling is delayed or dropped.
-    # UTC date is 2026-11-21 for these cron entries.
-    - cron: '0,7,17,27,37,47,57 15 21 11 *'
-    - cron: '13,43 16-17 21 11 *'
   workflow_dispatch:
     inputs:
       prearm_midnight:
