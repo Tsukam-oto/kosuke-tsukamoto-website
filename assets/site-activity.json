@@ -2,6 +2,11 @@
   "schema": 1,
   "youtube": [
     {
+      "id": "-c-Fe5FzSY8",
+      "title": "束元康介「これから」｜Lyric Clip 03",
+      "publishedAt": "2026-12-16T09:00:10+00:00"
+    },
+    {
       "id": "DiG48EAbDX0",
       "title": "束元康介「これからも」｜PIANO SESSION 25分【勉強・作業用BGM】",
       "publishedAt": "2026-12-15T09:30:25+00:00"
@@ -59,17 +64,17 @@
   ],
   "voice": {
     "received": 13,
-    "asOf": "2026-12-16",
+    "asOf": "2026-12-17",
     "basis": "verified-mail-notifications"
   },
   "views": {
     "youtube": {
-      "views": 2116,
-      "asOf": "2026-12-16"
+      "views": 2142,
+      "asOf": "2026-12-17"
     },
     "tiktok": {
-      "views": 4940,
-      "asOf": "2026-12-16"
+      "views": 5089,
+      "asOf": "2026-12-17"
     }
   }
 }
