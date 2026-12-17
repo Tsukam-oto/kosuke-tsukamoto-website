@@ -536,14 +536,14 @@ async function checkSiteActivity(browser,engine){
   await page.route("**/assets/site-activity.json",route=>route.fulfill({json:mock}));
   await page.goto(BASE+"/",{waitUntil:"domcontentloaded"});
   await page.waitForFunction(()=>document.documentElement.dataset.activityReady==="true");
-  assert.deepEqual(await page.locator("#news > .wrap > .news-list > .news-item").evaluateAll(rows=>rows.map(x=>x.id)),["youtube-sh1ZZZ8I-xQ","release-date-topic","lyric-clip-01-topic"]);
+  assert.deepEqual(await page.locator("#news > .wrap > .news-list > .news-item").evaluateAll(rows=>rows.map(x=>x.id)),["dec18-RECORDS","dec18-RELEASE","youtube-sh1ZZZ8I-xQ"]);
   assert.equal(await page.locator("#news [data-youtube-id='IGanC1qqLKc']").count(),1,"manual and automatic clip deduplicated");
   assert.equal(await page.locator("#youtube-sh1ZZZ8I-xQ").count(),1);
   assert.equal(await page.locator("#youtube-future00000").count(),0);
   assert.equal(await page.locator("#news .topics-history #voices-new-topic").count(),1);
   assert.equal(await page.locator("#news .topics-history #youtube-9sHQVSQfBnc").count(),1);
-  assert.equal(await page.locator("#home-latest-primary").getAttribute("href"),"https://www.youtube.com/watch?v=sh1ZZZ8I-xQ");
-  assert.equal(await page.locator("#home-latest-date").getAttribute("datetime"),"2026-12-05");
+  assert.equal(await page.locator("#home-latest-primary").getAttribute("href"),BASE+"/releases/2026-12-18-records/");
+  assert.equal(await page.locator("#home-latest-date").getAttribute("datetime"),"2026-12-18");
   assert.equal(await page.locator("#social-views-total").innerText(),"3,542 回");
   assert.equal(await page.locator("#social-views-youtube").innerText(),"1,207");
   assert.equal(await page.locator("#social-views-tiktok").innerText(),"2,335");
@@ -768,7 +768,7 @@ async function checkHomepage(browser,engine){
     assert.equal(await page.locator("#first-single-topic").getAttribute("hidden"),null,"Nov22 EP news is published");
     assert.equal(await page.locator("#artwork-contest-topic").getAttribute("hidden"),null,"Nov22 artwork project is public");
     assert.equal(await page.locator("#news .topics-history").evaluate(el=>el.open),false,"past announcements initially collapsed");
-    assert.ok((await modal.innerText()).includes("2026年12月18日（金）配信予定"));
+    assert.ok((await modal.innerText()).includes("2026年12月18日（金）配信開始"));
     assert.equal(await page.locator(".release-announcement-content h2").innerText(),"配信決定。");
     await page.locator("#first-single-announcement-close").click();
     assert.equal(await modal.isVisible(),false,"popup closes");
@@ -797,7 +797,7 @@ async function checkReleaseMetadata(browser,engine){
  await home.goto(BASE+"/",{waitUntil:"domcontentloaded"});
  assert.equal(await home.locator('meta[property="og:image"]').getAttribute("content"),expected,"homepage shares EP artwork");
  assert.ok((await home.locator('meta[property="og:title"]').getAttribute("content")).includes("1st EP"),"homepage preview announces the EP");
- assert.ok((await home.locator('meta[property="og:description"]').getAttribute("content")).includes("2026年12月18日（金）配信予定"),"social metadata announces the scheduled date");
+ assert.ok((await home.locator('meta[property="og:description"]').getAttribute("content")).includes("2026年12月18日（金）配信開始"),"social metadata announces the scheduled date");
  await home.close();
  log(engine+" release metadata","1200x630 social artwork configured on three pages");
 }
@@ -864,12 +864,12 @@ async function testEngine(engineType,engine){
    await firstTrack.locator("summary").click();
    assert.equal(await firstTrack.evaluate(el=>el.open),false,"details can be collapsed again");
 
-   assert.equal(await page.locator(".hero h1").innerText(),"配信日決定。","release-date announcement is the primary heading");
+   assert.equal(await page.locator(".hero h1").innerText(),"配信開始。","release-date announcement is the primary heading");
    assert.equal(await page.locator(".release-date-display time").getAttribute("datetime"),"2026-12-18");
    assert.equal(await page.locator('.release-music-link a[href="https://link-map.jp/links/g0cbpeV-"]').count(),1,"official listening link");
    assert.ok((await page.locator(".release-work-title").innerText()).replace(/\s/g,"").includes("あなたと、これから、これからも"));
    assert.ok((await page.locator(".hero .summary").innerText()).includes("全6曲の1st EP"));
-   assert.ok((await page.locator(".hero .summary").innerText()).includes("2026年12月18日（金）配信予定"));
+   assert.ok((await page.locator(".hero .summary").innerText()).includes("2026年12月18日（金）配信開始"));
    const heroLinks=page.locator(".release-hero-actions a");
    assert.deepEqual((await heroLinks.allTextContents()).map(s=>s.replace(/\s+/g," ").trim()),["EPについて読む","ティザーを見る","Lyric Clip 01を見る","ひとことを送る","YouTubeチャンネルを見る","TikTokを見る"]);
     assert.equal(await page.locator('.release-hero-actions a[href="#lyric-clips"]').count(),1,"Lyric Clip 01 anchor is present");
