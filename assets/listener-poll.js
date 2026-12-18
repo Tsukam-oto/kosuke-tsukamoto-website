@@ -32,7 +32,7 @@ for(const section of sections){
   busy=true;
   showAll("回答を送信しています…",choice,true);
   const data=new FormData();
-  data.set("_subject","LISTENER POLL｜心に残った一曲");
+  data.set("_subject","LISTENER POLL｜好きな曲");
   data.set("category","LISTENER POLL / 投票");
   data.set("project","listener-poll");
   data.set("poll_id",config.id);
