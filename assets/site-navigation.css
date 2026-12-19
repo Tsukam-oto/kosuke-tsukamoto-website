@@ -34,3 +34,6 @@
 .site-menu nav .site-nav-jp{font-family:var(--site-type-sans,Arial,sans-serif);font-size:14px;font-weight:500;line-height:1.45}
 .site-menu nav .site-nav-en{font:500 10px/1.4 Arial,sans-serif;color:#666;letter-spacing:.05em}
 .site-menu nav a[aria-current=page]{background:#e4e4e1}
+
+/* Keep the shared menu usable on short screens. */
+.site-header .site-menu nav{max-height:calc(100dvh - 100px);overflow-y:auto;overscroll-behavior:contain}

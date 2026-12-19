@@ -2,15 +2,16 @@ document.addEventListener('DOMContentLoaded',()=>{
   const menu=document.querySelector('.site-menu');if(!menu)return;
   const panel=menu.querySelector('nav');
   if(panel){
-    const routes=[["/releases/","配信作品","RELEASES"],["https://tsukanomarecords.pages.dev/","束の間 RECORDS","自主制作・出版レーベル（外部）"],["/music-education/","創作プロジェクト","CREATIVE PROJECT"],["/special-thanks/","制作・演奏への感謝","SPECIAL THANKS"],["/works/","作品集","WORKS"],["/lyrics/","詩集","LYRICS"],["/#lyric-box","言葉の組み合わせ","LYRIC BOX"],["/voice-box/","言葉を届ける","VOICE BOX"],["/profile/","プロフィール","PROFILE"],["/contact/","お問い合わせ","CONTACT"]];
+    const routes=[["/releases/","配信作品","RELEASES"],["/lyric-clips/","映像","LYRIC CLIPS"],["https://tsukanomarecords.pages.dev/","束の間 RECORDS","自主制作・出版レーベル（外部）"],["/music-education/","創作プロジェクト","CREATIVE PROJECT"],["/special-thanks/","制作・演奏への感謝","SPECIAL THANKS"],["/works/","作品集","WORKS"],["/lyrics/","詩集","LYRICS"],["/#lyric-box","言葉の組み合わせ","LYRIC BOX"],["/voice-box/","言葉を届ける","VOICE BOX"],["/profile/","プロフィール","PROFILE"],["/contact/","お問い合わせ","CONTACT"]];
     const links=Array.from(panel.querySelectorAll('a[href]'));
     for(const [href,jp,en] of routes){
       let link=links.find(a=>a.getAttribute('href')===href);
-      if(!link&&(href==='/releases/'||href==='https://tsukanomarecords.pages.dev/')){link=document.createElement('a');link.href=href;}
+      if(!link){link=document.createElement('a');link.href=href;}
       if(!link)continue;
       const label=document.createElement('span');label.className='site-nav-jp';label.textContent=jp;
       const subtitle=document.createElement('span');subtitle.className='site-nav-en';subtitle.textContent=en;
       link.replaceChildren(label,subtitle);panel.append(link);
+      if(href.startsWith('/')&&!href.includes('#')&&href===window.location.pathname.replace(/\/+$/, '/'))link.setAttribute('aria-current','page');
     }
   }
   menu.addEventListener('click',e=>{if(e.target.closest('a'))menu.open=false;});
