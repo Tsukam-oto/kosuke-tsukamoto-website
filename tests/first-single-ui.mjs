@@ -864,16 +864,16 @@ async function testEngine(engineType,engine){
    await firstTrack.locator("summary").click();
    assert.equal(await firstTrack.evaluate(el=>el.open),false,"details can be collapsed again");
 
-   assert.equal(await page.locator(".hero h1").innerText(),"配信開始。","release-date announcement is the primary heading");
+   assert.equal((await page.locator(".hero h1").innerText()).replace(/\s/g,""),"あなたと、これから、これからも","the release title is the primary heading");
    assert.equal(await page.locator(".release-date-display time").getAttribute("datetime"),"2026-12-18");
    assert.equal(await page.locator('.release-music-link a[href="https://link-map.jp/links/g0cbpeV-"]').count(),1,"official listening link");
-   assert.ok((await page.locator(".release-work-title").innerText()).replace(/\s/g,"").includes("あなたと、これから、これからも"));
+   assert.ok((await page.locator(".release-date-display").innerText()).includes("配信開始"));
    assert.ok((await page.locator(".hero .summary").innerText()).includes("全6曲の1st EP"));
-   assert.ok((await page.locator(".hero .summary").innerText()).includes("2026年12月18日（金）配信開始"));
+   assert.ok((await page.locator(".hero .summary").innerText()).includes("配信中"));
    const heroLinks=page.locator(".release-hero-actions a");
-   assert.deepEqual((await heroLinks.allTextContents()).map(s=>s.replace(/\s+/g," ").trim()),["EPについて読む","ティザーを見る","Lyric Clip 01を見る","ひとことを送る","YouTubeチャンネルを見る","TikTokを見る"]);
-    assert.equal(await page.locator('.release-hero-actions a[href="#lyric-clips"]').count(),1,"Lyric Clip 01 anchor is present");
-   assert.equal(await page.locator("#artwork-project a[href=\"/voice-box/\"]").count(),1,"anonymous feedback is reachable");
+   assert.deepEqual((await heroLinks.allTextContents()).map(s=>s.replace(/\s+/g," ").trim()),["EPを聴く","収録曲・歌詞","制作背景","ティザーを見る","映像を見る","ひとことを送る","ジャケット募集","YouTubeチャンネルを見る","TikTokを見る"]);
+    assert.equal(await page.locator('.release-hero-actions a[href="#lyric-clips"]').count(),1,"video section anchor is present");
+   assert.equal(await page.locator("#artwork-project #ep-feedback-form").count(),1,"anonymous feedback is reachable");
    assert.equal(await page.locator("#artwork-project a[href=\"/releases/artwork-project/\"]").count(),1,"artwork participation is distinct");
    const decorativeArrows=await page.locator("a[href], button").evaluateAll(nodes=>nodes.filter(el=>/[↗↓→]/.test(el.textContent)).map(el=>el.textContent.trim()));
    assert.deepEqual(decorativeArrows,[],"EP contains no decorative link or button arrows");
