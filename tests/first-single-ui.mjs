@@ -891,7 +891,7 @@ async function testEngine(engineType,engine){
    assert.ok((await page.locator("#listen .credit-line").innerText()).includes("全6曲"),"EP track count is accurate");
    assert.equal(await page.locator("#preview").count(),0,"premature preview removed");
    assert.equal(await page.locator("h2:has-text('まず、音楽から。')").count(),0,"unwanted heading removed");
-   assert.equal(await page.locator(".hero + .editorial-note").count(),1,"statement follows jacket directly");
+   assert.equal(await page.locator(".hero ~ #for-this-release.editorial-note").count(),1,"the editorial statement follows the release hero");
    const fontSize=await page.locator(".release-words").evaluate(el=>parseFloat(getComputedStyle(el).fontSize));
    assert.ok(fontSize>=15,"release statement is visually legible at width "+width);
    if(width===375||width===768||width===1440){
