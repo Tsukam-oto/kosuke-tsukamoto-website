@@ -1,8 +1,3 @@
-const VOICE_SUBJECTS = new Set([
-  "VOICE BOXから新しい投稿が届きました",
-  "1st EP｜あなたと、これから、これからも｜感想",
-]);
-
 function doPost(event) {
   const properties = PropertiesService.getScriptProperties();
   const expected = properties.getProperty("ACTIVITY_GMAIL_KEY");
@@ -19,7 +14,8 @@ function doPost(event) {
     if (!account || Gmail.Users.getProfile("me").emailAddress !== account) {
       return activityResponse({error: "account"});
     }
-    return activityResponse({received: countActivityNotices()});
+    const counts = countActivityNotices();
+    return activityResponse({received: counts.voice + counts.ep, receipts: counts});
   } catch (_) {
     return activityResponse({error: "gmail"});
   }
@@ -36,7 +32,14 @@ function activityKeyMatches(expected, supplied) {
 }
 
 function countActivityNotices() {
-  const subjects = Array.from(VOICE_SUBJECTS, subject => 'subject:"' + subject + '"').join(" ");
+  const kinds = new Map([
+    ["VOICE BOXから新しい投稿が届きました", "voice"],
+    ["1st EP｜あなたと、これから、これからも｜感想", "ep"],
+    ["ARTWORK PROJECT｜制作希望メッセージ", "artwork"],
+    ["LISTENER POLL｜好きな曲", "poll"],
+  ]);
+  const counts = {voice: 0, ep: 0, artwork: 0, poll: 0};
+  const subjects = Array.from(kinds.keys(), subject => 'subject:"' + subject + '"').join(" ");
   const query = "from:noreply@formspree.io -in:spam -in:trash -label:activity-sync-exclude {" + subjects + "}";
   const notices = new Set();
   const tokens = new Set();
@@ -54,14 +57,17 @@ function countActivityNotices() {
       const headers = new Map(message.payload.headers.map(header => [header.name.toLowerCase(), header.value]));
       const from = headers.get("from") || "";
       if (!/^(?:[^<>]*<noreply@formspree\.io>|noreply@formspree\.io)\s*$/i.test(from)) continue;
-      if (!VOICE_SUBJECTS.has((headers.get("subject") || "").trim())) continue;
-      notices.add(headers.get("message-id")?.trim() || result.id);
+      const kind = kinds.get((headers.get("subject") || "").trim());
+      const id = headers.get("message-id")?.trim() || result.id;
+      if (!kind || notices.has(id)) continue;
+      notices.add(id);
+      counts[kind]++;
     }
     pageToken = page.nextPageToken;
     if (tokens.has(pageToken)) throw new Error("Repeated Gmail page token");
     if (pageToken) tokens.add(pageToken);
   } while (pageToken);
-  return notices.size;
+  return counts;
 }
 
 function activityResponse(result) {
