@@ -276,7 +276,8 @@ async function checkEPFeedback(browser,engine){
   assert.equal(await form.count(),1,engine+" one dedicated EP feedback form");
   assert.equal(await form.getAttribute("method"),"POST");
   assert.equal(await form.getAttribute("action"),"https://formspree.io/f/xbgjraga");
-  assert.equal(await page.locator('.release-feedback-link[href="#ep-message"]').count(),1,"EP hero links directly to feedback");
+  assert.equal(await page.locator('.release-hero-actions .release-feedback-link[href="#ep-message"]').count(),1,"EP hero links directly to feedback");
+  assert.equal(await page.locator('#listen .release-feedback-link[href="#ep-message"]').count(),1,"EP listening section also links directly to feedback");
   assert.equal(await form.locator('input[name="email"]').count(),0,"no contact info required from commenters");
   assert.equal(await form.locator('textarea[name="voice"]').getAttribute("required"),"","EP feedback text required");
   assert.equal(await form.locator('input[name="publication"]:checked').getAttribute("value"),"掲載しない","default to no public sharing");
@@ -288,6 +289,8 @@ async function checkEPFeedback(browser,engine){
  const page=await browser.newPage({viewport:{width:390,height:844},reducedMotion:"reduce"});
  await page.goto(BASE+"/releases/2026-11-22/",{waitUntil:"domcontentloaded"});
  await page.locator("#ep-feedback-message").fill("ティザーを見ました。配信が楽しみです。");
+ await page.locator("#ep-feedback-form details summary").click();
+ await page.locator("#ep-feedback-track").selectOption({label:"これから"});
  await page.locator("#ep-feedback-name").fill("音楽ファン");
  await page.locator('#ep-feedback-form input[name="publication"][value="匿名で掲載してよい"]').check();
  assert.equal(await page.locator("#ep-feedback-form").evaluate(el=>el.checkValidity()),true);
@@ -300,7 +303,7 @@ async function checkEPFeedback(browser,engine){
  await page.locator("#ep-feedback-form button[type=submit]").click();
  await page.locator("#ep-feedback-status[data-state=success]").waitFor();
  assert.equal(posts.length,1,"EP feedback submitted exactly once");
- for(const value of ["first-ep-2026-11-22","1st EP / 感想・メッセージ","あなたと、これから、これからも","ティザーを見ました。配信が楽しみです。","音楽ファン","匿名で掲載してよい"]){
+ for(const value of ["first-ep-2026-11-22","1st EP / 感想・メッセージ","あなたと、これから、これからも","ティザーを見ました。配信が楽しみです。","これから","音楽ファン","匿名で掲載してよい"]){
   assert.ok(posts[0].includes(value),"EP FormData contains "+value);
  }
  assert.equal(await page.locator("#ep-feedback-form button[type=submit]").isDisabled(),true,"sent form locked to prevent duplicates");
