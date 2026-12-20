@@ -925,7 +925,8 @@ async function testEngine(engineType,engine){
     const reach=p.locator("#listener-reach");
     await reach.locator(".listener-reach-row").first().waitFor();
     assert.deepEqual(await reach.locator(".listener-reach-count").allTextContents(),["65人","63人"]);
-    assert.equal(await reach.locator(".listener-reach-person").count(),128);
+    assert.equal(await reach.locator(".listener-reach-person, .listener-reach-people, img, svg").count(),0,"typography only");
+    assert.equal(await reach.locator(".listener-reach-phrase").count(),1,"shared scale is not repeated");
     assert.equal(await reach.locator(".listener-reach-phrase").first().textContent(),"教室ひとつ分を越えて。");
     const form=p.locator("#home-quick-voice");
     assert.equal(await form.locator('[name="publication"]').inputValue(),"掲載しない");
