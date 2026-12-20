@@ -39,27 +39,17 @@
         const row = document.createElement("div");
         row.className = "listener-reach-row";
         row.append(element("p","listener-reach-platform",labels[key]),element("p","listener-reach-phrase",scale(n)),element("p","listener-reach-count",n.toLocaleString("ja-JP")+"人"));
-        if (n > 0) {
-          let unit = 1;
-          while (Math.ceil(n/unit) > 100) unit *= 10;
-          const icons = Math.ceil(n/unit);
-          const grid = document.createElement("div");
-          grid.className = "listener-reach-people";
-          grid.setAttribute("aria-hidden","true");
-          for (let i=0;i<icons;i++) {
-            const icon = document.createElement("span");
-            icon.className = "listener-reach-person";
-            if ((i+1)*unit > n) icon.classList.add("is-partial");
-            grid.appendChild(icon);
-          }
-          row.append(grid);
-          if (unit > 1) row.append(element("p","listener-reach-date","1人型＝"+unit.toLocaleString("ja-JP")+"人（端数は薄く表示）"));
-        }
         row.append(element("p","listener-reach-date",item.asOf.replaceAll("-",".")+" 確認"));
         rows.append(row);
       }
       if (rows.childNodes.length) {
-        list.replaceChildren(rows);
+        const phrases = [...rows.querySelectorAll(".listener-reach-phrase")];
+        if (phrases.length === 2 && phrases[0].textContent === phrases[1].textContent) {
+          list.replaceChildren(element("p","listener-reach-phrase",phrases[0].textContent),rows);
+          phrases.forEach(phrase => phrase.remove());
+        } else {
+          list.replaceChildren(rows);
+        }
         list.hidden = false;
         host.querySelector("[data-reach-empty]").hidden = true;
       }
