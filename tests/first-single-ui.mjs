@@ -779,7 +779,7 @@ async function checkHomepage(browser,engine){
     assert.equal(await page.locator("#artwork-contest-topic").getAttribute("hidden"),null,"Nov22 artwork project is public");
     assert.equal(await page.locator("#news .topics-history").evaluate(el=>el.open),false,"past announcements initially collapsed");
     assert.ok((await modal.innerText()).includes("2026年12月18日（金）配信開始"));
-    assert.equal(await page.locator(".release-announcement-content h2").innerText(),"配信決定。");
+    assert.equal(await page.locator(".release-announcement-content h2").innerText(),"配信開始。","historical preview uses the current release copy");
     await page.locator("#first-single-announcement-close").click();
     assert.equal(await modal.isVisible(),false,"popup closes");
     await page.locator("#news .topics-history summary").click();
