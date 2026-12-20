@@ -19,6 +19,11 @@ on:
       - '**/*.html'
       - 'tests/pageview.mjs'
       - 'tests/first-single-ui.mjs'
+      - 'tests/activity-data-ui.mjs'
+      - 'assets/ep-video-list.js'
+      - 'assets/listener-poll.js'
+      - 'assets/form-submit-feedback.js'
+      - 'assets/site-navigation.*'
       - '.github/workflows/first-single-ui.yml'
       - '.github/workflows/activity-publish.yml'
       - '.github/scripts/activity-publish.cjs'
@@ -40,6 +45,22 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Classify exact activity JSON-only changes
+        id: scope
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          ACTIVITY_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          data_only=false
+          if [[ "$EVENT_NAME" == pull_request && "$ACTIVITY_BASE_SHA" =~ ^[0-9a-f]{40}$ ]] &&
+             git merge-base --is-ancestor "$ACTIVITY_BASE_SHA" HEAD &&
+             [[ "$(git diff --name-only "$ACTIVITY_BASE_SHA" HEAD)" == "assets/site-activity.json" ]]; then
+            data_only=true
+          fi
+          echo "data_only=$data_only" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -48,6 +69,7 @@ jobs:
           node --test tests/activity-publish.cjs
           PYTHONDONTWRITEBYTECODE=1 python3 tests/activity-sync.py
       - name: Test D1 migration and pageview integrity
+        if: steps.scope.outputs.data_only != 'true'
         run: node tests/pageview.mjs
       - name: Install browsers for Chromium and Safari-engine checks
         run: |
@@ -57,7 +79,13 @@ jobs:
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/first-single-http.log 2>&1 &
           sleep 3
+      - name: Test verified activity JSON transition and rendering
+        if: steps.scope.outputs.data_only == 'true'
+        env:
+          ACTIVITY_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: node tests/activity-data-ui.mjs
       - name: Test width, hidden message, share images, poetry, and release announcement
+        if: steps.scope.outputs.data_only != 'true'
         run: node tests/first-single-ui.mjs
       - name: Upload temporary private review screenshots
         if: always()
