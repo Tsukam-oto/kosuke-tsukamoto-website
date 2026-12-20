@@ -326,6 +326,7 @@ async function checkFeedbackHandling(browser,engine){
   assert.equal(await form.getAttribute("data-ajax-feedback"),"","shared handler is installed");
   assert.equal(await page.locator(item.status).getAttribute("role"),"status","accessible submission status");
   if(item.selector==="#voice-form"){
+   await form.locator("details.voice-optional summary").click();
    await page.locator("#voice-theme").selectOption({label:"作品の感想"});
    assert.equal(await form.locator('input[name="publication"]:checked').getAttribute("value"),"掲載しない","privacy by default");
   }
