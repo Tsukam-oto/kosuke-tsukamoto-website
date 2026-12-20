@@ -15,7 +15,14 @@ function validDate(day, today) {
 function validate(data, now=Date.now()) {
   const today = new Date(now + 9*3600000).toISOString().slice(0,10);
   const nonnegative = n=>Number.isSafeInteger(n)&&n>=0;
-  requireValid(keys(data,"schema,youtube,voice,views") && data.schema===1 && Array.isArray(data.youtube),"schema");
+  requireValid((keys(data,"schema,youtube,voice,views") || keys(data,"schema,youtube,voice,views,reach")) && data.schema===1 && Array.isArray(data.youtube),"schema");
+  if (Object.hasOwn(data,"reach")) {
+    requireValid(keys(data.reach,"youtube,tiktok"),"reach schema");
+    for (const key of ["youtube","tiktok"]) {
+      const row=data.reach[key];
+      requireValid(row===null || (keys(row,"count,asOf") && nonnegative(row.count) && validDate(row.asOf,today)),"reach count or date");
+    }
+  }
   const ids = new Set();
   for (const row of data.youtube) {
     requireValid(keys(row,"id,title,publishedAt") && typeof row.id==="string" && /^[A-Za-z0-9_-]{11}$/.test(row.id) && !ids.has(row.id),"video id");
@@ -33,6 +40,13 @@ function validate(data, now=Date.now()) {
 }
 function validateTransition(previous,next,now=Date.now()) {
   validate(previous,now);validate(next,now);
+  if (previous.reach) {
+    requireValid(next.reach,"reach history missing");
+    for (const key of ["youtube","tiktok"]) {
+      const old=previous.reach[key], row=next.reach[key];
+      if (old) requireValid(row && row.asOf>=old.asOf && (row.asOf>old.asOf || row.count>=old.count),"reach observation rollback");
+    }
+  }
   const ids = new Map(next.youtube.map(row=>[row.id,row]));
   for(const old of previous.youtube) requireValid(ids.get(old.id)?.publishedAt===old.publishedAt,"historical video removed or publication date changed");
   requireValid(next.voice.received>=previous.voice.received && next.voice.asOf>=previous.voice.asOf,"voice rollback");

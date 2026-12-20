@@ -103,6 +103,32 @@ def youtube_views(_now):
     return count(channel["statistics"]["viewCount"])
 
 
+def youtube_subscribers(_now):
+    channel = youtube_channel("statistics", "items(id,statistics(subscriberCount,hiddenSubscriberCount))")
+    stats = channel["statistics"]
+    need(stats.get("hiddenSubscriberCount") is False, "YouTube subscriber count is hidden or unavailable")
+    return count(stats["subscriberCount"])
+
+
+def tiktok_followers(now):
+    account = setting("WINDSOR_TIKTOK_ACCOUNT")
+    day = now.astimezone(JST).date().isoformat()
+    payload = get_json("https://connectors.windsor.ai/tiktok_organic", {
+        "api_key": setting("WINDSOR_API_KEY"), "select_accounts": account,
+        "fields": "account_id,total_followers_count", "date_from": day, "date_to": day,
+        "_max_rows": 10,
+    })
+    need(not payload.get("error") and payload.get("status") in (None, "done", "success"),
+         "Windsor follower query unavailable")
+    rows = payload.get("data")
+    need(isinstance(rows, list) and len(rows) == 1 and
+         (payload.get("total_rows") is None or count(payload["total_rows"]) == 1) and
+         not any(payload.get(k) for k in ("next_page", "next_page_token", "next_cursor", "has_more", "truncated")),
+         "TikTok follower total is missing or ambiguous")
+    need(str(rows[0]["account_id"]) == account, "TikTok follower account mismatch")
+    return count(rows[0]["total_followers_count"])
+
+
 def youtube_video_evidence(history, known_ids):
     ids = {row["id"] for row in history}
     channel = youtube_channel("statistics", "items(id,statistics(videoCount))")
@@ -301,6 +327,8 @@ def summarize(previous, lookups, prior_status, now):
         "youtube_views": previous["views"]["youtube"]["asOf"],
         "tiktok_views": previous["views"]["tiktok"]["asOf"],
         "formspree_comments": previous["voice"]["asOf"],
+        "youtube_subscribers": (previous.get("reach", {}).get("youtube") or {}).get("asOf"),
+        "tiktok_followers": (previous.get("reach", {}).get("tiktok") or {}).get("asOf"),
     }
     with ThreadPoolExecutor(max_workers=4) as pool:
         futures = {name: pool.submit(lookup, now) for name, lookup in lookups.items()}
@@ -337,6 +365,16 @@ def summarize(previous, lookups, prior_status, now):
                         saved[row["id"]] = {**row, "publishedAt": old["publishedAt"]} if old else row
                     proposed["youtube"] = sorted(saved.values(),
                                                   key=lambda row: timestamp(row["publishedAt"]), reverse=True)
+                elif name in ("youtube_subscribers", "tiktok_followers"):
+                    source = "youtube" if name == "youtube_subscribers" else "tiktok"
+                    reach = proposed.setdefault("reach", {"youtube": None, "tiktok": None})
+                    old = reach[source]
+                    value = count(value)
+                    need(old is None or day >= old["asOf"], "reach observation date decreased")
+                    # Unlike cumulative views, current follower counts may legitimately decrease.
+                    need(old is None or day > old["asOf"] or value >= old["count"],
+                         "same-day follower decrease held until a newer observation")
+                    reach[source] = {"count": value, "asOf": day}
                 else:
                     metric = "received" if name == "formspree_comments" else "views"
                     source = {"youtube_views": "youtube", "tiktok_views": "tiktok"}.get(name)
@@ -364,7 +402,8 @@ def main():
     old = json.loads(DATA.read_text(encoding="utf-8"))
     prior_status = json.loads(args.previous_status.read_text()) if args.previous_status.is_file() else {}
     new, status = summarize(old, {"youtube_history": youtube_history, "youtube_views": youtube_views,
-                                  "tiktok_views": tiktok_views, "formspree_comments": comment_count},
+                                  "tiktok_views": tiktok_views, "formspree_comments": comment_count,
+                                  "youtube_subscribers": youtube_subscribers, "tiktok_followers": tiktok_followers},
                              prior_status, datetime.now(UTC))
     args.status.parent.mkdir(parents=True, exist_ok=True)
     args.status.write_text(json.dumps(status, indent=2) + "\n", encoding="utf-8")

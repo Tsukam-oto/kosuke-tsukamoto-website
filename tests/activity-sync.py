@@ -26,6 +26,37 @@ FIXTURE = {
 
 
 class ActivityTest(unittest.TestCase):
+    def test_reach_sources_independent_and_safe(self):
+        original = copy.deepcopy(FIXTURE)
+        original["reach"] = {"youtube": {"count": 65, "asOf": "2026-12-10"},
+                             "tiktok": {"count": 63, "asOf": "2026-12-10"}}
+        def offline(_):
+            raise sync.SourceError("offline")
+        updated, status = sync.summarize(original, {"youtube_subscribers": lambda _: 64,
+            "tiktok_followers": offline}, {}, NOW)
+        self.assertEqual(updated["reach"]["youtube"], {"count": 64, "asOf": "2026-12-11"})
+        self.assertEqual(updated["reach"]["tiktok"], original["reach"]["tiktok"])
+        self.assertEqual(status["tiktok_followers"]["result"], "failed")
+        self.assertEqual(updated["views"], original["views"])
+
+    def test_youtube_subscribers_rejects_hidden_count(self):
+        with patch.object(sync, "youtube_channel", return_value={"statistics": {
+            "subscriberCount": "65", "hiddenSubscriberCount": False}}):
+            self.assertEqual(sync.youtube_subscribers(NOW), 65)
+        with patch.object(sync, "youtube_channel", return_value={"statistics": {
+            "subscriberCount": "65", "hiddenSubscriberCount": True}}):
+            with self.assertRaises(sync.SourceError):
+                sync.youtube_subscribers(NOW)
+
+    def test_tiktok_followers_rejects_ambiguous_or_mismatched_account(self):
+        with patch.object(sync, "setting", return_value="expected"), patch.object(sync, "get_json",
+            return_value={"data": [{"account_id": "expected", "total_followers_count": 63}]}):
+            self.assertEqual(sync.tiktok_followers(NOW), 63)
+        with patch.object(sync, "setting", return_value="expected"), patch.object(sync, "get_json",
+            return_value={"data": [{"account_id": "other", "total_followers_count": 63}]}):
+            with self.assertRaises(sync.SourceError):
+                sync.tiktok_followers(NOW)
+
     def test_a_failed_source_keeps_its_value_date_and_last_success(self):
         original = copy.deepcopy(FIXTURE)
 

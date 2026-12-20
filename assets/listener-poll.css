@@ -11,3 +11,28 @@
 .listener-poll-note a{color:inherit;text-decoration:underline;font-size:inherit}
 .listener-poll-status:empty{display:none}
 @media(max-width:340px){.listener-poll-options{gap:4px}.listener-poll-options button{font-size:12px}}
+
+/* Optional listener feedback and follow links; scoped to the two release surfaces. */
+.listener-quick-voice,.listener-follow{box-sizing:border-box;min-width:0;margin:16px 0 0;padding:16px 0 0;border-top:1px solid #aaa;text-align:left}
+.listener-quick-voice h3,.listener-follow-title{font-size:16px;font-weight:500;line-height:1.5;margin:0 0 8px}
+.listener-quick-voice label,.listener-track-field label{display:block;font-size:14px;line-height:1.6;margin:8px 0 4px}
+.listener-quick-voice textarea,.listener-quick-voice select,.listener-track-field select{display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;min-height:44px;padding:8px;border:1px solid #777;border-radius:0;background:#fff;color:#111;font:inherit;font-size:16px}
+.listener-quick-voice textarea{min-height:88px;resize:vertical}
+.listener-quick-voice summary{cursor:pointer;min-height:44px;align-content:center;font-size:14px;line-height:1.5}
+.listener-quick-voice button{display:block;min-height:44px;width:100%;padding:8px 12px;border:1px solid #222;background:#222;color:#fff;font:inherit;font-size:14px;cursor:pointer}
+.listener-quick-voice button:disabled{opacity:.65;cursor:default}
+.listener-quick-voice .listener-quick-note,.listener-follow p:not(.listener-follow-title){margin:6px 0;font-size:12px;line-height:1.7}
+.listener-follow-links{display:flex;flex-wrap:wrap;gap:0 16px}
+.listener-follow-links a,.listener-voice-link{display:inline-flex;align-items:center;min-height:44px;font-size:14px;text-decoration:underline;text-underline-offset:3px;color:inherit;max-width:100%}
+.listener-quick-voice a{color:inherit;text-decoration:underline}
+.listener-quick-voice :focus-visible,.listener-follow a:focus-visible,.listener-track-field select:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.listener-track-field{margin:8px 0 12px}
+
+/* 届く距離: typography only, no illustrations or targets. */
+.listener-reach [data-reach-list]{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline}
+.listener-reach-row{flex:1 1 124px;min-width:0;margin:6px 0 10px}
+.listener-reach p.listener-reach-platform{font-size:12px;line-height:1.6;margin:0 0 3px}
+.listener-reach p.listener-reach-phrase{flex:0 0 100%;font-family:var(--site-type-serif,serif);font-size:16px;line-height:1.7;margin:4px 0 6px}
+.listener-reach p.listener-reach-count{font-size:20px;line-height:1.5;font-weight:500;font-variant-numeric:tabular-nums;margin:0 0 4px}
+.listener-reach p.listener-reach-date,.listener-reach p.listener-reach-note{font-size:12px;line-height:1.7}
+.listener-reach [hidden]{display:none!important}

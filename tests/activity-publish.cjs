@@ -30,3 +30,11 @@ test("only the configured GitHub App bot can publish a data PR", () => {
   assert.ok(!eligible({...appPr, changed_files:2}, repo, bot));
   assert.ok(!eligible({...appPr, head:{...appPr.head, repo:{full_name:"someone/fork"}}}, repo, bot));
 });
+
+
+test("reach snapshot: independent counts, legitimate later decreases, no stale dates or private fields",()=>{
+ const before=structuredClone(sample);before.reach={youtube:{count:65,asOf:"2026-12-09"},tiktok:{count:63,asOf:"2026-12-09"}};
+ const next=structuredClone(before);next.reach.youtube={count:64,asOf:"2026-12-10"};validateTransition(before,next,now);
+ for(const mutate of [d=>delete d.reach,d=>d.reach.youtube=null,d=>d.reach.youtube.asOf="2026-12-08",d=>d.reach.youtube.count=-1,d=>d.reach.youtube.email="private",d=>d.reach.youtube.asOf="2099-01-01"]){const bad=structuredClone(before);mutate(bad);assert.throws(()=>validateTransition(before,bad,now));}
+ const old=structuredClone(sample);validateTransition(old,before,now);
+});
