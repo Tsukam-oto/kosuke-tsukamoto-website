@@ -203,7 +203,7 @@ async function checkTeaser(browser,engine){
   await page.route("**/assets/releases/first-single-media.json",route=>route.fulfill({status:200,contentType:"application/json",body:JSON.stringify(fixture)}));
   await page.goto(BASE+"/releases/",{waitUntil:"domcontentloaded"});
   await page.locator("#releases-teaser-link").waitFor({state:"visible"});
-  assert.equal(await page.locator(".release-secondary-link").count(),5,"teaser, Lyric Clips, YouTube, TikTok and LinkMAP links are available");
+  assert.deepEqual((await page.locator("main .release-secondary-link").evaluateAll(nodes=>nodes.map(a=>a.getAttribute("href")))).sort(),["/releases/2026-11-22/#teaser","/releases/2026-11-22/#listener-poll-title","/lyric-clips/","https://www.youtube.com/channel/UC3mLzMQottVyAoX3goOAouA","https://www.tiktok.com/@tsukam.oto.kos","https://link-map.jp/links/g0cbpeV-","https://music.apple.com/jp/album/%E3%81%82%E3%81%AA%E3%81%9F%E3%81%A8-%E3%81%93%E3%82%8C%E3%81%8B%E3%82%89-%E3%81%93%E3%82%8C%E3%81%8B%E3%82%89%E3%82%82-ep/6840855201"].sort(),"all seven current catalog secondary destinations");
    assert.equal(await page.locator('.release-secondary-link[href="/lyric-clips/"]').count(),1,"Lyric Clips archive stays linked from releases");
   assert.equal(await page.locator('.release-secondary-link[href="https://www.tiktok.com/@tsukam.oto.kos"]').count(),1,"official TikTok destination remains available");
   assert.equal(await page.locator('.release-secondary-link[href="https://www.youtube.com/channel/UC3mLzMQottVyAoX3goOAouA"]').count(),1,"official YouTube destination remains available");
@@ -542,8 +542,9 @@ async function checkSiteActivity(browser,engine){
   assert.equal(await page.locator("#youtube-future00000").count(),0);
   assert.equal(await page.locator("#news .topics-history #voices-new-topic").count(),1);
   assert.equal(await page.locator("#news .topics-history #youtube-9sHQVSQfBnc").count(),1);
-  assert.equal(await page.locator("#home-latest-primary").getAttribute("href"),BASE+"/releases/2026-12-18-records/");
-  assert.equal(await page.locator("#home-latest-date").getAttribute("datetime"),"2026-12-18");
+  assert.equal(await page.locator("#home-latest-primary").count(),0,"duplicate latest strip stays removed");
+   assert.equal(await page.locator('#news #dec18-RECORDS a[href="/releases/2026-12-18-records/"]').count(),1,"release news retains its destination");
+  assert.equal(await page.locator("#news #dec18-RECORDS time").getAttribute("datetime"),"2026-12-18");
   assert.equal(await page.locator("#social-views-total").innerText(),"3,542 回");
   assert.equal(await page.locator("#social-views-youtube").innerText(),"1,207");
   assert.equal(await page.locator("#social-views-tiktok").innerText(),"2,335");
@@ -678,13 +679,22 @@ async function checkHomepage(browser,engine){
     assert.equal(await page.locator("#top > .home-ep-launch").count(),0,"old black EP banner is removed");
     assert.equal(await page.locator("#top > .home-feature-ep").count(),1,"EP appears once as compact feature");
     assert.equal(await page.locator("#top .home-feature-ep-date").getAttribute("datetime"),"2026-12-18");
-    assert.equal(await page.locator('#top .home-music-link[href="https://link-map.jp/links/g0cbpeV-"]').count(),1,"one official listening link on home");
+    assert.equal(await page.locator('#top .home-feature-ep-listen a[href="https://link-map.jp/links/g0cbpeV-"]').count(),1,"one LinkMAP destination in the EP frame");
+    const services=page.locator("#top .home-feature-ep-listen a");
+    assert.equal(await services.count(),5,"four service links and the studio article");
+    assert.equal(await services.filter({hasText:"Apple Musicで聴く"}).getAttribute("href"),"https://music.apple.com/jp/album/%E3%81%82%E3%81%AA%E3%81%9F%E3%81%A8-%E3%81%93%E3%82%8C%E3%81%8B%E3%82%89-%E3%81%93%E3%82%8C%E3%81%8B%E3%82%89%E3%82%82-ep/6840855201","owner-supplied Apple Music URL");
+    assert.equal(await services.evaluateAll(nodes=>new Set(nodes.map(a=>getComputedStyle(a).fontSize)).size),1,"services use equal-size links");
+    assert.equal(await page.locator("#top .ep-download-button").count(),0,"no oversized purchase button");
     assert.equal(await page.locator('#top .home-feature-ep-listen a[href="https://www.ucnuc.jp/blog/post079"]').count(),1,"UCNUC feature article accessible directly from EP frame");
-    assert.ok(await page.locator("#top .home-ep-studio-link").evaluate(el=>el.getBoundingClientRect().height)>=44,"UCNUC article touch target");
-    assert.ok((await page.locator("#home-latest-primary").innerText()).includes("12月18日"),"latest release date announcement");
+    assert.ok(await page.locator('#top .home-feature-ep-listen a[href="https://www.ucnuc.jp/blog/post079"]').evaluate(el=>el.getBoundingClientRect().height)>=44,"UCNUC article touch target");
+    assert.equal(await page.locator("#news #dec18-RELEASE time").getAttribute("datetime"),"2026-12-18","release date retained in news");
     assert.equal(await page.locator("#top > .home-creative-project").count(),1,"permanent central project feature");
     assert.deepEqual(await page.locator("#top .home-creative-project a").evaluateAll(nodes=>nodes.map(n=>n.getAttribute("href"))),["/music-education/"],"one central project overview link");
-    assert.equal(await page.locator("#top > .home-feature-artwork").count(),0,"jacket recruitment stays in EP detail and news");
+    assert.equal(await page.locator("#top > .home-feature-artwork").count(),0,"obsolete artwork banner stays removed");
+    assert.equal(await page.locator('#top > .home-artwork-call a[href="/releases/artwork-project/"]').count(),1,"approved compact recruitment call");
+    assert.match(await page.locator("#top .home-artwork-count").innerText(),/応募受付\s*\d+件/,"dated application count");
+    assert.equal(await page.locator("#spotify-listen iframe").count(),1,"artist Spotify embed");
+    assert.equal(await page.locator("#spotify-listen [data-listener-poll]").count(),1,"one listener poll");
     assert.equal(await page.locator("#top > .home-worklist").count(),0,"work categories belong on the works page");
     assert.equal(await page.locator("#top .hero .site05-entrances").count(),1,"protected four-entrance navigation is restored");
     assert.deepEqual(await page.locator("#top .site05-entrances a:not(.entrance-thanks)").evaluateAll(nodes=>nodes.map(n=>n.getAttribute("href"))),["/works/","/lyrics/","/music-education/","/voice-box/"],"four protected destinations");
@@ -701,9 +711,9 @@ async function checkHomepage(browser,engine){
       assert.ok(families.length>0&&families.every(f=>f.includes("Hiragino Mincho ProN")),"editorial entrance uses serif role: "+selector);
     }
 
-    assert.equal(await page.locator("#home-latest-primary").count(),1,"one latest update is featured");
+    assert.equal(await page.locator("#home-latest-primary").count(),0,"no duplicate latest headline");
     assert.equal(await page.locator("#home-latest-secondary").count(),0,"a second latest headline is not advertised");
-    assert.equal(await page.locator(".home-latest-name").innerText(),"最新");
+    assert.equal(await page.locator(".home-latest-update").count(),0,"obsolete latest strip stays removed");
     assert.equal(await page.locator("#news > .wrap > .news-list > .news-item").count(),3,"current TOPICS are compact");
     assert.equal(await page.locator("#news .topics-history").evaluate(el=>el.open),false,"previous updates remain collapsed");
     assert.equal(await page.locator("#lyric-draw").count(),1,"LYRIC BOX retains interaction");
@@ -712,7 +722,7 @@ async function checkHomepage(browser,engine){
       assert.ok(await page.locator('#top a[href="'+route+'"]').count(),engine+" at "+width+": route "+route+" is visible in homepage DOM");
     }
     const positions=await page.evaluate(()=>{
-      const selectors=[".home-feature-ep",".hero",".home-latest-update",".news",".home-creative-project",".lyric-box-section"];
+      const selectors=[".home-feature-ep",".home-artwork-call","#spotify-listen",".hero",".news",".home-creative-project",".lyric-box-section"];
       return selectors.map(selector=>document.querySelector("#top > "+selector).getBoundingClientRect().top);
     });
     assert.ok(positions.every((top,i)=>i===0||top>=positions[i-1]),engine+" at "+width+": main sections must be in visual order");
@@ -738,9 +748,9 @@ async function checkHomepage(browser,engine){
     const epHeight=await page.locator("#top > .home-feature-ep .home-feature-ep-link").evaluate(el=>el.getBoundingClientRect().height);
     assert.ok(epHeight>=44,engine+" at "+width+": EP link touch area");
     assert.equal(await page.locator("#top .home-feature-chevron").count(),0,"EP uses a readable text label instead of an arrow");
-    assert.deepEqual(await page.locator(".site-menu nav a").evaluateAll(nodes=>nodes.map(el=>el.getAttribute("href"))),["/releases/","https://tsukanomarecords.pages.dev/","/music-education/","/special-thanks/","/works/","/lyrics/","/#lyric-box","/voice-box/","/profile/","/contact/"],"primary destinations in shared menu");
+    assert.deepEqual(await page.locator(".site-menu nav a").evaluateAll(nodes=>nodes.map(el=>el.getAttribute("href"))),["/releases/","/lyric-clips/","https://tsukanomarecords.pages.dev/","/music-education/","/special-thanks/","/works/","/lyrics/","/#lyric-box","/voice-box/","/profile/","/contact/"],"primary destinations in shared menu");
     assert.equal(await page.locator(".site-menu nav a[href=\"/releases/\"]").count(),1,"one release menu destination");
-    assert.ok(await page.locator("#top .home-music-link").evaluate(el=>el.getBoundingClientRect().height)>=44,"LinkMAP touch area");
+    assert.ok(await page.locator('#top .home-feature-ep-listen a[href="https://link-map.jp/links/g0cbpeV-"]').evaluate(el=>el.getBoundingClientRect().height)>=44,"LinkMAP touch area");
     for(const a of await page.locator("#top .site05-entrances a").all()){
       const height=await a.evaluate(el=>el.getBoundingClientRect().height);
       assert.ok(height>=44,engine+" at "+width+": work link touch area");
@@ -769,7 +779,7 @@ async function checkHomepage(browser,engine){
     assert.equal(await page.locator("#artwork-contest-topic").getAttribute("hidden"),null,"Nov22 artwork project is public");
     assert.equal(await page.locator("#news .topics-history").evaluate(el=>el.open),false,"past announcements initially collapsed");
     assert.ok((await modal.innerText()).includes("2026年12月18日（金）配信開始"));
-    assert.equal(await page.locator(".release-announcement-content h2").innerText(),"配信決定。");
+    assert.equal(await page.locator(".release-announcement-content h2").innerText(),"配信開始。","historical preview uses the current release copy");
     await page.locator("#first-single-announcement-close").click();
     assert.equal(await modal.isVisible(),false,"popup closes");
     await page.locator("#news .topics-history summary").click();
@@ -864,16 +874,16 @@ async function testEngine(engineType,engine){
    await firstTrack.locator("summary").click();
    assert.equal(await firstTrack.evaluate(el=>el.open),false,"details can be collapsed again");
 
-   assert.equal(await page.locator(".hero h1").innerText(),"配信開始。","release-date announcement is the primary heading");
+   assert.equal((await page.locator(".hero h1").innerText()).replace(/\s/g,""),"あなたと、これから、これからも","the release title is the primary heading");
    assert.equal(await page.locator(".release-date-display time").getAttribute("datetime"),"2026-12-18");
    assert.equal(await page.locator('.release-music-link a[href="https://link-map.jp/links/g0cbpeV-"]').count(),1,"official listening link");
-   assert.ok((await page.locator(".release-work-title").innerText()).replace(/\s/g,"").includes("あなたと、これから、これからも"));
+   assert.ok((await page.locator(".release-date-display").innerText()).includes("配信開始"));
    assert.ok((await page.locator(".hero .summary").innerText()).includes("全6曲の1st EP"));
-   assert.ok((await page.locator(".hero .summary").innerText()).includes("2026年12月18日（金）配信開始"));
+   assert.ok((await page.locator(".hero .summary").innerText()).includes("配信中"));
    const heroLinks=page.locator(".release-hero-actions a");
-   assert.deepEqual((await heroLinks.allTextContents()).map(s=>s.replace(/\s+/g," ").trim()),["EPについて読む","ティザーを見る","Lyric Clip 01を見る","ひとことを送る","YouTubeチャンネルを見る","TikTokを見る"]);
-    assert.equal(await page.locator('.release-hero-actions a[href="#lyric-clips"]').count(),1,"Lyric Clip 01 anchor is present");
-   assert.equal(await page.locator("#artwork-project a[href=\"/voice-box/\"]").count(),1,"anonymous feedback is reachable");
+   assert.deepEqual((await heroLinks.allTextContents()).map(s=>s.replace(/\s+/g," ").trim()),["EPを聴く","収録曲・歌詞","制作背景","ティザーを見る","映像を見る","ひとことを送る","ジャケット募集","YouTubeチャンネルを見る","TikTokを見る"]);
+    assert.equal(await page.locator('.release-hero-actions a[href="#lyric-clips"]').count(),1,"video section anchor is present");
+   assert.equal(await page.locator("#artwork-project #ep-feedback-form").count(),1,"anonymous feedback is reachable");
    assert.equal(await page.locator("#artwork-project a[href=\"/releases/artwork-project/\"]").count(),1,"artwork participation is distinct");
    const decorativeArrows=await page.locator("a[href], button").evaluateAll(nodes=>nodes.filter(el=>/[↗↓→]/.test(el.textContent)).map(el=>el.textContent.trim()));
    assert.deepEqual(decorativeArrows,[],"EP contains no decorative link or button arrows");
@@ -891,7 +901,7 @@ async function testEngine(engineType,engine){
    assert.ok((await page.locator("#listen .credit-line").innerText()).includes("全6曲"),"EP track count is accurate");
    assert.equal(await page.locator("#preview").count(),0,"premature preview removed");
    assert.equal(await page.locator("h2:has-text('まず、音楽から。')").count(),0,"unwanted heading removed");
-   assert.equal(await page.locator(".hero + .editorial-note").count(),1,"statement follows jacket directly");
+   assert.equal(await page.locator(".hero ~ #for-this-release.editorial-note").count(),1,"the editorial statement follows the release hero");
    const fontSize=await page.locator(".release-words").evaluate(el=>parseFloat(getComputedStyle(el).fontSize));
    assert.ok(fontSize>=15,"release statement is visually legible at width "+width);
    if(width===375||width===768||width===1440){
