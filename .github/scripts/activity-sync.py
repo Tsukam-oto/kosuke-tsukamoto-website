@@ -305,6 +305,28 @@ def tiktok_views(now):
             pass
     return videos
 
+def tiktok_watch_time(now):
+    payload = get_json("https://connectors.windsor.ai/tiktok_organic", {
+        "api_key": setting("WINDSOR_API_KEY"),
+        "select_accounts": setting("WINDSOR_TIKTOK_ACCOUNT"),
+        "fields": FIELDS + ",video_total_time_watched", "date_from": TIKTOK_FROM, "date_to": now.astimezone(JST).date().isoformat(),
+        "_max_rows": MAX_ROWS,
+    })
+    videos = tiktok_rows(payload, now)
+    need(len(videos) <= 200, "TikTok public availability verification exceeded the per-run limit")
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        for _ in pool.map(verify_public_tiktok, videos):
+            pass
+    seconds = {}
+    for row in payload["data"]:
+        video = row["video_id"]
+        value = count(row["video_total_time_watched"])
+        need(video not in seconds or seconds[video] == value, "conflicting TikTok watch time")
+        seconds[video] = value
+    return {"seconds": count(sum(seconds.values())), "from": TIKTOK_FROM,
+            "through": now.astimezone(JST).date().isoformat(),
+            "fetchedAt": now.isoformat(timespec="seconds"), "method": "windsor-tiktok-organic"}, seconds
+
 
 def comment_count(_now):
     endpoint = setting("ACTIVITY_GMAIL_URL")
@@ -378,7 +400,7 @@ def summarize(previous, lookups, prior_status, now):
         futures = {name: pool.submit(lookup, now) for name, lookup in lookups.items()}
         for name, future in futures.items():
             previous_source = prior_status.get(name, {})
-            last_success = previous_source.get("lastSuccess") or baselines[name]
+            last_success = previous_source.get("lastSuccess") or baselines.get(name)
             last_coverage = {"videoFingerprints": previous_source["videoFingerprints"]} if (
                 name == "tiktok_views" and "videoFingerprints" in previous_source
             ) else {}
@@ -409,12 +431,19 @@ def summarize(previous, lookups, prior_status, now):
                         saved[row["id"]] = {**row, "publishedAt": old["publishedAt"]} if old else row
                     proposed["youtube"] = sorted(saved.values(),
                                                   key=lambda row: timestamp(row["publishedAt"]), reverse=True)
-                elif name == "youtube_watch_time":
+                elif name in ("youtube_watch_time", "tiktok_watch_time"):
+                    source = name.split("_")[0]
+                    if source == "tiktok":
+                        value, videos = value
+                        need(videos.keys() == futures["tiktok_views"].result().keys(), "TikTok coverage differs")
+                        fingerprints = {hashlib.sha256(video.encode()).hexdigest() for video in videos}
+                        known = set(prior_status.get("tiktok_views", {}).get("videoFingerprints", []))
+                        need(len(fingerprints) >= 5 and known <= fingerprints, "TikTok watch-time coverage declined")
                     watch = proposed.setdefault("watchTime", {})
-                    old = watch.get("youtube")
+                    old = watch.get(source)
                     need(old is None or (value["through"] >= old["through"]
                          and value["seconds"] >= old["seconds"]), "watch time decreased; retained last confirmed data")
-                    watch["youtube"] = value
+                    watch[source] = value
                 elif name in ("youtube_subscribers", "tiktok_followers"):
                     source = "youtube" if name == "youtube_subscribers" else "tiktok"
                     reach = proposed.setdefault("reach", {"youtube": None, "tiktok": None})
@@ -452,7 +481,7 @@ def main():
     old = json.loads(DATA.read_text(encoding="utf-8"))
     prior_status = json.loads(args.previous_status.read_text()) if args.previous_status.is_file() else {}
     lookups = {"youtube_history": youtube_history, "youtube_views": youtube_views,
-                                  "tiktok_views": tiktok_views, "formspree_comments": comment_count,
+                                  "tiktok_views": tiktok_views, "tiktok_watch_time": tiktok_watch_time, "formspree_comments": comment_count,
                                   "youtube_subscribers": youtube_subscribers, "tiktok_followers": tiktok_followers}
     if os.getenv("YT_ANALYTICS_REFRESH_TOKEN"):
         lookups["youtube_watch_time"] = youtube_watch_time
