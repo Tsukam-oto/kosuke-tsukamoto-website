@@ -27,10 +27,34 @@
     el.textContent = value;
     return el;
   };
+  function duration(seconds) {
+    const minutes = Math.floor(seconds / 60);
+    const hours = Math.floor(minutes / 60);
+    const days = Math.floor(hours / 24);
+    if (days >= 365) return Math.floor(days / 365) + "年 " + (days % 365) + "日";
+    if (days >= 7) return Math.floor(days / 7) + "週 " + (days % 7) + "日";
+    if (days) return days + "日 " + (hours % 24) + "時間";
+    if (!minutes && seconds) return "1分未満";
+    return (hours ? hours + "時間 " : "") + (minutes % 60) + "分";
+  }
+  function renderWatchTime(data) {
+    const section = host.querySelector("[data-watch-time]");
+    if (!section) return;
+    for (const [key, label] of [["youtube", "YouTube"], ["tiktok", "TikTok"]]) {
+      const record = data.watchTime?.[key];
+      if (!valid({count: record?.seconds, asOf: record?.through})) continue;
+      const row = element("p", "watch-source", "");
+      row.append(element("span", "", label + "　" + (record.method==="youtube-studio" ? "約" : "") + duration(record.seconds)));
+      row.append(element("small", "watch-date", record.through.replaceAll("-", ".") + " までの累計" + (record.method==="youtube-studio" ? "（YouTube Studio）" : "")));
+      section.querySelector("[data-watch-list]").append(row);
+      section.hidden = false;
+    }
+  }
   fetch("/assets/site-activity.json", {cache:"no-cache", credentials:"same-origin"})
     .then(r => { if (!r.ok) throw Error("reach unavailable"); return r.json(); })
     .then(data => {
       if (data.schema !== 1) return;
+      renderWatchTime(data);
       const rows = document.createDocumentFragment();
       for (const key of ["youtube","tiktok"]) {
         const item = data.reach?.[key];

@@ -41,14 +41,20 @@ def setting(name):
     return value
 
 
-def get_json(endpoint, params=None, body=None, revalidate=False):
+def get_json(endpoint, params=None, body=None, revalidate=False, bearer=None, form=None):
     url = endpoint + ("?" + urlencode(params) if params else "")
     headers = {"Accept": "application/json", "User-Agent": "kosuke-site-activity-sync/1"}
     if revalidate:
         headers["Cache-Control"] = "no-cache"
     if body is not None:
         headers["Content-Type"] = "application/json"
-    request = Request(url, data=json.dumps(body).encode() if body is not None else None, headers=headers)
+    data = json.dumps(body).encode() if body is not None else None
+    if form is not None:
+        headers["Content-Type"] = "application/x-www-form-urlencoded"
+        data = urlencode(form).encode()
+    if bearer:
+        headers["Authorization"] = "Bearer " + bearer
+    request = Request(url, data=data, headers=headers)
     try:
         with urlopen(request, timeout=25) as response:
             raw = response.read(MAX_BYTES + 1)
@@ -317,6 +323,43 @@ def comment_count(_now):
     return count(payload["received"])
 
 
+def youtube_watch_time(now):
+    token = get_json("https://oauth2.googleapis.com/token", form={
+        "client_id": setting("YT_ANALYTICS_CLIENT_ID"),
+        "client_secret": setting("YT_ANALYTICS_CLIENT_SECRET"),
+        "refresh_token": setting("YT_ANALYTICS_REFRESH_TOKEN"),
+        "grant_type": "refresh_token",
+    }).get("access_token")
+    need(isinstance(token, str) and bool(re.fullmatch(r"[A-Za-z0-9._~-]+", token)),
+         "OAuth did not return an access token")
+    start = "2005-01-01"
+    end = (now.astimezone(UTC).date() - timedelta(days=2)).isoformat()
+    seconds, last, offset = 0, "", 1
+    # Channel-level daily rows include Shorts and long-form once each.
+    for _ in range(50):
+        result = get_json("https://youtubeanalytics.googleapis.com/v2/reports", {
+            "ids": "channel==" + CHANNEL, "startDate": start, "endDate": end,
+            "metrics": "estimatedMinutesWatched", "dimensions": "day",
+            "sort": "day", "maxResults": 200, "startIndex": offset,
+        }, bearer=token)
+        header = [x.get("name") for x in result.get("columnHeaders", [])]
+        need(header == ["day", "estimatedMinutesWatched"], "unexpected YouTube Analytics fields")
+        rows = result.get("rows", [])
+        need(isinstance(rows, list) and len(rows) <= 200, "invalid Analytics page")
+        for day, minutes in rows:
+            need(start <= day <= end and day > last and datetime.strptime(day, "%Y-%m-%d").date().isoformat() == day,
+                 "duplicate, invalid or out-of-order Analytics day")
+            seconds = count(seconds + 60 * count(minutes))
+            last = day
+        if len(rows) < 200:
+            need(bool(last), "no confirmed YouTube watch-time rows")
+            return {"seconds": seconds, "from": start, "through": last,
+                    "fetchedAt": now.astimezone(UTC).isoformat(timespec="seconds"),
+                    "method": "youtube-analytics"}
+        offset += len(rows)
+    raise SourceError("YouTube Analytics pagination limit reached")
+
+
 def summarize(previous, lookups, prior_status, now):
     proposed = copy.deepcopy(previous)
     day = now.astimezone(JST).date().isoformat()
@@ -324,6 +367,7 @@ def summarize(previous, lookups, prior_status, now):
     status = {}
     baselines = {
         "youtube_history": None,
+        "youtube_watch_time": (previous.get("watchTime", {}).get("youtube") or {}).get("fetchedAt"),
         "youtube_views": previous["views"]["youtube"]["asOf"],
         "tiktok_views": previous["views"]["tiktok"]["asOf"],
         "formspree_comments": previous["voice"]["asOf"],
@@ -365,6 +409,12 @@ def summarize(previous, lookups, prior_status, now):
                         saved[row["id"]] = {**row, "publishedAt": old["publishedAt"]} if old else row
                     proposed["youtube"] = sorted(saved.values(),
                                                   key=lambda row: timestamp(row["publishedAt"]), reverse=True)
+                elif name == "youtube_watch_time":
+                    watch = proposed.setdefault("watchTime", {})
+                    old = watch.get("youtube")
+                    need(old is None or (value["through"] >= old["through"]
+                         and value["seconds"] >= old["seconds"]), "watch time decreased; retained last confirmed data")
+                    watch["youtube"] = value
                 elif name in ("youtube_subscribers", "tiktok_followers"):
                     source = "youtube" if name == "youtube_subscribers" else "tiktok"
                     reach = proposed.setdefault("reach", {"youtube": None, "tiktok": None})
@@ -401,10 +451,12 @@ def main():
     args = parser.parse_args()
     old = json.loads(DATA.read_text(encoding="utf-8"))
     prior_status = json.loads(args.previous_status.read_text()) if args.previous_status.is_file() else {}
-    new, status = summarize(old, {"youtube_history": youtube_history, "youtube_views": youtube_views,
+    lookups = {"youtube_history": youtube_history, "youtube_views": youtube_views,
                                   "tiktok_views": tiktok_views, "formspree_comments": comment_count,
-                                  "youtube_subscribers": youtube_subscribers, "tiktok_followers": tiktok_followers},
-                             prior_status, datetime.now(UTC))
+                                  "youtube_subscribers": youtube_subscribers, "tiktok_followers": tiktok_followers}
+    if os.getenv("YT_ANALYTICS_REFRESH_TOKEN"):
+        lookups["youtube_watch_time"] = youtube_watch_time
+    new, status = summarize(old, lookups, prior_status, datetime.now(UTC))
     args.status.parent.mkdir(parents=True, exist_ok=True)
     args.status.write_text(json.dumps(status, indent=2) + "\n", encoding="utf-8")
     for name, result in status.items():

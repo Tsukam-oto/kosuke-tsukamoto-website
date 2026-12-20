@@ -121,5 +121,14 @@
       "count": 63,
       "asOf": "2026-12-20"
     }
+  },
+  "watchTime": {
+    "youtube": {
+      "seconds": 112680,
+      "from": "2026-11-15",
+      "through": "2026-12-19",
+      "fetchedAt": "2026-12-20T21:33:22.696Z",
+      "method": "youtube-studio"
+    }
   }
 }
