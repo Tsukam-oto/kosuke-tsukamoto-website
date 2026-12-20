@@ -27,13 +27,13 @@
     el.textContent = value;
     return el;
   };
-  fetch("/assets/listener-reach.json", {cache:"no-cache", credentials:"same-origin"})
+  fetch("/assets/site-activity.json", {cache:"no-cache", credentials:"same-origin"})
     .then(r => { if (!r.ok) throw Error("reach unavailable"); return r.json(); })
     .then(data => {
       if (data.schema !== 1) return;
       const rows = document.createDocumentFragment();
       for (const key of ["youtube","tiktok"]) {
-        const item = data[key];
+        const item = data.reach?.[key];
         if (!valid(item)) continue;
         const n = item.count;
         const row = document.createElement("div");
