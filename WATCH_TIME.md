@@ -15,3 +15,5 @@ python3 .github/scripts/activity-watch-import.py reviewed.csv --from YYYY-MM-DD 
 ```
 
 出力だけを assets/site-activity.json の watchTime.tiktok に入れ、更新前後の比較を行う。CSVや個別の非公開データはコミットしない。エクスポートに総再生時間が含まれない場合はStudio画面の確認済み値を使用する。再生回数と動画尺から時間を換算しない。ストリーミングの再生数は別の指標として扱う。
+
+初回はYouTube Studio詳細モードの全期間（2026-11-15〜2026-12-19）で31.3時間を確認。Studioの丸め表示から秒へ変換したため約を付ける。APIの取得に成功すれば自動取得値へ切り替わる。

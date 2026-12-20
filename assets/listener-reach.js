@@ -44,8 +44,8 @@
       const record = data.watchTime?.[key];
       if (!valid({count: record?.seconds, asOf: record?.through})) continue;
       const row = element("p", "watch-source", "");
-      row.append(element("span", "", label + "　" + duration(record.seconds)));
-      row.append(element("small", "watch-date", record.through.replaceAll("-", ".") + " までの累計"));
+      row.append(element("span", "", label + "　" + (record.method==="youtube-studio" ? "約" : "") + duration(record.seconds)));
+      row.append(element("small", "watch-date", record.through.replaceAll("-", ".") + " までの累計" + (record.method==="youtube-studio" ? "（YouTube Studio）" : "")));
       section.querySelector("[data-watch-list]").append(row);
       section.hidden = false;
     }

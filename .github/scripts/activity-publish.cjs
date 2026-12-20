@@ -33,7 +33,7 @@ function validate(data, now=Date.now()) {
         && validDate(row.from,today) && validDate(row.through,today) && row.from<=row.through
         && typeof row.fetchedAt==="string" && /^\d{4}-\d{2}-\d{2}T/.test(row.fetchedAt)
         && Number.isFinite(Date.parse(row.fetchedAt)) && Date.parse(row.fetchedAt)<=now
-        && row.method===methods[source],"watch-time observation");
+        && (row.method===methods[source] || (source==="youtube" && row.method==="youtube-studio")),"watch-time observation");
     }
   }
   const ids = new Set();
