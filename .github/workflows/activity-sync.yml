@@ -43,6 +43,9 @@ jobs:
           echo "No previous status downloaded. Start with the dates in the public JSON."
       - name: Collect the four sources independently
         env:
+          YT_ANALYTICS_CLIENT_ID: ${{ secrets.YT_ANALYTICS_CLIENT_ID }}
+          YT_ANALYTICS_CLIENT_SECRET: ${{ secrets.YT_ANALYTICS_CLIENT_SECRET }}
+          YT_ANALYTICS_REFRESH_TOKEN: ${{ secrets.YT_ANALYTICS_REFRESH_TOKEN }}
           YOUTUBE_DATA_API_KEY: ${{ secrets.YOUTUBE_DATA_API_KEY }}
           WINDSOR_API_KEY: ${{ secrets.WINDSOR_API_KEY }}
           WINDSOR_TIKTOK_ACCOUNT: ${{ vars.WINDSOR_TIKTOK_ACCOUNT }}

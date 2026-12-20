@@ -15,12 +15,25 @@ function validDate(day, today) {
 function validate(data, now=Date.now()) {
   const today = new Date(now + 9*3600000).toISOString().slice(0,10);
   const nonnegative = n=>Number.isSafeInteger(n)&&n>=0;
-  requireValid((keys(data,"schema,youtube,voice,views") || keys(data,"schema,youtube,voice,views,reach")) && data.schema===1 && Array.isArray(data.youtube),"schema");
+  const baseFields = "schema,youtube,voice,views" + (Object.hasOwn(data,"reach") ? ",reach" : "");
+  requireValid(keys(data,baseFields+(Object.hasOwn(data,"watchTime")?",watchTime":"")) && data.schema===1 && Array.isArray(data.youtube),"schema");
   if (Object.hasOwn(data,"reach")) {
     requireValid(keys(data.reach,"youtube,tiktok"),"reach schema");
     for (const key of ["youtube","tiktok"]) {
       const row=data.reach[key];
       requireValid(row===null || (keys(row,"count,asOf") && nonnegative(row.count) && validDate(row.asOf,today)),"reach count or date");
+    }
+  }
+  if (Object.hasOwn(data,"watchTime")) {
+    const watch = data.watchTime;
+    const methods = {youtube:"youtube-analytics",tiktok:"tiktok-studio-export"};
+    requireValid(watch && Object.keys(watch).length>0 && Object.keys(watch).every(k=>Object.hasOwn(methods,k)),"watch-time sources");
+    for (const [source,row] of Object.entries(watch)) {
+      requireValid(keys(row,"seconds,from,through,fetchedAt,method") && nonnegative(row.seconds)
+        && validDate(row.from,today) && validDate(row.through,today) && row.from<=row.through
+        && typeof row.fetchedAt==="string" && /^\d{4}-\d{2}-\d{2}T/.test(row.fetchedAt)
+        && Number.isFinite(Date.parse(row.fetchedAt)) && Date.parse(row.fetchedAt)<=now
+        && row.method===methods[source],"watch-time observation");
     }
   }
   const ids = new Set();
@@ -46,6 +59,11 @@ function validateTransition(previous,next,now=Date.now()) {
       const old=previous.reach[key], row=next.reach[key];
       if (old) requireValid(row && row.asOf>=old.asOf && (row.asOf>old.asOf || row.count>=old.count),"reach observation rollback");
     }
+  }
+  for (const [source,old] of Object.entries(previous.watchTime || {})) {
+    const row = next.watchTime?.[source];
+    requireValid(row && row.seconds>=old.seconds && row.from<=old.from && row.through>=old.through
+      && Date.parse(row.fetchedAt)>=Date.parse(old.fetchedAt),"watch-time observation rollback");
   }
   const ids = new Map(next.youtube.map(row=>[row.id,row]));
   for(const old of previous.youtube) requireValid(ids.get(old.id)?.publishedAt===old.publishedAt,"historical video removed or publication date changed");
