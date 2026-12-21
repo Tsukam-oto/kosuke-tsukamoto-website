@@ -49,7 +49,7 @@ assert.equal(pageviewPath("/chi-no-toshokan/music-library.html"), "/chi-no-tosho
 const routes = JSON.parse(readFileSync("_routes.json", "utf8"));
 const dispatches = path => routes.include.some(rule => rule.endsWith("*") ? path.startsWith(rule.slice(0, -1)) : path === rule);
 const files = execFileSync("git", ["ls-files", "*.html"], { encoding: "utf8" }).trim().split("\n");
-const excluded = /^(?:admin\/|rec-note\/|google[^/]+\.html$|chi-no-toshokan\/(?:editor-room|quality)\.html$)/;
+const excluded = /^(?:404\.html$|admin\/|rec-note\/|google[^/]+\.html$|chi-no-toshokan\/(?:editor-room|quality)\.html$)/;
 for (const file of files) {
   const path = "/" + file;
   if (excluded.test(file)) assert.equal(pageviewPath(path), null, file);
