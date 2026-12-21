@@ -18,6 +18,9 @@ on:
       - '_routes.json'
       - '**/*.html'
       - 'tests/pageview.mjs'
+      - 'tests/public-page-qa.mjs'
+      - 'sitemap.xml'
+      - 'assets/**/*.css'
       - 'tests/first-single-ui.mjs'
       - 'tests/activity-data-ui.mjs'
       - 'tests/listener-reach-ui.mjs'
@@ -93,6 +96,9 @@ jobs:
       - name: Test width, hidden message, share images, poetry, and release announcement
         if: steps.scope.outputs.data_only != 'true'
         run: node tests/first-single-ui.mjs
+      - name: Inspect all sitemap pages in Chromium and WebKit
+        if: steps.scope.outputs.data_only != 'true'
+        run: node tests/public-page-qa.mjs
       - name: Upload temporary private review screenshots
         if: always()
         uses: actions/upload-artifact@v4
