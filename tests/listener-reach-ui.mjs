@@ -16,6 +16,8 @@ for(const [engine,engineType] of [["chromium",chromium],["webkit",webkit]]){
     let posts=0;
     await p.route("https://formspree.io/f/xbgjraga",route=>{posts++;return route.fulfill({status:200,contentType:"application/json",body:"{}"});});
     await p.goto(BASE+"/",{waitUntil:"domcontentloaded"});
+    // Static CI server does not run Cloudflare HTMLRewriter; inject the same production script.
+    await p.addScriptTag({url:BASE+"/assets/pageview.js"});
     const reach=p.locator("#listener-reach");
     await reach.locator(".listener-reach-row").first().waitFor();
     assert.equal(await p.locator("#featured-ep + #listener-reach").count(),1);
