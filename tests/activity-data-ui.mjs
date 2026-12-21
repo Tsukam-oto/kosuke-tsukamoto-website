@@ -27,6 +27,7 @@ for(const engine of [chromium,webkit]){
    const response=await page.goto(origin+"/",{waitUntil:"domcontentloaded"});
    assert.ok(response?.ok());
    await page.waitForFunction(()=>document.documentElement.dataset.activityReady==="true");
+   await page.locator("#listener-reach .reach-details summary").click();
    assert.equal(await page.locator("#social-views-youtube").innerText(),format(candidate.views.youtube.views));
    assert.equal(await page.locator("#social-views-tiktok").innerText(),format(candidate.views.tiktok.views));
    assert.equal(await page.locator("#social-views-total").innerText(),format(candidate.views.youtube.views+candidate.views.tiktok.views)+" 回");

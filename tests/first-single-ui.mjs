@@ -551,14 +551,16 @@ async function checkSiteActivity(browser,engine){
    assert.equal(await page.locator('#news #dec18-RECORDS a[href="/releases/2026-12-18-records/"]').count(),1,"release news retains its destination");
   assert.equal(await page.locator("#news #dec18-RECORDS time").getAttribute("datetime"),"2026-12-18");
   assert.equal(await page.locator("#social-views-total").innerText(),"3,542 回");
+  await page.locator("#listener-reach .reach-details summary").click();
   assert.equal(await page.locator("#social-views-youtube").innerText(),"1,207");
   assert.equal(await page.locator("#social-views-tiktok").innerText(),"2,335");
   assert.equal(await page.locator("#page-view-count").count(),1,"site page views remain separate");
   assert.equal(await page.locator("#footer-voice-received").innerText(),"13 件");
-  const metrics=await page.locator("footer .footer-activity-metrics .footer-metric").evaluateAll(els=>els.map(el=>({left:el.getBoundingClientRect().left,right:el.getBoundingClientRect().right,top:el.getBoundingClientRect().top,id:el.querySelector("strong").id,size:getComputedStyle(el.querySelector("strong")).fontSize,weight:getComputedStyle(el.querySelector("strong")).fontWeight})));
-  assert.deepEqual(metrics.map(x=>x.id),["page-view-count"],"footer retains the site counter only");
+  const metrics=await page.locator("#listener-reach .reach-metrics .footer-metric:not([data-watch-time])").evaluateAll(els=>els.map(el=>({left:el.getBoundingClientRect().left,right:el.getBoundingClientRect().right,top:el.getBoundingClientRect().top,id:el.querySelector("strong").id,size:getComputedStyle(el.querySelector("strong")).fontSize,weight:getComputedStyle(el.querySelector("strong")).fontWeight})));
+  assert.deepEqual(metrics.map(x=>x.id),["social-views-total","page-view-count","footer-voice-received"],"reach owns the three existing counters");
   assert.ok(metrics.every(x=>x.size==="18px"&&x.weight==="500"),"quiet equal-weight activity figures");
-  assert.equal(await page.locator("#listener-reach .reach-metrics .footer-metric").count(),2,"reach owns the video and received-word figures");
+  assert.equal(await page.locator("#listener-reach .reach-metrics .footer-metric").count(),4,"reach owns all four metrics");
+  assert.equal(await page.locator("footer #page-view-count, footer .footer-activity").count(),0,"no duplicate counter in footer");
   assert.equal(await page.locator(".footer-metric-voice").getAttribute("href"),"/voices/");
   assert.ok(await page.locator(".footer-metric-voice").evaluate(el=>el.getBoundingClientRect().height>=44),"voice link touch target");
   assert.equal(await page.locator('.footer-routes a[href="https://www.tiktok.com/@tsukam.oto.kos"]').count(),1);
@@ -586,6 +588,7 @@ async function checkSiteActivity(browser,engine){
   await page.route("**/assets/site-activity.json",route=>route.fulfill({json:{...mock,views:{youtube:mock.views.youtube}}}));
   await page.goto(BASE+"/",{waitUntil:"domcontentloaded"});
   await page.waitForFunction(()=>document.documentElement.dataset.activityReady==="true");
+  await page.locator("#listener-reach .reach-details summary").click();
   assert.equal(await page.locator("#social-views-youtube").innerText(),"1,207");
   assert.equal(await page.locator("#social-views-tiktok").innerText(),"—");
   assert.equal(await page.locator("#social-views-total").innerText(),"—","do not publish a misleading partial combined total");
