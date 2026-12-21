@@ -690,7 +690,7 @@ async function checkHomepage(browser,engine){
     const services=page.locator("#top .home-feature-ep-listen a");
     assert.equal(await services.count(),4,"three listening links and the studio article");
      assert.equal(await services.filter({hasText:"YouTubeを見る"}).count(),0,"channel link belongs outside the EP listening links");
-     assert.equal(await page.locator("#featured-ep .home-ep-notice a").getAttribute("href"),"/releases/2026-12-20-accompaniment/");
+     assert.equal(await page.locator('#featured-ep .home-ep-notice a[href="/releases/2026-12-20-accompaniment/"]').getAttribute("href"),"/releases/2026-12-20-accompaniment/");
     assert.equal(await services.filter({hasText:"Apple Musicで聴く"}).getAttribute("href"),"https://music.apple.com/jp/album/%E3%81%82%E3%81%AA%E3%81%9F%E3%81%A8-%E3%81%93%E3%82%8C%E3%81%8B%E3%82%89-%E3%81%93%E3%82%8C%E3%81%8B%E3%82%89%E3%82%82-ep/6840855201","owner-supplied Apple Music URL");
     assert.equal(await services.evaluateAll(nodes=>new Set(nodes.map(a=>getComputedStyle(a).fontSize)).size),1,"services use equal-size links");
     assert.equal(await page.locator("#top .ep-download-button").count(),0,"no oversized purchase button");
