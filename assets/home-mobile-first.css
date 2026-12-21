@@ -313,3 +313,26 @@
 #top .home-feature-ep-listen{justify-content:space-between;gap:0 20px}
 #top .home-feature-ep-listen .home-ep-studio-link{font-family:var(--site-type-sans);font-size:var(--site-type-link);font-weight:500;line-height:1.6;min-height:44px;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:430px){#top .home-feature-ep-listen{justify-content:flex-start;column-gap:12px}}
+
+/* Homepage common reading rail: EP, reach, artwork, listening, intro, news and project. */
+#top{--home-rail:min(1080px,calc(100% - 2 * clamp(16px,5vw,48px)));--home-section-gap:20px}
+#top>.home-feature-ep,#top>#listener-reach,#top>.home-artwork-call,#top>#spotify-listen,#top>.hero,#top>.home-creative-project{box-sizing:border-box;width:var(--home-rail);max-width:none;margin-inline:auto}
+#top>.home-feature-ep{padding:16px 0 0;margin-block:0}
+#top>.home-feature-ep .home-feature-ep-link{grid-template-columns:120px minmax(0,1fr);gap:20px;min-height:0;padding:16px}
+#top .home-feature-ep-art{width:120px;height:120px}
+#top .home-feature-ep-listen{justify-content:flex-start;gap:0 24px;padding-inline:16px}
+#top .home-ep-notice{margin:0;padding:0 16px;background:var(--white);border:1px solid var(--line);border-top:0;font:400 var(--site-type-label)/1.6 var(--site-type-sans)}
+#top .home-ep-notice a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+#top>#listener-reach{margin-block:var(--home-section-gap) 0;padding-block:12px 0}
+#top>#listener-reach [data-reach-list]{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 24px}
+#top>#listener-reach [data-reach-list]>.listener-reach-phrase{grid-column:1/-1}
+#top>#listener-reach .listener-reach-row{margin:0}
+#top>.home-artwork-call{margin-block:var(--home-section-gap) 0;padding-block:12px;border-bottom:0}
+#top>#spotify-listen{margin-block:var(--home-section-gap) 0}
+#top>#spotify-listen .home-listen-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+#top>.hero{padding:24px 0;margin-block:var(--home-section-gap) 0}
+#top>.news{padding-inline:0}
+#top>.news>.wrap{width:var(--home-rail);max-width:none;margin-inline:auto}
+#top>.home-creative-project{padding-inline:0}
+@media(max-width:760px){#top{--home-section-gap:16px}#top>.home-feature-ep .home-feature-ep-link{grid-template-columns:92px minmax(0,1fr);padding:12px;gap:12px}#top .home-feature-ep-art{width:92px;height:92px}#top .home-feature-ep-listen,#top .home-ep-notice{padding-inline:12px}#top .home-feature-ep-listen{column-gap:16px}#top>#listener-reach [data-reach-list]{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px}#top>#spotify-listen .home-listen-grid{grid-template-columns:minmax(0,1fr);gap:16px}}
+@media(max-width:350px){#top>.home-feature-ep .home-feature-ep-link{grid-template-columns:72px minmax(0,1fr);gap:8px}#top .home-feature-ep-art{width:72px;height:72px}}

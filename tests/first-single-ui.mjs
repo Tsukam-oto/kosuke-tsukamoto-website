@@ -541,7 +541,7 @@ async function checkSiteActivity(browser,engine){
   await page.route("**/assets/site-activity.json",route=>route.fulfill({json:mock}));
   await page.goto(BASE+"/",{waitUntil:"domcontentloaded"});
   await page.waitForFunction(()=>document.documentElement.dataset.activityReady==="true");
-  assert.deepEqual(await page.locator("#news > .wrap > .news-list > .news-item").evaluateAll(rows=>rows.map(x=>x.id)),["dec18-RECORDS","dec18-RELEASE","youtube-sh1ZZZ8I-xQ"]);
+  assert.deepEqual(await page.locator("#news > .wrap > .news-list > .news-item").evaluateAll(rows=>rows.map(x=>x.id)),["dec20-accompaniment","dec18-RECORDS","dec18-RELEASE"]);
   assert.equal(await page.locator("#news [data-youtube-id='IGanC1qqLKc']").count(),1,"manual and automatic clip deduplicated");
   assert.equal(await page.locator("#youtube-sh1ZZZ8I-xQ").count(),1);
   assert.equal(await page.locator("#youtube-future00000").count(),0);
@@ -688,7 +688,9 @@ async function checkHomepage(browser,engine){
     assert.equal(await page.locator("#top .home-feature-ep-date").getAttribute("datetime"),"2026-12-18");
     assert.equal(await page.locator('#top .home-feature-ep-listen a[href="https://link-map.jp/links/g0cbpeV-"]').count(),1,"one LinkMAP destination in the EP frame");
     const services=page.locator("#top .home-feature-ep-listen a");
-    assert.equal(await services.count(),5,"four service links and the studio article");
+    assert.equal(await services.count(),4,"three listening links and the studio article");
+     assert.equal(await services.filter({hasText:"YouTubeを見る"}).count(),0,"channel link belongs outside the EP listening links");
+     assert.equal(await page.locator("#featured-ep .home-ep-notice a").getAttribute("href"),"/releases/2026-12-20-accompaniment/");
     assert.equal(await services.filter({hasText:"Apple Musicで聴く"}).getAttribute("href"),"https://music.apple.com/jp/album/%E3%81%82%E3%81%AA%E3%81%9F%E3%81%A8-%E3%81%93%E3%82%8C%E3%81%8B%E3%82%89-%E3%81%93%E3%82%8C%E3%81%8B%E3%82%89%E3%82%82-ep/6840855201","owner-supplied Apple Music URL");
     assert.equal(await services.evaluateAll(nodes=>new Set(nodes.map(a=>getComputedStyle(a).fontSize)).size),1,"services use equal-size links");
     assert.equal(await page.locator("#top .ep-download-button").count(),0,"no oversized purchase button");
@@ -733,6 +735,8 @@ async function checkHomepage(browser,engine){
       return selectors.map(selector=>document.querySelector("#top > "+selector).getBoundingClientRect().top);
     });
     assert.ok(positions.every((top,i)=>i===0||top>=positions[i-1]),engine+" at "+width+": main sections must be in visual order");
+    const rails=await page.evaluate(()=>["#featured-ep","#listener-reach",".home-artwork-call","#spotify-listen","#top>.hero","#news>.wrap",".home-creative-project"].map(s=>{const r=document.querySelector(s).getBoundingClientRect();return [r.left,r.right]}));
+    assert.ok(rails.every(([l,r])=>Math.abs(l-rails[0][0])<2&&Math.abs(r-rails[0][1])<2),engine+" "+width+": common content rail "+JSON.stringify(rails));
     const documentWidth=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth}));
     assert.ok(documentWidth.scroll<=documentWidth.client+1.5,engine+" at "+width+": homepage horizontal overflow");
     const small=width<=760;
