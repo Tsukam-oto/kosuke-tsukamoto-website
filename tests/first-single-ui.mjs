@@ -890,7 +890,9 @@ async function testEngine(engineType,engine){
    assert.equal(await page.locator('.release-music-link a[href="https://link-map.jp/links/g0cbpeV-"]').count(),1,"official listening link");
    assert.ok((await page.locator(".release-date-display").innerText()).includes("配信開始"));
    assert.ok((await page.locator(".hero .summary").innerText()).includes("全6曲の1st EP"));
-   assert.ok((await page.locator(".hero .summary").innerText()).includes("配信中"));
+   assert.ok((await page.locator(".hero .eyebrow").innerText()).includes("再配信に向けた手続き中"));
+   assert.ok((await page.locator(".ep-distribution-notice").innerText()).includes("一時的に聴けなくなる"));
+   assert.equal(await page.locator(".ep-distribution-notice a").count(),3);
    const heroLinks=page.locator(".release-hero-actions a");
    assert.deepEqual((await heroLinks.allTextContents()).map(s=>s.replace(/\s+/g," ").trim()),["EPを聴く","収録曲・歌詞","制作背景","ティザーを見る","映像を見る","ひとことを送る","ジャケット募集","YouTubeチャンネルを見る","TikTokを見る"]);
     assert.equal(await page.locator('.release-hero-actions a[href="#lyric-clips"]').count(),1,"video section anchor is present");
