@@ -52,6 +52,7 @@ for(const [engine,engineType] of [["chromium",chromium],["webkit",webkit]]){
       assert.equal(await form.locator('button[type="submit"]').isDisabled(),true);
     }
     await reach.screenshot({path:output+"/"+engine+"-listener-reach-"+width+".png",animations:"disabled"});
+    if ([390,768,1440].includes(width)) await p.screenshot({path:output+"/"+engine+"-home-full-"+width+".png",fullPage:true,animations:"disabled"});
     await p.close();
   }
 
