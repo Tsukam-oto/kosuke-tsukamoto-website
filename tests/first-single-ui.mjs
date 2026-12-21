@@ -690,7 +690,7 @@ async function checkHomepage(browser,engine){
     const services=page.locator("#top .home-feature-ep-listen a");
     assert.equal(await services.count(),4,"three listening links and the studio article");
      assert.equal(await services.filter({hasText:"YouTubeを見る"}).count(),0,"channel link belongs outside the EP listening links");
-     assert.equal(await page.locator("#featured-ep .home-ep-notice a").getAttribute("href"),"/releases/2026-12-20-accompaniment/");
+     assert.equal(await page.locator('#featured-ep .home-ep-notice a[href="/releases/2026-12-20-accompaniment/"]').getAttribute("href"),"/releases/2026-12-20-accompaniment/");
     assert.equal(await services.filter({hasText:"Apple Musicで聴く"}).getAttribute("href"),"https://music.apple.com/jp/album/%E3%81%82%E3%81%AA%E3%81%9F%E3%81%A8-%E3%81%93%E3%82%8C%E3%81%8B%E3%82%89-%E3%81%93%E3%82%8C%E3%81%8B%E3%82%89%E3%82%82-ep/6840855201","owner-supplied Apple Music URL");
     assert.equal(await services.evaluateAll(nodes=>new Set(nodes.map(a=>getComputedStyle(a).fontSize)).size),1,"services use equal-size links");
     assert.equal(await page.locator("#top .ep-download-button").count(),0,"no oversized purchase button");
@@ -890,7 +890,9 @@ async function testEngine(engineType,engine){
    assert.equal(await page.locator('.release-music-link a[href="https://link-map.jp/links/g0cbpeV-"]').count(),1,"official listening link");
    assert.ok((await page.locator(".release-date-display").innerText()).includes("配信開始"));
    assert.ok((await page.locator(".hero .summary").innerText()).includes("全6曲の1st EP"));
-   assert.ok((await page.locator(".hero .summary").innerText()).includes("配信中"));
+   assert.ok((await page.locator(".hero .eyebrow").innerText()).includes("再配信に向けた手続き中"));
+   assert.ok((await page.locator(".ep-distribution-notice").innerText()).includes("一時的に聴けなくなる"));
+   assert.equal(await page.locator(".ep-distribution-notice a").count(),3);
    const heroLinks=page.locator(".release-hero-actions a");
    assert.deepEqual((await heroLinks.allTextContents()).map(s=>s.replace(/\s+/g," ").trim()),["EPを聴く","収録曲・歌詞","制作背景","ティザーを見る","映像を見る","ひとことを送る","ジャケット募集","YouTubeチャンネルを見る","TikTokを見る"]);
     assert.equal(await page.locator('.release-hero-actions a[href="#lyric-clips"]').count(),1,"video section anchor is present");
