@@ -44,8 +44,10 @@
       const record = data.watchTime?.[key];
       if (!valid({count: record?.seconds, asOf: record?.through})) continue;
       const row = element("p", "watch-source", "");
-      row.append(element("span", "", label + "　" + (record.method==="youtube-studio" ? "約" : "") + duration(record.seconds)));
-      row.append(element("small", "watch-date", record.through.replaceAll("-", ".") + " までの累計" + (record.method==="youtube-studio" ? "（YouTube Studio）" : "")));
+      row.append(element("strong", "watch-value", (record.method==="youtube-studio" ? "約" : "") + duration(record.seconds)));
+      row.append(element("span", "watch-platform", label));
+      const dates = host.querySelector("[data-watch-dates]");
+      if (dates) dates.append(element("small", "watch-date", label + "：" + (typeof record.from==="string" ? record.from.replaceAll("-", ".") + "〜" : "") + record.through.replaceAll("-", ".") + " 累計" + (record.method==="youtube-studio" ? "（YouTube Studio）" : "")));
       section.querySelector("[data-watch-list]").append(row);
       section.hidden = false;
     }
@@ -63,7 +65,9 @@
         const row = document.createElement("div");
         row.className = "listener-reach-row";
         row.append(element("p","listener-reach-platform",labels[key]),element("p","listener-reach-phrase",scale(n)),element("p","listener-reach-count",n.toLocaleString("ja-JP")+"人"));
-        row.append(element("p","listener-reach-date",item.asOf.replaceAll("-",".")+" 確認"));
+        const dates = host.querySelector("[data-reach-dates]");
+        const date = element("small","listener-reach-date",labels[key]+"："+item.asOf.replaceAll("-",".")+" 確認");
+        if (dates) dates.append(date); else row.append(date);
         rows.append(row);
       }
       if (rows.childNodes.length) {
