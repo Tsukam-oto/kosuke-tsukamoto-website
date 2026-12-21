@@ -2,6 +2,11 @@
   "schema": 1,
   "youtube": [
     {
+      "id": "DhQfbXyIxak",
+      "title": "束元康介「これから」｜Piano Instrumental【歌詞付き・ピアノ伴奏・カラオケ】",
+      "publishedAt": "2026-12-21T15:00:36+00:00"
+    },
+    {
       "id": "E69taReN8Dc",
       "title": "束元康介「あなたと」｜Piano Instrumental【歌詞付き・ピアノ伴奏・カラオケ】",
       "publishedAt": "2026-12-20T15:00:39+00:00"
@@ -104,18 +109,18 @@
   },
   "views": {
     "youtube": {
-      "views": 2750,
-      "asOf": "2026-12-21"
+      "views": 2751,
+      "asOf": "2026-12-22"
     },
     "tiktok": {
-      "views": 7361,
-      "asOf": "2026-12-21"
+      "views": 7825,
+      "asOf": "2026-12-22"
     }
   },
   "reach": {
     "youtube": {
-      "count": 65,
-      "asOf": "2026-12-21"
+      "count": 67,
+      "asOf": "2026-12-22"
     },
     "tiktok": {
       "count": 62,
@@ -131,10 +136,10 @@
       "method": "youtube-studio"
     },
     "tiktok": {
-      "seconds": 59421,
+      "seconds": 65118,
       "from": "2026-01-01",
-      "through": "2026-12-21",
-      "fetchedAt": "2026-12-21T01:14:58+00:00",
+      "through": "2026-12-22",
+      "fetchedAt": "2026-12-21T21:02:51+00:00",
       "method": "windsor-tiktok-organic"
     }
   }
