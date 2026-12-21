@@ -26,3 +26,8 @@
 .home-footer .footer-activity-detail small{font:inherit;overflow-wrap:anywhere}
 .home-footer .footer-copy{text-align:left;font-size:11px;opacity:.75}
 @media(min-width:761px){.home-footer .footer-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);column-gap:clamp(28px,5vw,70px)}.home-footer .footer-activity{grid-column:2;grid-row:1/3;align-self:center}.home-footer .footer-copy{grid-column:1;grid-row:2}}
+
+/* The home footer now contains brand, copyright and routes only. */
+.home-footer .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;align-items:start}
+.home-footer .footer-copy{grid-column:auto;grid-row:auto;text-align:right}
+@media(max-width:760px){.home-footer .footer-grid{grid-template-columns:minmax(0,1fr)}.home-footer .footer-copy{text-align:left}}
