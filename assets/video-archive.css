@@ -1,0 +1,18 @@
+/* The archive uses the existing route and compact video rows. */
+#main>.hero{padding:24px 0 18px}
+#main>.hero h1{margin:0;font-size:var(--site-type-page,2rem)}
+#video-filter{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid var(--line);font-size:var(--site-type-link,.875rem)}
+#video-filter[hidden],#other-video-section[hidden],#short-video-section[hidden],#other-video-list article[hidden]{display:none!important}
+#video-category{min-height:44px;max-width:100%;background:var(--paper);color:var(--ink);border:1px solid #999;padding:8px;font:inherit;font-size:16px}
+#video-filter-count{color:var(--muted)}
+#main .archive-head{padding-top:22px}
+#other-video-list{margin-top:12px;border-top:1px solid var(--line)}
+#other-video-list article{border-bottom:1px solid var(--line);padding:8px 0;min-width:0}
+#other-video-list .context-video{margin:8px 0;max-width:100%}
+#other-video-list .video-meta{font-size:var(--site-type-label,.75rem);color:var(--muted);margin:0}
+#clip-list .clip{grid-template-columns:minmax(0,108px) minmax(0,1fr);padding:13px 0;gap:12px}
+#clip-list .clip-art{width:100%;aspect-ratio:16/9;object-fit:cover}
+#clip-list .clip h3{font-size:var(--site-type-body,1rem);margin:4px 0}
+#clip-list .clip-summary{margin:0}
+#main .closing{margin-top:24px}
+@media(max-width:390px){#clip-list .clip{grid-template-columns:minmax(0,88px) minmax(0,1fr);gap:10px}}

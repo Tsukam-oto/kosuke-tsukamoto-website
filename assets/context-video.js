@@ -22,6 +22,7 @@ const initialize=figure=>{
  });
 };
 document.querySelectorAll("[data-context-video]").forEach(initialize);
+document.addEventListener("context-video:updated",event=>{const root=event.target;if(root instanceof Element)root.querySelectorAll("[data-context-video]").forEach(initialize)});
 const definitions={
  practice2025:{title:"生徒の言葉で、卒業の歌を。｜卒業記念創作合唱プロジェクト 2025年度《これから》",label:"2025年度《これから》｜実践例",short:true},
  websiteFilm:{title:"公式サイトができるまで。｜MAKING FILM｜束元康介",label:"公式サイトができるまで。",short:true}

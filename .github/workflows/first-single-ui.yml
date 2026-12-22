@@ -20,6 +20,9 @@ on:
       - 'tests/pageview.mjs'
       - 'tests/public-page-qa.mjs'
       - 'tests/context-video-ui.mjs'
+      - 'tests/works-films-ui.mjs'
+      - 'assets/works-browser.js'
+      - 'assets/video-archive.js'
       - 'assets/context-video.js'
       - 'sitemap.xml'
       - 'assets/**/*.css'
@@ -101,6 +104,9 @@ jobs:
       - name: Test contextual video players and public-only publication guards
         if: steps.scope.outputs.data_only != 'true'
         run: node tests/context-video-ui.mjs
+      - name: Test works search, related works and video archive filters
+        if: steps.scope.outputs.data_only != 'true'
+        run: node tests/works-films-ui.mjs
       - name: Inspect all sitemap pages in Chromium and WebKit
         if: steps.scope.outputs.data_only != 'true'
         run: node tests/public-page-qa.mjs
