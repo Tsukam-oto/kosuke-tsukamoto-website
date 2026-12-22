@@ -1,0 +1,15 @@
+/* Work list: keep collection names and filters, use a compact shared rail. */
+.work-collection-links{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;border-bottom:1px solid var(--line);padding:4px 0}
+.work-collection-links a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px;font-size:var(--site-type-link,.875rem)}
+#occasions{padding-top:14px}
+#occasions>h2{margin:0 0 12px}
+.view-switch{padding-top:16px}
+.view-switch[hidden]{display:none}
+.occasion-controls{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 8px}
+.occasion-controls input,.occasion-controls select{width:100%;min-width:0;min-height:44px;border:1px solid #999;background:#fff;color:#111;padding:8px;font:inherit;font-size:16px}
+.occasion-controls label{min-width:0}
+.occasion-works .fact,.timeline-year .fact{grid-template-columns: minmax(98px,142px) minmax(0,1fr) auto;align-items:start;gap:8px 18px}
+.occasion-works .fact>b,.timeline-year .fact>b{font-size:var(--site-type-label,.75rem);letter-spacing:0;line-height:1.7}
+.work-duration{white-space:nowrap;font-family:var(--site-type-sans,sans-serif);font-size:var(--site-type-label,.75rem);font-variant-numeric:tabular-nums;align-self:center}
+@media(max-width:760px){.occasion-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.occasion-controls label:first-child{grid-column:1/-1}.occasion-works .fact,.timeline-year .fact{grid-template-columns:minmax(0,1fr) auto;gap:3px 10px}.occasion-works .fact>b,.timeline-year .fact>b{grid-column:1/-1}.work-duration{grid-column:2;grid-row:2}.work-collection-links{gap:0 12px}}
+@media(max-width:390px){.occasion-controls{grid-template-columns:minmax(0,1fr)}}

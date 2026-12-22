@@ -27,7 +27,7 @@ try{
  if(!entries.length)return;
  function card(v,compact){
   const a=el("article",compact?"lyric-clip-card":"clip");
-  if(!compact){a.id=v.id==="IGanC1qqLKc"?"lyric-clip-01":"lyric-clip-"+v.id;const media=el("div","clip-media"),img=el("img","clip-art");img.src=cover;img.alt="1st EPジャケット";img.loading="lazy";img.decoding="async";media.append(img);a.append(media);}
+  if(!compact){a.id=v.id==="IGanC1qqLKc"?"lyric-clip-01":"lyric-clip-"+v.id;const media=el("div","clip-media"),img=el("img","clip-art");img.src="https://i.ytimg.com/vi/"+v.id+"/hqdefault.jpg";img.alt="";img.addEventListener("error",()=>{if(img.src!==new URL(cover,location.href).href)img.src=cover},{once:true});img.loading="lazy";img.decoding="async";media.append(img);a.append(media);}
   const content=compact?a:el("div"),meta=el("div",compact?"lyric-clip-card-meta":"clip-meta");
   meta.append(el("span",compact?"lyric-clip-index":"clip-num","Lyric Clip "+v.num.padStart(2,"0")));const t=el("time","",v.day.replace(/-/g,"."));t.dateTime=v.day;meta.append(t);
   if(v.duration!==null)meta.append(el("span","",Math.floor(v.duration/60)+":"+String(v.duration%60).padStart(2,"0")));
@@ -36,7 +36,7 @@ try{
   const links=el("div",compact?"lyric-clip-card-links":"clip-links");links.append(external("https://www.youtube.com/shorts/"+v.id,"YouTube Shortsで見る",compact?"lyric-clip-primary":"primary"));if(v.tt)links.append(external(v.tt,"TikTokで見る",""));main.append(links);
   if(compact)content.append(main);else a.append(content);return a;
  }
- if(archive){archive.replaceChildren(...entries.map(v=>card(v,false)));if(count)count.textContent=String(entries.length).padStart(2,"0")+" CLIPS";if(location.hash){const target=document.getElementById(location.hash.slice(1));if(target)target.scrollIntoView();}}
+ if(archive){archive.replaceChildren(...entries.map(v=>card(v,false)));archive.dispatchEvent(new CustomEvent("clip-archive:updated",{bubbles:true}));if(count)count.textContent=String(entries.length).padStart(2,"0")+" CLIPS";if(location.hash){const target=document.getElementById(location.hash.slice(1));if(target)target.scrollIntoView();}}
  if(preview)preview.replaceChildren(...entries.slice(0,3).map(v=>card(v,true)));
 }catch{/* Keep verified static fallback when data is unavailable. */}
 })();
