@@ -19,6 +19,8 @@ on:
       - '**/*.html'
       - 'tests/pageview.mjs'
       - 'tests/public-page-qa.mjs'
+      - 'tests/context-video-ui.mjs'
+      - 'assets/context-video.js'
       - 'sitemap.xml'
       - 'assets/**/*.css'
       - 'tests/first-single-ui.mjs'
@@ -96,6 +98,9 @@ jobs:
       - name: Test width, hidden message, share images, poetry, and release announcement
         if: steps.scope.outputs.data_only != 'true'
         run: node tests/first-single-ui.mjs
+      - name: Test contextual video players and public-only publication guards
+        if: steps.scope.outputs.data_only != 'true'
+        run: node tests/context-video-ui.mjs
       - name: Inspect all sitemap pages in Chromium and WebKit
         if: steps.scope.outputs.data_only != 'true'
         run: node tests/public-page-qa.mjs
