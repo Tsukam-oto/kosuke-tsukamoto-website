@@ -2,6 +2,16 @@
   "schema": 1,
   "youtube": [
     {
+      "id": "LIHRU91LPGc",
+      "title": "束元康介「これからも」｜Piano Instrumental【歌詞付き・ピアノ伴奏・カラオケ】",
+      "publishedAt": "2026-12-22T15:00:38+00:00"
+    },
+    {
+      "id": "iCm050TTERU",
+      "title": "生徒の言葉で、卒業の歌を。｜卒業記念創作合唱プロジェクト 2024年度《あなたと》",
+      "publishedAt": "2026-12-22T09:00:13+00:00"
+    },
+    {
       "id": "DhQfbXyIxak",
       "title": "束元康介「これから」｜Piano Instrumental【歌詞付き・ピアノ伴奏・カラオケ】",
       "publishedAt": "2026-12-21T15:00:36+00:00"
@@ -109,18 +119,18 @@
   },
   "views": {
     "youtube": {
-      "views": 2751,
-      "asOf": "2026-12-22"
+      "views": 2921,
+      "asOf": "2026-12-23"
     },
     "tiktok": {
-      "views": 7868,
-      "asOf": "2026-12-22"
+      "views": 8072,
+      "asOf": "2026-12-23"
     }
   },
   "reach": {
     "youtube": {
       "count": 67,
-      "asOf": "2026-12-22"
+      "asOf": "2026-12-23"
     },
     "tiktok": {
       "count": 63,
@@ -136,10 +146,10 @@
       "method": "youtube-studio"
     },
     "tiktok": {
-      "seconds": 67740,
+      "seconds": 70747,
       "from": "2026-01-01",
-      "through": "2026-12-22",
-      "fetchedAt": "2026-12-22T03:19:40+00:00",
+      "through": "2026-12-23",
+      "fetchedAt": "2026-12-22T19:16:58+00:00",
       "method": "windsor-tiktok-organic"
     }
   }
