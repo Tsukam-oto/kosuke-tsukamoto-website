@@ -204,7 +204,7 @@ async function checkTeaser(browser,engine){
   await page.route("**/assets/releases/first-single-media.json",route=>route.fulfill({status:200,contentType:"application/json",body:JSON.stringify(fixture)}));
   await page.goto(BASE+"/releases/",{waitUntil:"domcontentloaded"});
   await page.locator("#releases-teaser-link").waitFor({state:"visible"});
-  assert.deepEqual((await page.locator("main .release-secondary-link").evaluateAll(nodes=>nodes.map(a=>a.getAttribute("href")))).sort(),["/releases/2026-11-22/#teaser","/releases/2026-11-22/#listener-poll-title","/lyric-clips/","https://www.youtube.com/channel/UC3mLzMQottVyAoX3goOAouA","https://www.tiktok.com/@tsukam.oto.kos","https://link-map.jp/links/g0cbpeV-","https://music.apple.com/jp/album/%E3%81%82%E3%81%AA%E3%81%9F%E3%81%A8-%E3%81%93%E3%82%8C%E3%81%8B%E3%82%89-%E3%81%93%E3%82%8C%E3%81%8B%E3%82%89%E3%82%82-ep/6840855201"].sort(),"all seven current catalog secondary destinations");
+  assert.deepEqual((await page.locator("main .release-secondary-link").evaluateAll(nodes=>nodes.map(a=>a.getAttribute("href")))).sort(),["/releases/2026-11-22/#teaser","/releases/2026-11-22/#listener-poll-title","/lyric-clips/","https://www.youtube.com/channel/UC3mLzMQottVyAoX3goOAouA","https://www.tiktok.com/@tsukam.oto.kos"].sort(),"five verified catalog secondary destinations during suspension");
    assert.equal(await page.locator('.release-secondary-link[href="/lyric-clips/"]').count(),1,"Lyric Clips archive stays linked from releases");
   assert.equal(await page.locator('.release-secondary-link[href="https://www.tiktok.com/@tsukam.oto.kos"]').count(),1,"official TikTok destination remains available");
   assert.equal(await page.locator('.release-secondary-link[href="https://www.youtube.com/channel/UC3mLzMQottVyAoX3goOAouA"]').count(),1,"official YouTube destination remains available");
@@ -686,12 +686,12 @@ async function checkHomepage(browser,engine){
     assert.equal(await page.locator("#top > .home-ep-launch").count(),0,"old black EP banner is removed");
     assert.equal(await page.locator("#top > .home-feature-ep").count(),1,"EP appears once as compact feature");
     assert.equal(await page.locator("#top .home-feature-ep-date").getAttribute("datetime"),"2026-12-18");
-    assert.equal(await page.locator('#top .home-feature-ep-listen a[href="https://link-map.jp/links/g0cbpeV-"]').count(),1,"one LinkMAP destination in the EP frame");
+    assert.equal(await page.locator('#top .home-feature-ep-listen a[href="https://link-map.jp/links/g0cbpeV-"]').count(),0,"old LinkMAP is not offered during suspension");
     const services=page.locator("#top .home-feature-ep-listen a");
-    assert.equal(await services.count(),4,"three listening links and the studio article");
+    assert.equal(await services.count(),2,"artist page and studio article");
      assert.equal(await services.filter({hasText:"YouTubeを見る"}).count(),0,"channel link belongs outside the EP listening links");
      assert.equal(await page.locator('#featured-ep .home-ep-notice a[href="/releases/2026-12-20-accompaniment/"]').getAttribute("href"),"/releases/2026-12-20-accompaniment/");
-    assert.equal(await services.filter({hasText:"Apple Musicで聴く"}).getAttribute("href"),"https://music.apple.com/jp/album/%E3%81%82%E3%81%AA%E3%81%9F%E3%81%A8-%E3%81%93%E3%82%8C%E3%81%8B%E3%82%89-%E3%81%93%E3%82%8C%E3%81%8B%E3%82%89%E3%82%82-ep/6840855201","owner-supplied Apple Music URL");
+    assert.equal(await services.filter({hasText:"Apple Musicで聴く"}).count(),0,"old Apple Music link is absent");
     assert.equal(await services.evaluateAll(nodes=>new Set(nodes.map(a=>getComputedStyle(a).fontSize)).size),1,"services use equal-size links");
     assert.equal(await page.locator("#top .ep-download-button").count(),0,"no oversized purchase button");
     assert.equal(await page.locator('#top .home-feature-ep-listen a[href="https://www.ucnuc.jp/blog/post079"]').count(),1,"UCNUC feature article accessible directly from EP frame");
@@ -761,7 +761,7 @@ async function checkHomepage(browser,engine){
     assert.equal(await page.locator("#top .home-feature-chevron").count(),0,"EP uses a readable text label instead of an arrow");
     assert.deepEqual(await page.locator(".site-menu nav a").evaluateAll(nodes=>nodes.map(el=>el.getAttribute("href"))),["/releases/","/lyric-clips/","https://tsukanomarecords.pages.dev/","/music-education/","/special-thanks/","/works/","/lyrics/","/#lyric-box","/voice-box/","/profile/","/contact/"],"primary destinations in shared menu");
     assert.equal(await page.locator(".site-menu nav a[href=\"/releases/\"]").count(),1,"one release menu destination");
-    assert.ok(await page.locator('#top .home-feature-ep-listen a[href="https://link-map.jp/links/g0cbpeV-"]').evaluate(el=>el.getBoundingClientRect().height)>=44,"LinkMAP touch area");
+    assert.ok(await page.locator('#top .home-feature-ep-listen a[href="https://open.spotify.com/artist/7piw19SqBEuCOztAAoUMus"]').evaluate(el=>el.getBoundingClientRect().height)>=44,"artist page touch area");
     for(const a of await page.locator("#top .site05-entrances a").all()){
       const height=await a.evaluate(el=>el.getBoundingClientRect().height);
       assert.ok(height>=44,engine+" at "+width+": work link touch area");
@@ -887,14 +887,14 @@ async function testEngine(engineType,engine){
 
    assert.equal((await page.locator(".hero h1").innerText()).replace(/\s/g,""),"あなたと、これから、これからも","the release title is the primary heading");
    assert.equal(await page.locator(".release-date-display time").getAttribute("datetime"),"2026-12-18");
-   assert.equal(await page.locator('.release-music-link a[href="https://link-map.jp/links/g0cbpeV-"]').count(),1,"official listening link");
+   assert.equal(await page.locator('.release-music-link a[href="https://open.spotify.com/artist/7piw19SqBEuCOztAAoUMus"]').count(),1,"verified artist profile");
    assert.ok((await page.locator(".release-date-display").innerText()).includes("配信開始"));
    assert.ok((await page.locator(".hero .summary").innerText()).includes("全6曲の1st EP"));
-   assert.ok((await page.locator(".hero .eyebrow").innerText()).includes("再配信に向けた手続き中"));
-   assert.ok((await page.locator(".ep-distribution-notice").innerText()).includes("一時的に聴けなくなる"));
+   assert.ok((await page.locator(".hero .eyebrow").innerText()).includes("修正版審査通過・再配信準備中"));
+   assert.ok((await page.locator(".ep-distribution-notice").innerText()).includes("審査を通過"));
    assert.equal(await page.locator(".ep-distribution-notice a").count(),3);
    const heroLinks=page.locator(".release-hero-actions a");
-   assert.deepEqual((await heroLinks.allTextContents()).map(s=>s.replace(/\s+/g," ").trim()),["EPを聴く","収録曲・歌詞","制作背景","ティザーを見る","映像を見る","ひとことを送る","ジャケット募集","YouTubeチャンネルを見る","TikTokを見る"]);
+   assert.deepEqual((await heroLinks.allTextContents()).map(s=>s.replace(/\s+/g," ").trim()),["視聴・配信情報","収録曲・歌詞","制作背景","ティザーを見る","映像を見る","ひとことを送る","ジャケット募集","YouTubeチャンネルを見る","TikTokを見る"]);
     assert.equal(await page.locator('.release-hero-actions a[href="#lyric-clips"]').count(),1,"video section anchor is present");
    assert.equal(await page.locator("#artwork-project #ep-feedback-form").count(),1,"anonymous feedback is reachable");
    assert.equal(await page.locator("#artwork-project a[href=\"/releases/artwork-project/\"]").count(),1,"artwork participation is distinct");
@@ -975,3 +975,6 @@ async function testEngine(engineType,engine){
 await testEngine(chromium,"chromium");
 await testEngine(webkit,"webkit");
 console.log("ALL FIRST SINGLE BROWSER TESTS PASSED");
+
+// During redistribution, old album URLs must not be offered in the active release pages.
+for(const path of ["index.html","releases/index.html","releases/2026-11-22/index.html"]){const html=await (await import("node:fs/promises")).readFile(path,"utf8");assert.ok(!html.includes("https://link-map.jp/links/g0cbpeV-")&&!html.includes("https://open.spotify.com/album/2B1gyuFNzXnQeRwxR0ARTt")&&!html.includes("https://music.apple.com/jp/album/%E3%81%82%E3%81%AA%E3%81%9F%E3%81%A8-%E3%81%93%E3%82%8C%E3%81%8B%E3%82%89-%E3%81%93%E3%82%8C%E3%81%8B%E3%82%89%E3%82%82-ep/6840855201")&&!html.includes("https://open.spotify.com/embed/album/2B1gyuFNzXnQeRwxR0ARTt"),"obsolete release URL in "+path);assert.ok(html.includes("審査を通過"),"missing review update "+path);}
