@@ -2,6 +2,11 @@
   "schema": 1,
   "youtube": [
     {
+      "id": "BqbDH82IZVY",
+      "title": "束元康介「これから」｜Lyric Clip 04",
+      "publishedAt": "2026-12-24T09:00:20+00:00"
+    },
+    {
       "id": "LIHRU91LPGc",
       "title": "束元康介「これからも」｜Piano Instrumental【歌詞付き・ピアノ伴奏・カラオケ】",
       "publishedAt": "2026-12-22T15:00:38+00:00"
@@ -119,18 +124,18 @@
   },
   "views": {
     "youtube": {
-      "views": 3078,
-      "asOf": "2026-12-24"
+      "views": 3142,
+      "asOf": "2026-12-25"
     },
     "tiktok": {
-      "views": 8522,
-      "asOf": "2026-12-24"
+      "views": 8838,
+      "asOf": "2026-12-25"
     }
   },
   "reach": {
     "youtube": {
       "count": 67,
-      "asOf": "2026-12-24"
+      "asOf": "2026-12-25"
     },
     "tiktok": {
       "count": 66,
@@ -146,10 +151,10 @@
       "method": "youtube-studio"
     },
     "tiktok": {
-      "seconds": 74461,
+      "seconds": 76959,
       "from": "2026-01-01",
-      "through": "2026-12-24",
-      "fetchedAt": "2026-12-24T02:35:33+00:00",
+      "through": "2026-12-25",
+      "fetchedAt": "2026-12-24T18:42:46+00:00",
       "method": "windsor-tiktok-organic"
     }
   }
