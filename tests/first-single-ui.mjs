@@ -541,7 +541,9 @@ async function checkSiteActivity(browser,engine){
   await page.route("**/assets/site-activity.json",route=>route.fulfill({json:mock}));
   await page.goto(BASE+"/",{waitUntil:"domcontentloaded"});
   await page.waitForFunction(()=>document.documentElement.dataset.activityReady==="true");
-  assert.deepEqual(await page.locator("#news > .wrap > .news-list > .news-item").evaluateAll(rows=>rows.map(x=>x.id)),["dec20-accompaniment","dec18-RECORDS","dec18-RELEASE"]);
+  assert.deepEqual(await page.locator("#news > .wrap > .news-list > .news-item").evaluateAll(rows=>rows.map(x=>x.id)),["dec24-karaoke","dec20-accompaniment","dec18-RECORDS"]);
+   assert.equal(await page.locator("#news .topics-history #dec18-RELEASE").count(),1,"original release announcement remains in history");
+   assert.equal(await page.locator('#news #dec24-karaoke a[href="https://tsukanomarecords.pages.dev/news/#karaoke-20261224"]').count(),1,"karaoke announcement links to the label notice");
   assert.equal(await page.locator("#news [data-youtube-id='IGanC1qqLKc']").count(),1,"manual and automatic clip deduplicated");
   assert.equal(await page.locator("#youtube-sh1ZZZ8I-xQ").count(),1);
   assert.equal(await page.locator("#youtube-future00000").count(),0);
