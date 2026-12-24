@@ -978,3 +978,5 @@ console.log("ALL FIRST SINGLE BROWSER TESTS PASSED");
 
 // During redistribution, old album URLs must not be offered in the active release pages.
 for(const path of ["index.html","releases/index.html","releases/2026-11-22/index.html"]){const html=await (await import("node:fs/promises")).readFile(path,"utf8");assert.ok(!html.includes("https://link-map.jp/links/g0cbpeV-")&&!html.includes("https://open.spotify.com/album/2B1gyuFNzXnQeRwxR0ARTt")&&!html.includes("https://music.apple.com/jp/album/%E3%81%82%E3%81%AA%E3%81%9F%E3%81%A8-%E3%81%93%E3%82%8C%E3%81%8B%E3%82%89-%E3%81%93%E3%82%8C%E3%81%8B%E3%82%89%E3%82%82-ep/6840855201")&&!html.includes("https://open.spotify.com/embed/album/2B1gyuFNzXnQeRwxR0ARTt"),"obsolete release URL in "+path);assert.ok(html.includes("審査を通過"),"missing review update "+path);}
+
+for(const path of ["index.html","releases/index.html","releases/2026-11-22/index.html","releases/2026-12-20-accompaniment/index.html"]){const html=await (await import("node:fs/promises")).readFile(path,"utf8");assert.ok(html.includes("2027年1月19日（火）")&&html.includes("遅れる場合"),"redistribution date and store delay notice missing "+path);}
