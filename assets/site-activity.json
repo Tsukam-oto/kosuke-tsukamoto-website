@@ -2,6 +2,11 @@
   "schema": 1,
   "youtube": [
     {
+      "id": "mN7dgz9SIqM",
+      "title": "生徒の言葉で、卒業の歌を。｜卒業記念創作合唱プロジェクト 2025年度《これから》",
+      "publishedAt": "2026-12-25T09:00:14+00:00"
+    },
+    {
       "id": "BqbDH82IZVY",
       "title": "束元康介「これから」｜Lyric Clip 04",
       "publishedAt": "2026-12-24T09:00:20+00:00"
@@ -124,18 +129,18 @@
   },
   "views": {
     "youtube": {
-      "views": 3142,
-      "asOf": "2026-12-25"
+      "views": 3241,
+      "asOf": "2026-12-26"
     },
     "tiktok": {
-      "views": 8845,
-      "asOf": "2026-12-25"
+      "views": 9065,
+      "asOf": "2026-12-26"
     }
   },
   "reach": {
     "youtube": {
-      "count": 67,
-      "asOf": "2026-12-25"
+      "count": 68,
+      "asOf": "2026-12-26"
     },
     "tiktok": {
       "count": 66,
@@ -151,10 +156,10 @@
       "method": "youtube-studio"
     },
     "tiktok": {
-      "seconds": 77036,
+      "seconds": 79626,
       "from": "2026-01-01",
-      "through": "2026-12-25",
-      "fetchedAt": "2026-12-25T02:32:17+00:00",
+      "through": "2026-12-26",
+      "fetchedAt": "2026-12-25T18:42:21+00:00",
       "method": "windsor-tiktok-organic"
     }
   }
