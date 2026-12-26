@@ -2,6 +2,11 @@
   "schema": 1,
   "youtube": [
     {
+      "id": "HarVQsO67uw",
+      "title": "公式サイトができるまで。｜束元康介",
+      "publishedAt": "2026-12-26T09:00:07+00:00"
+    },
+    {
       "id": "mN7dgz9SIqM",
       "title": "生徒の言葉で、卒業の歌を。｜卒業記念創作合唱プロジェクト 2025年度《これから》",
       "publishedAt": "2026-12-25T09:00:14+00:00"
@@ -129,18 +134,18 @@
   },
   "views": {
     "youtube": {
-      "views": 3241,
-      "asOf": "2026-12-26"
+      "views": 3387,
+      "asOf": "2026-12-27"
     },
     "tiktok": {
-      "views": 9100,
-      "asOf": "2026-12-26"
+      "views": 9228,
+      "asOf": "2026-12-27"
     }
   },
   "reach": {
     "youtube": {
-      "count": 69,
-      "asOf": "2026-12-26"
+      "count": 70,
+      "asOf": "2026-12-27"
     },
     "tiktok": {
       "count": 68,
@@ -156,10 +161,10 @@
       "method": "youtube-studio"
     },
     "tiktok": {
-      "seconds": 80218,
+      "seconds": 80821,
       "from": "2026-01-01",
-      "through": "2026-12-26",
-      "fetchedAt": "2026-12-26T02:19:41+00:00",
+      "through": "2026-12-27",
+      "fetchedAt": "2026-12-26T17:39:24+00:00",
       "method": "windsor-tiktok-organic"
     }
   }
