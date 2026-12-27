@@ -336,3 +336,17 @@
 #top>.home-creative-project{padding-inline:0}
 @media(max-width:760px){#top{--home-section-gap:16px}#top>.home-feature-ep .home-feature-ep-link{grid-template-columns:92px minmax(0,1fr);padding:12px;gap:12px}#top .home-feature-ep-art{width:92px;height:92px}#top .home-feature-ep-listen,#top .home-ep-notice{padding-inline:12px}#top .home-feature-ep-listen{column-gap:16px}#top>#listener-reach [data-reach-list]{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px}#top>#spotify-listen .home-listen-grid{grid-template-columns:minmax(0,1fr);gap:16px}}
 @media(max-width:350px){#top>.home-feature-ep .home-feature-ep-link{grid-template-columns:72px minmax(0,1fr);gap:8px}#top .home-feature-ep-art{width:72px;height:72px}}
+
+/* 2026-12-27: EP title phrase boundaries; compact notice and suspended player. */
+#top .home-feature-ep-title .ep-title-unit{display:inline-block;white-space:nowrap;letter-spacing:0;max-width:100%;vertical-align:baseline}
+#top .home-feature-ep-title{text-wrap:wrap;line-break:strict;word-break:normal}
+#top .home-feature-ep-date{font-variant-numeric:tabular-nums}
+#top .home-ep-notice{padding-block:8px 4px;line-height:1.75}
+#top .home-ep-notice .home-ep-notice-title{display:block;min-height:44px;align-content:center;padding:4px 0;text-wrap:wrap;word-break:normal;line-break:strict}
+#top .home-ep-notice p{margin:4px 0;line-height:1.75;text-wrap:wrap;word-break:normal;line-break:strict}
+#top .home-ep-notice time{display:inline;white-space:nowrap}
+#top .home-ep-video-links{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:0 18px;margin:0;padding:0}
+#top .home-ep-video-links a{display:inline-flex;align-items:center;min-height:44px;padding:0}
+#top>#spotify-listen .home-listen-grid{grid-template-columns:minmax(0,1fr);gap:0}
+#top>#spotify-listen .listener-poll{width:100%;max-width:none}
+@media(max-width:760px){#top .home-feature-ep-title{font-size:20px;letter-spacing:0}#top .home-feature-ep-title .ep-title-unit{font-size:inherit}}
