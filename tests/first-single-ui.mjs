@@ -687,10 +687,10 @@ async function checkHomepage(browser,engine){
     assert.equal(await page.locator("#countdown").count(),0,"expired 11/22 countdown must not return");
     assert.equal(await page.locator("#top > .home-ep-launch").count(),0,"old black EP banner is removed");
     assert.equal(await page.locator("#top > .home-feature-ep").count(),1,"EP appears once as compact feature");
-    assert.equal(await page.locator("#top .home-feature-ep-date").getAttribute("datetime"),"2026-12-18");
+    assert.equal(await page.locator("#top .home-feature-ep-date").getAttribute("datetime"),"2027-01-19");
     assert.equal(await page.locator('#top .home-feature-ep-listen a[href="https://link-map.jp/links/g0cbpeV-"]').count(),0,"old LinkMAP is not offered during suspension");
     const services=page.locator("#top .home-feature-ep-listen a");
-    assert.equal(await services.count(),2,"artist page and studio article");
+    assert.equal(await services.count(),1,"studio article while Spotify is unavailable");
      assert.equal(await services.filter({hasText:"YouTubeを見る"}).count(),0,"channel link belongs outside the EP listening links");
      assert.equal(await page.locator('#featured-ep .home-ep-notice a[href="/releases/2026-12-20-accompaniment/"]').getAttribute("href"),"/releases/2026-12-20-accompaniment/");
     assert.equal(await services.filter({hasText:"Apple Musicで聴く"}).count(),0,"old Apple Music link is absent");
@@ -704,7 +704,7 @@ async function checkHomepage(browser,engine){
     assert.equal(await page.locator("#top > .home-feature-artwork").count(),0,"obsolete artwork banner stays removed");
     assert.equal(await page.locator('#top > .home-artwork-call a[href="/releases/artwork-project/"]').count(),1,"approved compact recruitment call");
     assert.match(await page.locator("#top .home-artwork-count").innerText(),/応募受付\s*\d+件/,"dated application count");
-    assert.equal(await page.locator("#spotify-listen iframe").count(),1,"artist Spotify embed");
+    assert.equal(await page.locator("#spotify-listen iframe").count(),0,"Spotify embed suspended");
     assert.equal(await page.locator("#spotify-listen [data-listener-poll]").count(),1,"one listener poll");
     assert.equal(await page.locator("#top > .home-worklist").count(),0,"work categories belong on the works page");
     assert.equal(await page.locator("#top .hero .site05-entrances").count(),1,"protected four-entrance navigation is restored");
@@ -763,7 +763,7 @@ async function checkHomepage(browser,engine){
     assert.equal(await page.locator("#top .home-feature-chevron").count(),0,"EP uses a readable text label instead of an arrow");
     assert.deepEqual(await page.locator(".site-menu nav a").evaluateAll(nodes=>nodes.map(el=>el.getAttribute("href"))),["/releases/","/lyric-clips/","https://tsukanomarecords.pages.dev/","/music-education/","/special-thanks/","/works/","/lyrics/","/#lyric-box","/voice-box/","/profile/","/contact/"],"primary destinations in shared menu");
     assert.equal(await page.locator(".site-menu nav a[href=\"/releases/\"]").count(),1,"one release menu destination");
-    assert.ok(await page.locator('#top .home-feature-ep-listen a[href="https://open.spotify.com/artist/7piw19SqBEuCOztAAoUMus"]').evaluate(el=>el.getBoundingClientRect().height)>=44,"artist page touch area");
+    assert.ok(await page.locator('#top .home-feature-ep-listen a[href="https://www.ucnuc.jp/blog/post079"]').evaluate(el=>el.getBoundingClientRect().height)>=44,"studio article touch area");
     for(const a of await page.locator("#top .site05-entrances a").all()){
       const height=await a.evaluate(el=>el.getBoundingClientRect().height);
       assert.ok(height>=44,engine+" at "+width+": work link touch area");
@@ -888,9 +888,9 @@ async function testEngine(engineType,engine){
    assert.equal(await firstTrack.evaluate(el=>el.open),false,"details can be collapsed again");
 
    assert.equal((await page.locator(".hero h1").innerText()).replace(/\s/g,""),"あなたと、これから、これからも","the release title is the primary heading");
-   assert.equal(await page.locator(".release-date-display time").getAttribute("datetime"),"2026-12-18");
-   assert.equal(await page.locator('.release-music-link a[href="https://open.spotify.com/artist/7piw19SqBEuCOztAAoUMus"]').count(),1,"verified artist profile");
-   assert.ok((await page.locator(".release-date-display").innerText()).includes("配信開始"));
+   assert.equal(await page.locator(".release-date-display time").getAttribute("datetime"),"2027-01-19");
+   assert.equal(await page.locator('.release-music-link a[href="https://open.spotify.com/artist/7piw19SqBEuCOztAAoUMus"]').count(),0,"Spotify profile link suspended in EP listening area");
+   assert.ok((await page.locator(".release-date-display").innerText()).includes("再配信予定"));
    assert.ok((await page.locator(".hero .summary").innerText()).includes("全6曲の1st EP"));
    assert.ok((await page.locator(".hero .eyebrow").innerText()).includes("修正版審査通過・再配信準備中"));
    assert.ok((await page.locator(".ep-distribution-notice").innerText()).includes("審査を通過"));
@@ -982,3 +982,5 @@ console.log("ALL FIRST SINGLE BROWSER TESTS PASSED");
 for(const path of ["index.html","releases/index.html","releases/2026-11-22/index.html"]){const html=await (await import("node:fs/promises")).readFile(path,"utf8");assert.ok(!html.includes("https://link-map.jp/links/g0cbpeV-")&&!html.includes("https://open.spotify.com/album/2B1gyuFNzXnQeRwxR0ARTt")&&!html.includes("https://music.apple.com/jp/album/%E3%81%82%E3%81%AA%E3%81%9F%E3%81%A8-%E3%81%93%E3%82%8C%E3%81%8B%E3%82%89-%E3%81%93%E3%82%8C%E3%81%8B%E3%82%89%E3%82%82-ep/6840855201")&&!html.includes("https://open.spotify.com/embed/album/2B1gyuFNzXnQeRwxR0ARTt"),"obsolete release URL in "+path);assert.ok(html.includes("審査を通過"),"missing review update "+path);}
 
 for(const path of ["index.html","releases/index.html","releases/2026-11-22/index.html","releases/2026-12-20-accompaniment/index.html"]){const html=await (await import("node:fs/promises")).readFile(path,"utf8");assert.ok(html.includes("2027年1月19日（火）")&&html.includes("遅れる場合"),"redistribution date and store delay notice missing "+path);}
+
+for(const path of ["index.html","releases/index.html","releases/2026-11-22/index.html"]){const html=await (await import("node:fs/promises")).readFile(path,"utf8");assert.ok(!html.includes("https://open.spotify.com/embed/"),"no unavailable Spotify player "+path);assert.ok(html.includes('<br><span class="ep-title-unit">これからも</span>'),"EP title break "+path);}
