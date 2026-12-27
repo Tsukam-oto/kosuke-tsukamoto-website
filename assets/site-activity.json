@@ -2,6 +2,11 @@
   "schema": 1,
   "youtube": [
     {
+      "id": "bsLPw0LKF90",
+      "title": "束元康介「これからも」｜Lyric Clip 04",
+      "publishedAt": "2026-12-27T09:00:54+00:00"
+    },
+    {
       "id": "HarVQsO67uw",
       "title": "公式サイトができるまで。｜束元康介",
       "publishedAt": "2026-12-26T09:00:07+00:00"
@@ -134,18 +139,18 @@
   },
   "views": {
     "youtube": {
-      "views": 3387,
-      "asOf": "2026-12-27"
+      "views": 3485,
+      "asOf": "2026-12-28"
     },
     "tiktok": {
-      "views": 9252,
-      "asOf": "2026-12-27"
+      "views": 9451,
+      "asOf": "2026-12-28"
     }
   },
   "reach": {
     "youtube": {
-      "count": 70,
-      "asOf": "2026-12-27"
+      "count": 69,
+      "asOf": "2026-12-28"
     },
     "tiktok": {
       "count": 70,
@@ -161,10 +166,10 @@
       "method": "youtube-studio"
     },
     "tiktok": {
-      "seconds": 80905,
+      "seconds": 81474,
       "from": "2026-01-01",
-      "through": "2026-12-27",
-      "fetchedAt": "2026-12-27T01:29:09+00:00",
+      "through": "2026-12-28",
+      "fetchedAt": "2026-12-27T18:03:05+00:00",
       "method": "windsor-tiktok-organic"
     }
   }
