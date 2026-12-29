@@ -2,6 +2,11 @@
   "schema": 1,
   "youtube": [
     {
+      "id": "nAKqjTZshcA",
+      "title": "《あなたと》《これから》JOYSOUNDカラオケ配信開始｜束元康介",
+      "publishedAt": "2026-12-29T09:00:37+00:00"
+    },
+    {
       "id": "bsLPw0LKF90",
       "title": "束元康介「これからも」｜Lyric Clip 04",
       "publishedAt": "2026-12-27T09:00:54+00:00"
@@ -139,18 +144,18 @@
   },
   "views": {
     "youtube": {
-      "views": 3540,
-      "asOf": "2026-12-29"
+      "views": 3594,
+      "asOf": "2026-12-30"
     },
     "tiktok": {
-      "views": 9696,
-      "asOf": "2026-12-29"
+      "views": 10540,
+      "asOf": "2026-12-30"
     }
   },
   "reach": {
     "youtube": {
-      "count": 69,
-      "asOf": "2026-12-29"
+      "count": 70,
+      "asOf": "2026-12-30"
     },
     "tiktok": {
       "count": 70,
@@ -166,10 +171,10 @@
       "method": "youtube-studio"
     },
     "tiktok": {
-      "seconds": 82719,
+      "seconds": 85572,
       "from": "2026-01-01",
-      "through": "2026-12-29",
-      "fetchedAt": "2026-12-28T22:24:32+00:00",
+      "through": "2026-12-30",
+      "fetchedAt": "2026-12-29T19:55:22+00:00",
       "method": "windsor-tiktok-organic"
     }
   }
