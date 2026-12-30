@@ -2,6 +2,11 @@
   "schema": 1,
   "youtube": [
     {
+      "id": "kkJjQaswcyY",
+      "title": "束元康介「あなたと」｜Lyric Clip 05",
+      "publishedAt": "2026-12-30T09:00:14+00:00"
+    },
+    {
       "id": "nAKqjTZshcA",
       "title": "《あなたと》《これから》JOYSOUNDカラオケ配信開始｜束元康介",
       "publishedAt": "2026-12-29T09:00:37+00:00"
@@ -144,18 +149,18 @@
   },
   "views": {
     "youtube": {
-      "views": 3594,
-      "asOf": "2026-12-30"
+      "views": 3740,
+      "asOf": "2026-12-31"
     },
     "tiktok": {
-      "views": 10609,
-      "asOf": "2026-12-30"
+      "views": 10988,
+      "asOf": "2026-12-31"
     }
   },
   "reach": {
     "youtube": {
-      "count": 70,
-      "asOf": "2026-12-30"
+      "count": 71,
+      "asOf": "2026-12-31"
     },
     "tiktok": {
       "count": 72,
@@ -171,10 +176,10 @@
       "method": "youtube-studio"
     },
     "tiktok": {
-      "seconds": 86634,
+      "seconds": 88661,
       "from": "2026-01-01",
-      "through": "2026-12-30",
-      "fetchedAt": "2026-12-30T02:40:59+00:00",
+      "through": "2026-12-31",
+      "fetchedAt": "2026-12-30T19:28:42+00:00",
       "method": "windsor-tiktok-organic"
     }
   }
