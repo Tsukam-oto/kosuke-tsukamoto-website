@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>あなたの「これから」｜束元康介《これから》MV参加企画</title>
+<meta name="description" content="束元康介《これから》のミュージックビデオに寄せる言葉を募集しています。ひとことから匿名で応募できます。">
+<link rel="canonical" href="https://kosuke-tsukamoto-website.pages.dev/korekara-mv/">
+<link rel="stylesheet" href="/assets/form-submit-feedback.css">
+<script src="/assets/form-submit-feedback.js" defer></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f7f3;color:#242326;font-family:"Hiragino Kaku Gothic ProN",sans-serif;line-height:1.9}
+header,main,footer{width:min(90%,42rem);margin:auto}
+header,footer{padding:1.25rem 0}
+a{color:#493758;text-underline-offset:.2em}
+main{padding:clamp(2.5rem,8vw,5rem) 0 2rem}
+h1,h2{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-weight:600;line-height:1.5}
+h1{font-size:clamp(1.8rem,6vw,3.1rem);margin:.5rem 0 1.5rem}
+h1 span{display:block}
+h2{font-size:1.5rem}
+section{border-top:1px solid #d4ced6;margin-top:2rem;padding-top:.75rem}
+form{display:grid;gap:1rem}
+label{display:block}
+textarea,button{font:inherit}
+textarea{width:100%;min-height:9rem;padding:.75rem;margin-top:.35rem;border:1px solid #8a808d;background:#fff;color:inherit;border-radius:.25rem;resize:vertical}
+button{justify-self:start;background:#493758;color:white;border:0;border-radius:.25rem;padding:.6rem 1.5rem;cursor:pointer}
+button:disabled{opacity:.65}
+:focus-visible{outline:2px solid #56356f;outline-offset:3px}
+footer{border-top:1px solid #d4ced6}
+</style>
+</head>
+<body>
+<header><a href="/">束元康介 公式サイト</a></header>
+<main>
+<p>束元康介《これから》MV参加企画</p>
+<h1><span>あなたの「これから」を</span><span>聞かせてください。</span></h1>
+<p>楽しみなこと、始めたいこと、続けたいこと。少し不安なことや、まだ決められずにいることも。寄せられた言葉をもとに、《これから》のミュージックビデオを作ります。</p>
+<section aria-labelledby="form-heading">
+<h2 id="form-heading">匿名で応募する</h2>
+<p id="instructions">ひとことから応募できます。氏名、学校名、連絡先など、個人を特定できる情報は書かないでください。応募内容は選考に使い、採用した言葉をMVや企画の告知に匿名で掲載することがあります。</p>
+<form data-ajax-feedback action="https://formspree.io/f/xbgjraga" method="post">
+<input type="hidden" name="_subject" value="《これから》MV参加企画への応募">
+<input type="hidden" name="project" value="korekara-mv">
+<input type="hidden" name="inquiry_origin" value="個人公式サイト">
+<div hidden><label>この欄は入力しないでください<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+<label for="entry">あなたの「これから」（500文字まで）
+<textarea id="entry" name="message" maxlength="500" required aria-describedby="instructions"></textarea></label>
+<label><input type="checkbox" name="publication_consent" value="yes" required> 上記の取り扱いと、採用された言葉の匿名掲載に同意します。</label>
+<button type="submit">応募を送る</button>
+<p class="form-feedback-status" data-feedback-status role="status" aria-live="polite" tabindex="-1"></p>
+</form>
+</section>
+<section aria-labelledby="comment-heading">
+<h2 id="comment-heading">動画のコメントで参加する</h2>
+<p>YouTube ShortsやTikTokの募集動画にも、ひとことから書き込めます。コメントの言葉をMVに掲載する場合は、事前にご本人の同意を確認します。</p>
+</section>
+</main>
+<footer>束元康介 ／ 束の間 RECORDS</footer>
+</body>
+</html>
