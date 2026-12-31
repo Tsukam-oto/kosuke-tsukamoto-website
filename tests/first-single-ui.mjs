@@ -691,7 +691,8 @@ async function checkHomepage(browser,engine){
     assert.ok(await page.locator("#top > .karaoke-feature").evaluate(el=>el.getBoundingClientRect().top<document.querySelector("#featured-ep").getBoundingClientRect().top),"karaoke announcement precedes EP");
     assert.equal(await page.locator('#top .karaoke-feature a[href="https://tsukanomarecords.pages.dev/news/#karaoke-20261229"]').count(),1,"canonical karaoke notice link");
     assert.equal(await page.locator("#top .karaoke-dates time").count(),2);
-    assert.ok((await page.locator("#top .karaoke-feature").innerText()).includes("配信予定日"),"schedule not confirmed playback");
+    assert.ok((await page.locator("#top .karaoke-feature").innerText()).includes("3曲とも配信中"),"artist-confirmed karaoke availability");
+    assert.ok(!(await page.locator("#top .karaoke-feature").innerText()).includes("配信予定日"),"no stale karaoke schedule status");
     assert.equal(await page.locator("#top .home-feature-ep-date").getAttribute("datetime"),"2027-01-19");
     assert.equal(await page.locator('#top .home-feature-ep-listen a[href="https://link-map.jp/links/g0cbpeV-"]').count(),0,"old LinkMAP is not offered during suspension");
     const services=page.locator("#top .home-feature-ep-listen a");
