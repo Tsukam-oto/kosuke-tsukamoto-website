@@ -2,6 +2,11 @@
   "schema": 1,
   "youtube": [
     {
+      "id": "IjDFKxzwzRg",
+      "title": "あなたの「これから」を募集します｜束元康介《これから》MV参加企画",
+      "publishedAt": "2026-12-31T08:49:24+00:00"
+    },
+    {
       "id": "kkJjQaswcyY",
       "title": "束元康介「あなたと」｜Lyric Clip 05",
       "publishedAt": "2026-12-30T09:00:14+00:00"
@@ -149,18 +154,18 @@
   },
   "views": {
     "youtube": {
-      "views": 3740,
-      "asOf": "2026-12-31"
+      "views": 3795,
+      "asOf": "2027-01-01"
     },
     "tiktok": {
-      "views": 11006,
-      "asOf": "2026-12-31"
+      "views": 11492,
+      "asOf": "2027-01-01"
     }
   },
   "reach": {
     "youtube": {
-      "count": 71,
-      "asOf": "2026-12-31"
+      "count": 72,
+      "asOf": "2027-01-01"
     },
     "tiktok": {
       "count": 74,
@@ -176,10 +181,10 @@
       "method": "youtube-studio"
     },
     "tiktok": {
-      "seconds": 88885,
+      "seconds": 91957,
       "from": "2026-01-01",
-      "through": "2026-12-31",
-      "fetchedAt": "2026-12-31T02:39:29+00:00",
+      "through": "2027-01-01",
+      "fetchedAt": "2026-12-31T19:48:28+00:00",
       "method": "windsor-tiktok-organic"
     }
   }
