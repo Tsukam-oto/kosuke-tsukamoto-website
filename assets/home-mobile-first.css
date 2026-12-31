@@ -350,3 +350,17 @@
 #top>#spotify-listen .home-listen-grid{grid-template-columns:minmax(0,1fr);gap:0}
 #top>#spotify-listen .listener-poll{width:100%;max-width:none}
 @media(max-width:760px){#top .home-feature-ep-title{font-size:20px;letter-spacing:0}#top .home-feature-ep-title .ep-title-unit{font-size:inherit}}
+
+/* 2026-12-29: compact karaoke schedule ahead of the EP, independent of music distribution. */
+#top>.karaoke-feature{box-sizing:border-box;width:var(--home-rail);max-width:none;margin:12px auto 0;padding:4px 0 10px;border-bottom:1px solid var(--line);min-width:0}
+#top .karaoke-feature h2{margin:0;padding:0;font:500 var(--site-type-link)/1.5 var(--site-type-sans);text-wrap:wrap}
+#top .karaoke-feature h2 a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+#top .karaoke-feature .karaoke-dates{margin:0;padding:0}
+#top .karaoke-dates>div{display:grid;grid-template-columns:5em minmax(0,1fr);align-items:baseline;gap:8px;padding:2px 0}
+#top .karaoke-dates dt,#top .karaoke-dates dd{margin:0;padding:0;line-height:1.6}
+#top .karaoke-dates dt{font:400 var(--site-type-label)/1.6 var(--site-type-sans);color:var(--muted);white-space:nowrap}
+#top .karaoke-dates dd{font:500 var(--site-type-body)/1.6 var(--site-type-serif);display:flex;flex-wrap:wrap;gap:0 6px}
+#top .karaoke-dates dd span{display:inline-block;white-space:nowrap}
+#top .karaoke-feature p{margin:6px 0 0;font:400 var(--site-type-label)/1.6 var(--site-type-sans);color:var(--muted);text-wrap:wrap}
+#news .karaoke-news-phrase{display:inline-block;max-width:100%;line-break:strict}
+@media(max-width:760px){#news .karaoke-news-phrase{display:block}}
