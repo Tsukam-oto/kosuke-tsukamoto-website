@@ -154,18 +154,18 @@
   },
   "views": {
     "youtube": {
-      "views": 3795,
-      "asOf": "2027-01-01"
+      "views": 3902,
+      "asOf": "2027-01-02"
     },
     "tiktok": {
-      "views": 11508,
-      "asOf": "2027-01-01"
+      "views": 11701,
+      "asOf": "2027-01-02"
     }
   },
   "reach": {
     "youtube": {
       "count": 72,
-      "asOf": "2027-01-01"
+      "asOf": "2027-01-02"
     },
     "tiktok": {
       "count": 74,
@@ -181,10 +181,10 @@
       "method": "youtube-studio"
     },
     "tiktok": {
-      "seconds": 92637,
+      "seconds": 93634,
       "from": "2026-01-01",
-      "through": "2027-01-01",
-      "fetchedAt": "2027-01-01T02:43:01+00:00",
+      "through": "2027-01-02",
+      "fetchedAt": "2027-01-01T19:49:20+00:00",
       "method": "windsor-tiktok-organic"
     }
   }
