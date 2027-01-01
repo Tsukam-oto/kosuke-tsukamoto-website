@@ -541,7 +541,7 @@ async function checkSiteActivity(browser,engine){
   await page.route("**/assets/site-activity.json",route=>route.fulfill({json:mock}));
   await page.goto(BASE+"/",{waitUntil:"domcontentloaded"});
   await page.waitForFunction(()=>document.documentElement.dataset.activityReady==="true");
-  assert.deepEqual(await page.locator("#news > .wrap > .news-list > .news-item").evaluateAll(rows=>rows.map(x=>x.id)),["dec29-karaoke","dec24-karaoke","dec20-accompaniment"]);
+  assert.deepEqual(await page.locator("#news > .wrap > .news-list > .news-item").evaluateAll(rows=>rows.map(x=>x.id)),["korekara-mv-topic","dec29-karaoke","dec24-karaoke"]);
    assert.equal(await page.locator("#news .topics-history #dec18-RELEASE").count(),1,"original release announcement remains in history");
    assert.equal(await page.locator('#news #dec24-karaoke a[href="https://tsukanomarecords.pages.dev/news/#karaoke-20261224"]').count(),1,"karaoke announcement links to the label notice");
   assert.equal(await page.locator("#news [data-youtube-id='IGanC1qqLKc']").count(),1,"manual and automatic clip deduplicated");
@@ -687,11 +687,15 @@ async function checkHomepage(browser,engine){
     assert.equal(await page.locator("#countdown").count(),0,"expired 11/22 countdown must not return");
     assert.equal(await page.locator("#top > .home-ep-launch").count(),0,"old black EP banner is removed");
     assert.equal(await page.locator("#top > .home-feature-ep").count(),1,"EP appears once as compact feature");
+    assert.equal(await page.locator("#top > .mv-home-feature").count(),1);
+    assert.equal(await page.locator("#top > .mv-home-feature .mv-home-apply").getAttribute("href"),"/korekara-mv/");
+    assert.ok(await page.locator("#top > .mv-home-feature").evaluate(el=>el.getBoundingClientRect().top<document.querySelector(".karaoke-feature").getBoundingClientRect().top));
+    assert.ok(await page.locator(".mv-home-apply").evaluate(el=>el.getBoundingClientRect().height>=44));
     assert.equal(await page.locator("#top > .karaoke-feature").count(),1,"one independent karaoke schedule");
     assert.ok(await page.locator("#top > .karaoke-feature").evaluate(el=>el.getBoundingClientRect().top<document.querySelector("#featured-ep").getBoundingClientRect().top),"karaoke announcement precedes EP");
     assert.equal(await page.locator('#top .karaoke-feature a[href="https://tsukanomarecords.pages.dev/news/#karaoke-20261229"]').count(),1,"canonical karaoke notice link");
     assert.equal(await page.locator("#top .karaoke-dates time").count(),2);
-    assert.ok((await page.locator("#top .karaoke-feature").innerText()).includes("配信予定日"),"schedule not confirmed playback");
+    assert.ok((await page.locator("#top .karaoke-feature").innerText()).includes("3曲とも配信中"),"artist-confirmed karaoke availability");
     assert.equal(await page.locator("#top .home-feature-ep-date").getAttribute("datetime"),"2027-01-19");
     assert.equal(await page.locator('#top .home-feature-ep-listen a[href="https://link-map.jp/links/g0cbpeV-"]').count(),0,"old LinkMAP is not offered during suspension");
     const services=page.locator("#top .home-feature-ep-listen a");
