@@ -118,3 +118,7 @@ const stats=await (await report({env,request:new Request(reportUrl,{headers})}))
 assert.equal(stats.count,3446);
 assert.equal(stats.clicks[0].clicks,1);
 assert.equal(stats.monthly[japanDay().slice(0,7)],11);
+
+// The legacy MV page remains in source for recovery, but old public URLs redirect to the canonical intake.
+const {onRequest:mvRedirect}=await import("../functions/_middleware.js");
+for(const path of ["/korekara-mv","/korekara-mv/","/korekara-mv/index","/korekara-mv/index.html"]){const r=await mvRedirect({request:new Request(origin+path),env:{},next:()=>{throw Error("legacy form must not render");}});assert.equal(r.status,302);assert.equal(r.headers.get("Location"),"https://tsukanomarecords.pages.dev/korekara-mv/");}
