@@ -158,7 +158,7 @@
       "asOf": "2027-01-01"
     },
     "tiktok": {
-      "views": 11492,
+      "views": 11508,
       "asOf": "2027-01-01"
     }
   },
@@ -169,7 +169,7 @@
     },
     "tiktok": {
       "count": 74,
-      "asOf": "2026-12-31"
+      "asOf": "2027-01-01"
     }
   },
   "watchTime": {
@@ -181,10 +181,10 @@
       "method": "youtube-studio"
     },
     "tiktok": {
-      "seconds": 91957,
+      "seconds": 92637,
       "from": "2026-01-01",
       "through": "2027-01-01",
-      "fetchedAt": "2026-12-31T19:48:28+00:00",
+      "fetchedAt": "2027-01-01T02:43:01+00:00",
       "method": "windsor-tiktok-organic"
     }
   }
