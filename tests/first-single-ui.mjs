@@ -688,7 +688,7 @@ async function checkHomepage(browser,engine){
     assert.equal(await page.locator("#top > .home-ep-launch").count(),0,"old black EP banner is removed");
     assert.equal(await page.locator("#top > .home-feature-ep").count(),1,"EP appears once as compact feature");
     assert.equal(await page.locator("#top > .mv-home-feature").count(),1);
-    assert.equal(await page.locator("#top > .mv-home-feature .mv-home-apply").getAttribute("href"),"/korekara-mv/");
+    assert.equal(await page.locator("#top > .mv-home-feature .mv-home-apply").getAttribute("href"),"https://tsukanomarecords.pages.dev/korekara-mv/");
     assert.ok(await page.locator("#top > .mv-home-feature").evaluate(el=>el.getBoundingClientRect().top<document.querySelector(".karaoke-feature").getBoundingClientRect().top));
     assert.ok(await page.locator(".mv-home-apply").evaluate(el=>el.getBoundingClientRect().height>=44));
     assert.equal(await page.locator("#top > .karaoke-feature").count(),1,"one independent karaoke schedule");
