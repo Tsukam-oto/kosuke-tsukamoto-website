@@ -364,3 +364,12 @@
 #top .karaoke-feature p{margin:6px 0 0;font:400 var(--site-type-label)/1.6 var(--site-type-sans);color:var(--muted);text-wrap:wrap}
 #news .karaoke-news-phrase{display:inline-block;max-width:100%;line-break:strict}
 @media(max-width:760px){#news .karaoke-news-phrase{display:block}}
+
+/* 《これから》MV参加企画：トップの独立した募集案内 */
+#top>.mv-home-feature{box-sizing:border-box;width:var(--home-rail);margin:12px auto 0;padding:16px 0 10px;border-block:1px solid var(--line);min-width:0;max-width:100%}
+#top>.mv-home-feature .mv-home-kicker{font-size:12px;letter-spacing:.04em;margin:0 0 4px;color:var(--muted)}
+#top>.mv-home-feature h2{margin:0;padding:0;border:0;font:500 clamp(20px,5vw,26px)/1.5 var(--site-type-serif);line-break:strict}
+#top>.mv-home-feature h2 a{display:block;text-decoration:none;min-height:44px}
+#top>.mv-home-feature h2 span{display:inline-block;max-width:100%}
+#top>.mv-home-feature p:not(.mv-home-kicker){margin:8px 0 4px;font-size:14px;line-height:1.7}
+#top>.mv-home-feature .mv-home-apply{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px;font-size:15px;font-weight:500}

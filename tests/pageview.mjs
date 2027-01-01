@@ -44,6 +44,7 @@ const after = before + 1000;
 assert.equal(japanDay(before), "2020-12-08");
 assert.equal(japanDay(after), "2020-12-09");
 assert.equal(pageviewPath("/works/index.html"), "/works/");
+assert.equal(pageviewPath("/korekara-mv/index.html"), "/korekara-mv/");
 assert.equal(pageviewPath("/chi-no-toshokan/music-library.html"), "/chi-no-toshokan/music-library/");
 
 const routes = JSON.parse(readFileSync("_routes.json", "utf8"));
